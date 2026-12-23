@@ -25,7 +25,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#07090c}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="32" data-width="1080" data-height="1920" data-fps="30">
+<div id="root" data-composition-id="main" data-start="0" data-duration="@FIN@" data-width="1080" data-height="1920" data-fps="30">
 
 <svg width="0" height="0" style="position:absolute" data-layout-ignore>
 <defs>
@@ -70,7 +70,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#07090c}
 </defs></svg>
 
 <!-- ESCENA 1: pulmones, bascula, pesas y cinta (0 - 7.12) -->
-<div class="clip esc" id="e1" data-start="0" data-duration="7.12" data-track-index="1">
+<div class="clip esc" id="e1" @0-7.12@ data-track-index="1">
 <img class="fondo" src="assets/fondo-tela.jpg" alt="">
 <svg viewBox="0 0 1080 1920"><g id="cam1">
  <g transform="translate(504 1090)"><g id="bascula">
@@ -90,7 +90,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#07090c}
 </g></svg></div>
 
 <!-- ESCENA 2: paciente en la mesa (7.12 - 12.72) -->
-<div class="clip esc" id="e2" data-start="7.12" data-duration="5.6" data-track-index="1">
+<div class="clip esc" id="e2" @7.12-12.72@ data-track-index="1">
 <img class="fondo" src="assets/fondo-tela.jpg" alt="">
 <svg viewBox="0 0 1080 1920"><g id="cam2">
  <rect x="304" y="520" width="340" height="740" rx="46" fill="#000" opacity=".35"/>
@@ -114,7 +114,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#07090c}
 </svg></div>
 
 <!-- ESCENA 3: medidor de volumen (12.72 - 24.5) -->
-<div class="clip esc" id="e3" data-start="12.72" data-duration="11.78" data-track-index="1">
+<div class="clip esc" id="e3" @12.72-24.5@ data-track-index="1">
 <img class="fondo" src="assets/fondo-oscuro.jpg" alt="">
 <svg viewBox="0 0 1080 1920"><g id="cam3"><g transform="translate(504 800)"><g id="medidor">
  <circle id="haloV1" r="470" fill="url(#haloV)"/><circle id="haloR1" r="490" fill="url(#haloR)"/>
@@ -138,7 +138,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#07090c}
 </svg></div>
 
 <!-- ESCENA 4: la app y el cierre (24.5 - 32) -->
-<div class="clip esc" id="e4" data-start="24.5" data-duration="7.5" data-track-index="1">
+<div class="clip esc" id="e4" @24.5-32@ data-track-index="1">
 <img class="fondo" src="assets/fondo-tela.jpg" alt="">
 <svg viewBox="0 0 1080 1920"><g id="cam4">
  <g id="anillo"><!--TAPAS--></g>
@@ -152,7 +152,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#07090c}
 </svg></div>
 
 <!--CAPS-->
-<audio id="voz" src="assets/voz.mp3" data-start="0" data-duration="32" data-volume="1" data-track-index="10"></audio>
+<audio id="voz" src="assets/voz.mp3" data-start="0" data-duration="@FIN@" data-volume="1" data-track-index="10"></audio>
 <!--SFX-->
 </div>
 <script>
@@ -171,12 +171,6 @@ const pop=(s,t,o={})=>tl.fromTo(s,{...C,scale:o.de||1.7,opacity:0},{scale:1,opac
 const sale=(s,t,o={})=>tl.to(s,{opacity:0,scale:.7,duration:.2,ease:"power2.in",...o},t);
 const cam=(s,p)=>{gsap.set(s,{svgOrigin:"504 800"});tl.set(s,{scale:p[0][1],y:p[0][2]||0},p[0][0]);p.slice(1).forEach(([t,z,y,d])=>tl.to(s,{scale:z,y:y||0,duration:d||.7,ease:"power3.inOut"},t))};
 
-// subtitulos: palabra activa en negrita, las ya dichas en gris
-for(const [id,t,n,k] of /*PALABRAS*/){
- if(t>0)tl.fromTo(`#${id} b`,{opacity:0,filter:"blur(9px)"},{opacity:1,filter:"blur(0px)",duration:.13,ease:"power2.out"},t-.03);
- if(k)tl.fromTo(`#${id} u`,{opacity:0,scale:1.25},{opacity:1,scale:1,duration:.2,ease:"power3.out"},t+.05);
- else if(n)tl.to(`#${id} b`,{opacity:0,duration:.1},n-.03).to(`#${id} i`,{opacity:.62,duration:.1},n-.03);
-}
 // escena 1
 cam("#cam1",[[0,1.32,60],[.05,1.08,40,.7],[1.95,1,0,.6],[4.6,1.02,0,.6]]);
 gsap.set("#pul1",{...C});
@@ -239,7 +233,17 @@ tl.fromTo("#seg",{y:60,opacity:0,...C},{y:0,opacity:1,duration:.35,ease:"power3.
 tl.to("#seg",{scale:.9,duration:.08,yoyo:true,repeat:1},30.38).set("#seg1",{opacity:0},30.46).set("#seg2",{opacity:0},0).set("#seg2",{opacity:1},30.46);
 gsap.utils.toArray(".cor").forEach((c,i)=>{const t=30.5+i*.13;tl.fromTo(c,{opacity:0,scale:.3,y:0,...C},{opacity:1,scale:1+.25*(i%3),y:-90,duration:.35,ease:"power2.out"},t).to(c,{y:-330,x:(i%2?26:-26),opacity:0,duration:1,ease:"power1.in"},t+.35)});
 tl.set({}, {}, 32);
-window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+// el tiempo de los dibujos sigue el ritmo de la voz
+const dib=tl,MAPA=/*MAPA*/;{
+const tl=gsap.timeline({paused:true});
+for(let i=1;i<MAPA.length;i++)tl.fromTo(dib,{time:MAPA[i-1][0]},{time:MAPA[i][0],duration:MAPA[i][1]-MAPA[i-1][1],ease:"none",immediateRender:i==1},MAPA[i-1][1]);
+// subtitulos: palabra activa en negrita, las ya dichas en gris
+for(const [id,t,n,k] of /*PALABRAS*/){
+ if(t>0)tl.fromTo(`#${id} b`,{opacity:0,filter:"blur(9px)"},{opacity:1,filter:"blur(0px)",duration:.13,ease:"power2.out"},t-.03);
+ if(k)tl.fromTo(`#${id} u`,{opacity:0,scale:1.25},{opacity:1,scale:1,duration:.2,ease:"power3.out"},t+.05);
+ else if(n)tl.to(`#${id} b`,{opacity:0,duration:.1},n-.03).to(`#${id} i`,{opacity:.62,duration:.1},n-.03);
+}
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;}
 </script>
 </body>
 </html>

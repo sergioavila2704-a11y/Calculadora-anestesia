@@ -1,10 +1,10 @@
 # Video: volumen tidal
 
-Video vertical 1080x1920 de AnestesiApp, hecho con HyperFrames.
+- `voz.py`: guion y voz de ElevenLabs. Genera `assets/voz.mp3` y `palabras.json` (gasta unos 550 créditos).
+- `plantilla.tpl`: dibujos y animaciones, en los tiempos de `palabras-base.json`.
+- `construir.py`: subtítulos y sonidos. Ajusta los dibujos al ritmo de la voz y genera `index.html`.
 
-- `plantilla.tpl`: dibujos, escenas y animaciones.
-- `construir.py`: subtítulos, tiempos y sonidos. Genera `index.html`.
-- `palabras.json`: segundo en que se dice cada palabra de `assets/voz.mp3`.
+Pasos: `python3 voz.py`, `python3 construir.py`, `npx hyperframes check`, `npx hyperframes render`.
+Si cambian las palabras del guion, hay que actualizar también los subtítulos de `construir.py` y `palabras-base.json`.
 
-Para cambiarlo: edita la plantilla o `construir.py`, corre `python3 construir.py` y luego `npx hyperframes render`.
 Números verificados con la app: mujer de 165 cm, peso predicho 57 kg, 6-8 mL/kg = 342-456 mL.
