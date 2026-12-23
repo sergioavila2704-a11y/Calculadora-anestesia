@@ -71,3 +71,6 @@ Sin ubicar en los libros: topes absolutos de anestésicos locales, bicarbonato 0
 | Ítems de Caprini 2005 | Formulario de la American Society of Plastic Surgeons |
 
 Sin fuente formal: diluciones de aminas sugeridas, cortes de riesgo de Caprini y límites de datos imposibles.
+
+Fenilefrina: etiqueta FDA en DailyMed (0.5–1.4 mcg/kg/min perioperatorio; hasta 6 en choque vasodilatador), en lugar del 0.5–6 de Secretos.
+Delta-delta: se toma 12 como brecha normal (supuesto).

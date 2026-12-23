@@ -1,6 +1,6 @@
 // @ts-nocheck
 import React, { useState, useMemo } from "react";
-import { DrugTable, AMINAS, CONC_AL, aMl, Aviso, Formula, Caprini, anionGap, Fuentes } from "./extras";
+import { DrugTable, CAPRINI, AMINAS, CONC_AL, aMl, Aviso, Formula, Caprini, anionGap, Fuentes } from "./extras";
 
 // ---------- Fórmulas y datos clínicos ----------
 
@@ -407,8 +407,8 @@ export default function App() {
   const alturaOk = fueraDeRango(altura, 100, 230) ? "" : altura;
   const pesoOk = fueraDeRango(pesoReal, 1, 300) ? "" : pesoReal;
   const pesoIdeal = useMemo(() => pesoIdealBMI(parseFloat(alturaOk), sexo), [alturaOk, sexo]);
-  const pesoPredicho = useMemo(() => pesoPredichoDevine(parseFloat(alturaOk), sexo), [alturaOk, sexo]);
-  const abw = useMemo(() => pesoCorregido(pesoOk, pesoIdeal), [pesoOk, pesoIdeal]);
+  const pesoPredicho = useMemo(() => (parseFloat(alturaOk) >= 130 ? pesoPredichoDevine(parseFloat(alturaOk), sexo) : null), [alturaOk, sexo]);
+  const abw = useMemo(() => (parseFloat(pesoOk) > pesoIdeal ? pesoCorregido(pesoOk, pesoIdeal) : null), [pesoOk, pesoIdeal]);
 
   const [edad, setEdad] = useState("");
   const ett = useMemo(() => tuboETT(edad), [edad]);
@@ -441,27 +441,27 @@ export default function App() {
   const [hctoReal, setHctoReal] = useState("");
   const [hctoCritico, setHctoCritico] = useState(30);
   const vsc = useMemo(() => volumenSanguineo(pesoOk, sexo), [pesoOk, sexo]);
-  const sangradoPerm = useMemo(() => (fueraDeRango(hctoReal, 5, 70) ? null : sangradoPermisible(vsc, hctoReal, hctoCritico)), [vsc, hctoReal, hctoCritico]);
+  const sangradoPerm = useMemo(() => (fueraDeRango(hctoReal, 5, 70) ? null : (parseFloat(hctoReal) <= hctoCritico ? null : sangradoPermisible(vsc, hctoReal, hctoCritico))), [vsc, hctoReal, hctoCritico]);
   const volEritReal = useMemo(() => volEritrocitario(vsc, hctoReal), [vsc, hctoReal]);
   const volEritLimite = useMemo(() => volEritrocitario(vsc, hctoCritico), [vsc, hctoCritico]);
   const volPlasma = useMemo(() => (vsc != null && volEritReal != null ? vsc - volEritReal : null), [vsc, volEritReal]);
 
   const [deficitBase, setDeficitBase] = useState("");
-  const bicarbonato = useMemo(() => bicarbonatoNecesario(pesoOk, deficitBase), [pesoOk, deficitBase]);
+  const bicarbonato = useMemo(() => (fueraDeRango(deficitBase, 0, 40) ? null : bicarbonatoNecesario(pesoOk, deficitBase)), [pesoOk, deficitBase]);
 
   const [caMedido, setCaMedido] = useState("");
   const [albumina, setAlbumina] = useState("");
-  const caCorregido = useMemo(() => calcioCorregido(caMedido, albumina), [caMedido, albumina]);
+  const caCorregido = useMemo(() => (fueraDeRango(caMedido, 3, 20) || fueraDeRango(albumina, 0.5, 6) ? null : calcioCorregido(caMedido, albumina)), [caMedido, albumina]);
 
   const [mlKg, setMlKg] = useState("6");
   const vt = useMemo(() => volumenTidal(pesoPredicho, mlKg), [pesoPredicho, mlKg]);
   const [vtVm, setVtVm] = useState("");
   const [frVm, setFrVm] = useState("");
-  const vm = useMemo(() => volumenMinuto(vtVm, frVm), [vtVm, frVm]);
+  const vm = useMemo(() => (fueraDeRango(vtVm, 20, 1500) || fueraDeRango(frVm, 4, 80) ? null : volumenMinuto(vtVm, frVm)), [vtVm, frVm]);
   const [vtCst, setVtCst] = useState("");
   const [pplatCst, setPplatCst] = useState("");
   const [peepCst, setPeepCst] = useState("");
-  const cst = useMemo(() => distensibilidadEstatica(vtCst, pplatCst, peepCst), [vtCst, pplatCst, peepCst]);
+  const cst = useMemo(() => (fueraDeRango(vtCst, 20, 1500) || fueraDeRango(pplatCst, 5, 80) || fueraDeRango(peepCst, 0, 30) ? null : distensibilidadEstatica(vtCst, pplatCst, peepCst)), [vtCst, pplatCst, peepCst]);
 
   // Balance de líquidos
   const [ivAdmin, setIvAdmin] = useState("");
@@ -478,7 +478,7 @@ export default function App() {
 
   const [horasAyuno, setHorasAyuno] = useState("");
   const [severidad, setSeveridad] = useState("menor");
-  const repo = useMemo(() => reposicionPerioperatoria(pesoOk, horasAyuno, severidad), [pesoOk, horasAyuno, severidad]);
+  const repo = useMemo(() => (fueraDeRango(horasAyuno, 0, 48) ? null : reposicionPerioperatoria(pesoOk, horasAyuno, severidad)), [pesoOk, horasAyuno, severidad]);
 
   const [showIntro, setShowIntro] = useState(() => {
     try { return !window.localStorage.getItem("anestesiapp-intro-vista"); } catch (e) { return true; }
@@ -537,11 +537,20 @@ export default function App() {
       ];
   const currentModule = MODULES.find((m) => m.id === active);
 
-  const ag = anionGap(na, cl, gasoHco3, albGaso);
+  const ag = fueraDeRango(na, 100, 190) || fueraDeRango(cl, 50, 160) || fueraDeRango(albGaso, 0.5, 6) || fueraDeRango(gasoHco3, 1, 70) ? null : anionGap(na, cl, gasoHco3, albGaso);
   const amSel = AMINAS.find((a) => a.nombre === amina);
   const dosisAmina = modo === "mcg2ml" ? parseFloat(dosis) : resultadoAminas;
   const imc = parseFloat(pesoOk) && parseFloat(alturaOk) ? parseFloat(pesoOk) / (alturaOk / 100) ** 2 : null;
   const pediatrico = (pesoOk !== "" && parseFloat(pesoOk) < 40) || (edad !== "" && parseFloat(edad) < 12);
+  const fuera = (lista) => lista.filter(([v, a, b]) => fueraDeRango(v, a, b)).map(([, a, b, n]) => `${n} (${a}–${b})`);
+  const malos = {
+    ventmec: fuera([[vtVm, 20, 1500, "Vt mL"], [frVm, 4, 80, "Frecuencia"], [vtCst, 20, 1500, "Vt mL"], [pplatCst, 5, 80, "Pplat"], [peepCst, 0, 30, "PEEP"]]),
+    balance: fuera([[ivAdmin, 0, 30000, "Líquidos IV"], [hemoderivados, 0, 30000, "Hemoderivados"], [otrosIn, 0, 30000, "Otros ingresos"], [diuresis, 0, 20000, "Diuresis"], [sangrado, 0, 20000, "Sangrado"], [insensibles, 0, 20000, "Insensibles"], [otrosOut, 0, 20000, "Otros egresos"], [horasAyuno, 0, 48, "Horas de ayuno"]]),
+    hco3: fuera([[deficitBase, 0, 40, "Déficit de base"]]),
+    calcio: fuera([[caMedido, 3, 20, "Calcio mg/dL"], [albumina, 0.5, 6, "Albúmina g/dL"]]),
+    sangrado: fuera([[hctoReal, 5, 70, "Hematocrito %"]]),
+    gasometria: fuera([[na, 100, 190, "Na"], [cl, 50, 160, "Cl"], [albGaso, 0.5, 6, "Albúmina g/dL"], [gasoPao2, 10, 700, "PaO2"]]),
+  };
   const usaPeso = ["peso", "aminas", "induccion", "anestlocales", "balance", "sangrado", "hco3"].includes(active);
 
   const nuevoPaciente = () => {
@@ -556,6 +565,8 @@ export default function App() {
     setTimeout(() => setShareToast(""), 2200);
   };
 
+  const caprini = CAPRINI.reduce((t, g) => t + g.items.filter((i) => capriniSel[i]).length * g.pts, 0);
+
   const resumenResultado = (() => {
     switch (active) {
       case "peso": return pesoIdeal != null ? { label: "Peso ideal", value: pesoIdeal, unit: "kg" } : null;
@@ -566,7 +577,8 @@ export default function App() {
       case "sangrado": return sangradoPerm != null ? { label: "Sangrado permisible", value: sangradoPerm, unit: "mL" } : null;
       case "hco3": return bicarbonato ? { label: "HCO3 dosis inicial", value: bicarbonato.inicial, unit: "mEq" } : null;
       case "calcio": return caCorregido != null ? { label: "Ca corregido", value: caCorregido, unit: "mg/dL" } : null;
-      case "balance": return { label: "Balance neto", value: io.balance, unit: "mL" };
+      case "scores": return { label: "Caprini", value: caprini, unit: "pts" };
+      case "balance": return malos.balance.length ? null : { label: "Balance neto", value: io.balance, unit: "mL" };
       default: return null;
     }
   })();
@@ -783,7 +795,7 @@ export default function App() {
           {active === "inicio" && (
             <div className="max-w-2xl">
               <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Buscar módulo…" aria-label="Buscar módulo" className="md:hidden w-full bg-slate-900/80 border border-slate-700 focus:border-emerald-400 focus:outline-none rounded-md px-3 py-2.5 text-base text-slate-100 mb-4" />
-              {gruposVisibles.filter((g) => g.nombre !== "Recientes").map((g) => (
+              {gruposVisibles.map((g) => (
                 <div key={g.nombre} className="mb-5">
                   <div className={`text-[13px] font-semibold mb-2 ${g.nombre === "Favoritos" ? "text-amber-300" : "text-slate-300"}`}>{g.nombre === "Favoritos" ? "★ Favoritos" : g.nombre}</div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -802,6 +814,11 @@ export default function App() {
           )}
 
           {usaPeso && pesoReal !== "" && fueraDeRango(pesoReal, 1, 300) && <Aviso fuerte>Peso imposible ({pesoReal} kg). No se calcula nada con ese dato.</Aviso>}
+
+          {malos[active]?.length > 0 && <Aviso fuerte>Dato imposible, revisa: {malos[active].join(", ")}.</Aviso>}
+          {active === "sangrado" && hctoReal !== "" && parseFloat(hctoReal) <= hctoCritico && <Aviso fuerte>El hematocrito ya está en el mínimo aceptable o por debajo: no hay sangrado permisible.</Aviso>}
+          {(active === "sangrado" || active === "hco3") && pediatrico && <Aviso fuerte>Paciente pediátrico: estos factores son de adulto.</Aviso>}
+          {active === "ett" && edad !== "" && parseFloat(edad) >= 1 && parseFloat(edad) < 2 && <Aviso>La fórmula con globo es para mayores de 2 años; de 1 a 2 años se usa edad/4 + 3.</Aviso>}
 
           {active === "peso" && (
             <CalcSection
@@ -839,7 +856,8 @@ export default function App() {
                 <input className={inputCls} type="number" value={altura} onChange={(e) => setAltura(e.target.value)} placeholder="165" />
                 <RangoAviso mostrar={fueraDeRango(altura, 140, 210)} />
                 {altura !== "" && fueraDeRango(altura, 100, 230) && <Aviso fuerte>Talla fuera de límites (100–230 cm): no se calcula.</Aviso>}
-                {alturaOk !== "" && parseFloat(alturaOk) < 152.4 && <Aviso>El peso predicho no está validado por debajo de 152 cm.</Aviso>}
+                {alturaOk !== "" && parseFloat(alturaOk) < 152.4 && <Aviso>El peso predicho no está validado por debajo de 152 cm{parseFloat(alturaOk) < 130 ? "; debajo de 130 cm no se calcula" : ""}.</Aviso>}
+                {pesoIdeal != null && parseFloat(pesoOk) <= pesoIdeal && <p className="text-xs text-slate-400 mt-1">El peso corregido solo aplica si el peso real es mayor que el ideal.</p>}
               </Field>
               <Field label="Peso real (kg) — se comparte con aminas, inducción, balance y anestésicos locales">
                 <input className={inputCls} type="number" value={pesoReal} onChange={(e) => setPesoReal(e.target.value)} placeholder="95" />
@@ -883,7 +901,7 @@ export default function App() {
                   {AMINAS.map((a) => <option key={a.nombre} value={a.nombre}>{a.nombre}</option>)}
                 </select>
               </Field>
-              {amSel && <p className="text-xs text-cyan-300 -mt-2 mb-4">Dosis habitual: {amSel.min} – {amSel.max} mcg/kg/min</p>}
+              {amSel && <p className="text-xs text-cyan-300 -mt-2 mb-4">Dosis habitual: {amSel.min} – {amSel.max} mcg/kg/min{amSel.nota ? `. ${amSel.nota}` : ""}</p>}
               {amSel?.dil.length > 0 && (
                 <div className="mb-4">
                   <div className="text-xs text-slate-400 mb-1.5">Diluciones comunes (confirma la de tu hospital)</div>
@@ -1004,7 +1022,7 @@ export default function App() {
                     </div>
                     <div>
                       <div className="text-[13px] text-slate-300 mb-1">Balance neto</div>
-                      <Readout value={io.balance} unit="ml" size="text-2xl" />
+                      <Readout value={malos.balance.length ? "—" : io.balance} unit="ml" size="text-2xl" />
                     </div>
                   </div>
                 </div>

@@ -70,7 +70,7 @@ export const AMINAS = [
   { nombre: "Adrenalina", min: 0.02, max: 0.5, dil: [[4, 250]] },
   { nombre: "Dopamina", min: 0.5, max: 20, dil: [[200, 250], [400, 250]] },
   { nombre: "Dobutamina", min: 2, max: 20, dil: [[250, 250], [500, 250]] },
-  { nombre: "Fenilefrina", min: 0.5, max: 6, dil: [] },
+  { nombre: "Fenilefrina", min: 0.5, max: 1.4, nota: "En choque vasodilatador, hasta 6.", dil: [] },
   { nombre: "Milrinona", min: 0.125, max: 0.75, dil: [] },
 ];
 
@@ -105,7 +105,7 @@ export function Caprini({ sel, setSel }) {
   const riesgo = total === 0 ? "Muy bajo" : total <= 2 ? "Bajo" : total <= 4 ? "Moderado" : "Alto";
   return (
     <div>
-      <div className="sticky top-0 z-10 bg-[#0A0E0D] py-2 mb-2 border-b border-emerald-400/40 flex justify-between items-center">
+      <div className="py-2 mb-2 border-b border-emerald-400/40 flex justify-between items-center">
         <span className="text-sm text-slate-200">Caprini: <b className="text-emerald-300">{total} {total === 1 ? "pt" : "pts"}</b></span>
         <span className="text-sm text-emerald-300">Riesgo {riesgo.toLowerCase()}</span>
       </div>
@@ -131,7 +131,7 @@ export function anionGap(na, cl, hco3, alb) {
   const corregido = isNaN(a) ? null : ag + 2 * (4 - a);
   const usado = corregido ?? ag;
   let delta = null;
-  // Delta-delta solo con brecha elevada (>13) y HCO3 por debajo de 24. Se toma 12 como brecha normal.
+  // Delta-delta solo con brecha elevada (>13) y HCO3 < 24. Brecha normal 12 (supuesto, no viene de Barash).
   if (usado > 13 && h < 24) delta = (usado - 12) / (24 - h);
   const r = (x) => (x == null ? null : Math.round(x * 10) / 10);
   return { ag: r(ag), corregido: r(corregido), usado: r(usado), delta: r(delta) };
@@ -142,7 +142,7 @@ export const FUENTES_MODULO = {
   peso: ["Peso predicho: Barash, Anestesia Clínica 8a ed, PDF p. 2041.", "Peso ideal y corregido: Márquez Cabrera A., Guía de valoración preanestésica, p. 8."],
   ett: ["Fórmula pediátrica: Barash 8a ed, PDF p. 1984 (con globo, mayores de 2 años).", "Menores de 1 año y adulto: " + SIN],
   ventmec: ["Vt con peso predicho y valores de referencia: " + SIN],
-  aminas: ["Rangos: Keech, Anestesia. Secretos 6a ed, tabla 19.1 (PDF p. 402).", "Las diluciones sugeridas son de uso común, sin fuente formal: confirma la de tu hospital."],
+  aminas: ["Rangos: Keech, Anestesia. Secretos 6a ed, tabla 19.1 (PDF p. 402).", "Fenilefrina: etiqueta FDA (DailyMed): 0.5–1.4 en perioperatorio, hasta 6 en choque vasodilatador.", "Las diluciones sugeridas son de uso común, sin fuente formal: confirma la de tu hospital."],
   induccion: ["Barash 8a ed, PDF p. 1847; Secretos 6a ed, PDF pp. 330 y 356.", "Vecuronio difiere: Secretos da 0.1–0.2 mg/kg.", "Fentanilo y lidocaína: fuentes secundarias en línea.", "Presentaciones: Cuadro Básico IMSS, grupo Anestesia."],
   anestlocales: ["mg/kg: Secretos 6a ed, PDF p. 1315; NCBI Bookshelf NBK574554.", "Ropivacaína sin epinefrina difiere: otra fuente da 2.5 mg/kg.", "Topes absolutos: fuentes en línea; el de ropivacaína con epinefrina, sin confirmar."],
   balance: ["Holliday-Segar: Pocket Anesthesia Reference Card, p. 1.", "Tercer espacio: Márquez Cabrera, p. 7; Barash y Secretos lo cuestionan."],
