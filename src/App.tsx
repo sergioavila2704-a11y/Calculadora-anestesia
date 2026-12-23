@@ -568,6 +568,16 @@ export default function App() {
   };
   const INSTAGRAM_USER = "anestesiapp";
 
+  // Cambia la clave cuando haya una actualización nueva para que el aviso reaparezca.
+  const CLAVE_NOVEDADES = "novedades_sin_internet_dismissed";
+  const [novedadesOpen, setNovedadesOpen] = useState(() => {
+    try { return localStorage.getItem(CLAVE_NOVEDADES) !== "1"; } catch (e) { return true; }
+  });
+  const cerrarNovedades = () => {
+    setNovedadesOpen(false);
+    try { localStorage.setItem(CLAVE_NOVEDADES, "1"); } catch (e) { /* sin storage */ }
+  };
+
   const compartirApp = async () => {
     const shareData = {
       title: "AnestesiApp",
@@ -712,6 +722,24 @@ export default function App() {
       {shareToast && (
         <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-emerald-400/15 border border-emerald-400/50 text-emerald-300 text-xs px-4 py-2 rounded-full">
           {shareToast}
+        </div>
+      )}
+
+      {novedadesOpen && (
+        <div role="status" className="m-3 rounded-xl bg-emerald-400/15 border-2 border-emerald-400 px-4 py-3 flex items-start gap-3">
+          <span className="text-xl leading-none">🚀</span>
+          <div className="flex-1 leading-relaxed">
+            <div className="text-sm font-semibold text-emerald-300">Actualización: AnestesiApp ya funciona sin internet</div>
+            <div className="text-xs text-slate-200 mt-1">Ábrela una vez con señal para guardarla en tu dispositivo.</div>
+            <div className="text-xs font-semibold text-amber-300 mt-2">Próximamente, nuevos módulos:</div>
+            <ul className="text-xs text-slate-200 list-disc pl-4">
+              <li>Concentración plasmática</li>
+              <li>Dilución de anestésicos locales</li>
+              <li>Bloqueo caudal con cálculo de dosis</li>
+              <li>Tiempos de cirugía y anestesia</li>
+            </ul>
+          </div>
+          <button onClick={cerrarNovedades} className="text-emerald-300 text-2xl leading-none px-1" aria-label="Cerrar aviso">×</button>
         </div>
       )}
 
