@@ -570,7 +570,7 @@ export default function App() {
   const INSTAGRAM_USER = "anestesiapp";
 
   // Cambia la clave cuando haya una actualización nueva para que el aviso reaparezca.
-  const CLAVE_NOVEDADES = "novedades_sin_internet_dismissed";
+  const CLAVE_NOVEDADES = "novedades_2026_12_23_dismissed";
   const [novedadesOpen, setNovedadesOpen] = useState(() => {
     try { return localStorage.getItem(CLAVE_NOVEDADES) !== "1"; } catch (e) { return true; }
   });
@@ -701,14 +701,11 @@ export default function App() {
           </button>
           <button
             onClick={() => setShowFeedback(true)}
-            className="h-7 w-7 sm:w-auto sm:pl-2.5 sm:pr-3 rounded-full border border-slate-700 text-slate-400 flex items-center justify-center gap-1.5 text-xs font-medium hover:border-emerald-400 hover:text-emerald-300"
-            aria-label="Comentarios"
-            title="Enviar comentarios o sugerencias"
+            className="h-8 px-3 rounded-full bg-gradient-to-r from-fuchsia-600 via-pink-500 to-orange-400 text-white flex items-center text-xs font-bold shadow-lg shadow-pink-500/40 hover:brightness-110"
+            aria-label="Instagram de AnestesiApp"
+            title="Instagram: sugerencias y errores"
           >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-            </svg>
-            <span className="hidden sm:inline">Comentarios</span>
+            Instagram
           </button>
           <button
             onClick={() => setShowIntro(true)}
@@ -730,8 +727,8 @@ export default function App() {
         <div role="status" className="m-3 rounded-xl bg-emerald-400/15 border-2 border-emerald-400 px-4 py-3 flex items-start gap-3">
           <span className="text-xl leading-none">🚀</span>
           <div className="flex-1 leading-relaxed">
-            <div className="text-sm font-semibold text-emerald-300">Actualización: AnestesiApp ya funciona sin internet</div>
-            <div className="text-xs text-slate-200 mt-1">Ábrela una vez con señal para guardarla en tu dispositivo.</div>
+            <div className="text-sm font-semibold text-emerald-300">Actualización: peso predicho y potasio corregidos</div>
+            <div className="text-xs text-slate-200 mt-1">Ahora también hay términos de uso, y la app funciona sin internet.</div>
             <div className="text-xs font-semibold text-amber-300 mt-2">Próximamente, nuevos módulos:</div>
             <ul className="text-xs text-slate-200 list-disc pl-4">
               <li>Concentración plasmática</li>
@@ -757,21 +754,21 @@ export default function App() {
       )}
 
       {feedbackBannerOpen && (
-        <div className="sm:hidden bg-slate-900/60 border-b border-slate-800 px-4 py-2 flex items-center gap-2">
+        <div className="sm:hidden m-3 rounded-xl bg-gradient-to-r from-fuchsia-600 via-pink-500 to-orange-400 px-4 py-3 flex items-center gap-2">
           <button
             onClick={() => setShowFeedback(true)}
             className="flex-1 flex items-center gap-2 text-left"
             aria-label="Enviar comentarios por Instagram"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-300 shrink-0">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white shrink-0">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>
-            <span className="flex-1 text-xs text-slate-300 leading-snug">
-              <span className="text-emerald-300 font-semibold">¿Sugerencias o errores?</span> Cuéntanos por Instagram
+            <span className="flex-1 text-sm text-white leading-snug">
+              <span className="font-bold">¿Sugerencias o errores?</span> Cuéntanos por Instagram
             </span>
-            <span className="text-emerald-300 text-sm leading-none">›</span>
+            <span className="text-white text-xl leading-none">›</span>
           </button>
-          <button onClick={cerrarFeedbackBanner} className="text-slate-500 text-lg leading-none px-1" aria-label="Cerrar aviso">×</button>
+          <button onClick={cerrarFeedbackBanner} className="text-white/80 text-lg leading-none px-1" aria-label="Cerrar aviso">×</button>
         </div>
       )}
 
