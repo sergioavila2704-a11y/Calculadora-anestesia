@@ -25,3 +25,7 @@ dist-ssr
 
 # HyperFrames
 .hyperframes
+
+# Videos armados (se generan con motor/construir.py)
+videos/_salida
+__pycache__

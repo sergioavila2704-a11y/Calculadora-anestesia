@@ -1,0 +1,44 @@
+<escena fondo="tela" de="0" a="pac-.35">
+<path d="M504 760V840" stroke="#dff1f8" stroke-width="12"/>{{bolsa|bo|504|640|.72|NOREPI|4 mg}}
+{{bomba|bb|504|1040|1}}
+<g transform="translate(504 1040)"><g id="la"><text y="-84" text-anchor="middle" font-size="42" font-weight="700" fill="#8fb8a8">mcg/kg/min</text><text y="24" text-anchor="middle" font-size="110" font-weight="800" fill="#34d399">0.1</text></g><g id="lb"><text y="-84" text-anchor="middle" font-size="42" font-weight="700" fill="#8fb8a8">mL/hora</text><text y="24" text-anchor="middle" font-size="110" font-weight="800" fill="#fde047">¿ ?</text></g></g>
+</escena>
+<escena fondo="tela" de="pac-.35" a="bolsa-.3">
+{{cabeza|pa|320|720|1.25}}{{solido|k70|690|560|290|70 kg|amarillo}}
+{{chip|x1|690|680|330|0.1|blanco}}{{chip|x70|690|796|330|× 70 kg|blanco|52}}{{chip|x60|690|912|330|× 60 min|blanco|52}}
+{{tarjeta|c420|504|1150|Dosis por hora|420|mcg|0.1 × 70 × 60}}
+</escena>
+<escena fondo="oscuro" de="bolsa-.3" a="divide-.3">
+{{bolsa|b2|600|800|1.25|SOLUCIÓN|250 mL}}
+{{frasco|f2|250|840|1.1|NOREPI|4 mg}}
+{{solido|c16|504|1180|520|16 mcg/mL}}
+</escena>
+<escena fondo="oscuro" de="divide-.3" a="ojo-.25">
+{{chip|q1|504|600|600|420 mcg ÷ 16 mcg/mL|amarillo|50}}
+{{bomba|b3|504|920|1.15}}
+<g transform="translate(504 920) scale(1.15)"><text y="-84" text-anchor="middle" font-size="42" font-weight="700" fill="#8fb8a8">mL/hora</text><text id="lcd" y="24" text-anchor="middle" font-size="116" font-weight="800" fill="#34d399">0.00</text></g>
+<text x="504" y="1298" text-anchor="middle" font-size="28" font-weight="600" fill="#cbd5d1">Apoyo educativo. No sustituye el criterio clínico.</text>
+</escena>
+<escena fondo="tela" de="ojo-.25" a="app-.25">
+{{bolsa|b4|504|780|1.35|NOREPI|?}}{{solido|dil|504|1170|680|Confirma tu dilución|amarillo|62}}
+</escena>
+<sfx>
+pop d01+.8 .22
+whoosh-short pac-.4 .22
+pop k70+.7 .2
+pop v420+1 .2
+whoosh-short bolsa-.35 .22
+click-soft mg4+.5 .4
+pop c16+.6 .22
+click-soft y16+.7 .4
+sparkle v26+1.6 .16
+pop dil+.6 .22
+</sfx>
+<script>
+camara(1,0,1.2);pop("#la",A.d01);tl.to("#la",{opacity:0,duration:.15},A.cuantos-.1);pop("#lb",A.cuantos);
+camara(2,A.pac-.35);pop("#k70",A.k70);pop("#x1",A.x1);pop("#x70",A.x70);pop("#x60",A.x60);pop("#c420",A.v420,{de:.6});parpadea("pa",A.k70+.8);
+camara(3,A.bolsa-.3);entra("#f2",A.mg4-.2,{x:-600});tl.fromTo("#b2_nivel",{attr:{fill:"#e8f6fc"}},{attr:{fill:"#8fd3c0"},duration:1.2},A.ml250);tiembla("#b2",A.ml250,7,5);pop("#c16",A.c16);
+camara(4,A.divide-.3);pop("#q1",A.y420);const L={v:0};tl.to(L,{v:26.25,duration:1.1,ease:"power3.out",onUpdate:()=>{$("#lcd").textContent=L.v.toFixed(2)}},A.v26-.1);
+tl.fromTo("#b3_luz",{opacity:1},{opacity:.15,duration:.4,yoyo:true,repeat:9,ease:"none"},A.v26);
+camara(5,A.ojo-.25);pop("#dil",A.dil);tiembla("#b4",A.dil,5,5);
+</script>

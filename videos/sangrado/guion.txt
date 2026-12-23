@@ -1,0 +1,8 @@
+[curious] ¿Cuánto puede *sangrar@sangrar tu paciente / antes de pensar@pensar en transfundir?
+Mira: una mujer@mujer de *60@k60=sesenta kilos. / A 65@m65=sesenta_y_cinco mililitros por kilo, / tiene *3,900@v3900=tres_mil_novecientos de sangre.
+Su hematocrito@hto es *39,@h39=treinta_y_nueve, / y no quieres bajar de *30.@h30=treinta.
+Son nueve@nueve puntos de margen. / Divídelos@divide entre 39,@e39=treinta_y_nueve, / y multiplica@multi por su sangre:
+¡*900@v900=Novecientos mililitros! 
+[serious] Pero ojo:@ojo es una guía. / Manda el *paciente,@manda no el número.
+[cheerfully] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+El *link@link está en mi perfil. / ¡Sígueme@sig para más!@fin

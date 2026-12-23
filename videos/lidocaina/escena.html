@@ -1,0 +1,43 @@
+<escena fondo="tela" de="0" a="pac-.3">
+{{frasco|fr|340|830|1.7|LIDOCAÍNA|2%}}
+{{jeringa|je|690|860|1.1}}
+{{no|no1|504|860|1.5}}
+</escena>
+<escena fondo="tela" de="pac-.3" a="alto-.2">
+{{cabeza|pa|320|680|1.25}}{{solido|k70|690|600|290|70 kg|amarillo}}
+{{chip|d45|690|760|330|× 4.5 mg/kg|amarillo|46}}
+{{tarjeta|c315|504|1060|Según su peso|315|mg|70 × 4.5}}
+</escena>
+<escena fondo="oscuro" de="alto-.2" a="app-.25">
+{{medidor|m|504|800|mg}}<g transform="translate(504 770) scale(.62)">{{frasco|f2|0|0|1|LIDOCAÍNA|2%}}</g>
+{{chip|to|504|1190|640|Tope sin epinefrina: 300 mg|rojo|44}}
+{{chip|c2|504|1190|640|300 mg ÷ 20 mg/mL|amarillo}}
+{{solido|ml|504|1190|400|15 mL}}
+{{chip|c7|504|1190|640|70 kg × 7 mg/kg|azul}}
+{{solido|ep|504|1190|640|490 mg con epinefrina||54}}
+<text x="504" y="1298" text-anchor="middle" font-size="28" font-weight="600" fill="#cbd5d1">Apoyo educativo. No sustituye el criterio clínico.</text>
+</escena>
+<sfx>
+pop demas .3
+whoosh-short pac-.35 .22
+pop k70+.75 .22
+pop v315+.95 .2
+impact-bass-1 alto+.05 .35
+click-soft tope+.6 .4
+sparkle v15+.7 .15
+pop epi+.75 .22
+sparkle v490+1.3 .13
+</sfx>
+<script>
+camara(1,0,1.25);tl.to("#je_emb",{y:-150,duration:.01},0);tl.set("#je_liq",{attr:{height:50}},0);
+tl.to("#je_emb",{y:70,duration:1.3,ease:"power1.inOut"},A.lido).to("#je_liq",{attr:{height:270},duration:1.3,ease:"power1.inOut"},A.lido);tl.set("#no1",{opacity:0},0);tiembla("#je",A.demas,13,7);
+sello("#no1",A.demas+.35);
+camara(2,A.pac-.3);pop("#k70",A.k70);pop("#d45",A.d45);pop("#c315",A.v315,{de:.6});
+camara(3,A.alto-.2);const M=medidor("m",600,50,100);M.ir(315,A.alto-.2,.3);M.arco("r",300,600,A.alto,.5);M.alarma(A.alto+.1);
+pop("#to",A.sinepi);M.ir(300,A.tope,.4);M.arco("v",0,300,A.tope,.6);M.bien(A.tope+.4);
+sale("#to",A.conc-.2);pop("#c2",A.dos);sale("#c2",A.v15-.2);pop("#ml",A.v15);tiembla("#ml",A.ni,5,6);
+sale("#ml",A.epi-.4);pop("#c7",A.siete);tl.to("#m_ar",{opacity:0,duration:.3},A.siete);
+M.ir(490,A.v490,.8,"power2.inOut");sale("#c7",A.v490-.2);pop("#ep",A.v490);
+const p=$("#m_av").cloneNode();p.id="m_a2";p.setAttribute("stroke","#7dd3fc");$("#m_av").after(p);
+{const a=v=>(-135+v/600*270-90)*Math.PI/180,q=v=>[296*Math.cos(a(v)),296*Math.sin(a(v))];p.setAttribute("d",`M${q(300)}A296 296 0 0 1 ${q(490)}`);gsap.set(p,{strokeDasharray:"100 200",strokeDashoffset:100});tl.set(p,{opacity:1},A.v490).to(p,{strokeDashoffset:0,duration:.8,ease:"power2.inOut"},A.v490)}
+</script>

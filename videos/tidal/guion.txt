@@ -1,0 +1,7 @@
+[curious] ¿Calculas *el_volumen_tidal@tidal / con el peso@peso *real?@real ¡Cuidado!
+Los pulmones@pulm no crecen con los *kilos...@kilos / crecen@crecen con la *estatura.@estatura
+[warmly] Mira: una mujer@mujer de *165@talla=ciento_sesenta_y_cinco centímetros@cm / tiene un peso predicho@pred de *57@n57=cincuenta_y_siete kilos.
+Multiplícalo@mult por *6@seis=seis a *8@ocho=ocho mililitros por kilo... / y listo: entre *342@v342=trescientos_cuarenta_y_dos y *456@v456=cuatrocientos_cincuenta_y_seis mililitros.
+[serious] ¿Y con sus *95@k95=noventa_y_cinco kilos reales? / ¡Le meterías@meter hasta *760!@v760=setecientos_sesenta!
+[cheerfully] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+El *link@link está en mi perfil. / ¡Sígueme@sig para más!@fin

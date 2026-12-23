@@ -1,0 +1,7 @@
+[curious] Calcio@calcio en *7.6.@v76=siete_punto_seis. / ¿De verdad@verdad está *bajo?@bajo
+Antes de correr, mira la@mira *albúmina.@alb / Está en *2.5.@v25=dos_punto_cinco. / Y cuando la albúmina baja,@baja / el calcio total *engaña.@engana
+Corrígelo:@corr 4@c4=cuatro menos 2.5@m25=dos_punto_cinco es 1.5.@r15=uno_punto_cinco. / Por *0.8,@p08=cero_punto_ocho, te da *1.2.@r12=uno_punto_dos.
+Súmalo@suma al calcio... / ¡y el real es *8.8!@v88=ocho_punto_ocho!
+[serious] Y si puedes,@ojo / pide el calcio *iónico.@ion Es el mejor.
+[cheerfully] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+El *link@link está en mi perfil. / ¡Sígueme@sig para más!@fin

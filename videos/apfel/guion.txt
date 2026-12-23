@@ -1,0 +1,7 @@
+[curious] ¿Tu paciente va a *vomitar@vomitar / después@despues de la anestesia? 
+Hazte cuatro@cuatro preguntas. / ¿Es *mujer?@q1 ¿No *fuma?@q2 / ¿Ya se ha *mareado@q3 o vomitado antes? / ¿Va a recibir *opioides?@q4
+Cada *sí@si es un punto.@punto / Con uno,@p1 *20%.@v20=veinte_por_ciento. Con dos,@p2 *40.@v40=cuarenta. / Con tres,@p3 *60.@v60=sesenta.
+[serious] ¿Y con los cuatro?@p4 / ¡*80@v80=Ochenta por ciento de riesgo! 
+Se llama score de *Apfel,@apfel y te ayuda@ayuda / a decidir la profilaxis a tiempo.
+[cheerfully] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+El *link@link está en mi perfil. / ¡Sígueme@sig para más!@fin

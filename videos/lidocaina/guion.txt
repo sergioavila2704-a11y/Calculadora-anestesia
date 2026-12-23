@@ -1,0 +1,7 @@
+[curious] ¿Cuánta *lidocaína@lido / es *demasiada?@demas
+Tu paciente@pac pesa *70@k70=setenta kilos. / A *4.5@d45=cuatro_punto_cinco miligramos por kilo, / te da *315.@v315=trescientos_quince.
+[serious] ¡Pero alto!@alto Sin epinefrina,@sinepi / el tope es *300@tope=trescientos miligramos.
+Si la tienes al@conc *2%,@dos=dos_por_ciento, / son *15@v15=quince mililitros. ¡Ni uno más!@ni
+[curious] ¿Y con *epinefrina?@epi / Hasta *7@siete=siete por kilo: / *490@v490=cuatrocientos_noventa miligramos.
+[cheerfully] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+El *link@link está en mi perfil. / ¡Sígueme@sig para más!@fin

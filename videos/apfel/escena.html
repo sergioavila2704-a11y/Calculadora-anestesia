@@ -1,0 +1,40 @@
+<escena fondo="tela" de="0" a="cuatro-.35">
+{{cabeza|pa|504|780|2}}
+<g transform="translate(504 1160)"><g id="pal"><use href="#palangana" transform="scale(1.25)"/></g></g>
+</escena>
+<escena fondo="tela" de="cuatro-.35" a="si-.2"><g id="lista"></g></escena>
+<escena fondo="oscuro" de="si-.2" a="apfel-.25">
+{{medidor|m|504|800|% de riesgo}}
+{{cabeza|p3|504|775|.92}}
+<g id="puntos"></g>
+<text x="504" y="1298" text-anchor="middle" font-size="28" font-weight="600" fill="#cbd5d1">Apoyo educativo. No sustituye el criterio clínico.</text>
+</escena>
+<escena fondo="tela" de="apfel-.25" a="app-.25">
+<g transform="translate(504 800)"><g id="tab"><rect x="-350" y="-270" width="700" height="560" rx="48" fill="#0b1211" stroke="#34d399" stroke-width="6"/><text y="-196" text-anchor="middle" font-size="52" font-weight="800" fill="#fff">Score de Apfel</text><g id="barras"></g></g></g>
+{{solido|pro|504|1180|600|Profilaxis a tiempo||60}}
+</escena>
+<sfx>
+whoosh-short despues-.2 .22
+click-soft q1+.4 .6
+click-soft q2+.4 .6
+click-soft q3+.4 .6
+click-soft q4+.75 .6
+impact-bass-1 v80+.95 .35
+pop ayuda .25
+</sfx>
+<script>
+camara(1,0,1.3);enferma("pa",A.vomitar);tiembla("#pa",A.vomitar+.1,13,6);entra("#pal",A.despues-.2,{y:900});
+["Es mujer","No fuma","Mareo o vómito previo","Opioides después"].forEach((s,i)=>{const y=580+i*165,q=A["q"+(i+1)];
+ const o=el("#lista","g",{transform:`translate(504 ${y})`}),k=el("#lista","g",{});o.append(k);k.id="f"+i;
+ el("#f"+i,"rect",{x:-360,y:-66,width:720,height:132,rx:34,fill:"#0b1211",stroke:"#5b6b68","stroke-width":5});const r=el("#f"+i,"rect",{x:-360,y:-66,width:720,height:132,rx:34,fill:"rgba(52,211,153,.16)",stroke:"#34d399","stroke-width":7,id:"on"+i});
+ el("#f"+i,"text",{x:-228,y:18,"font-size":50,"font-weight":800,fill:"#fff"},s);el("#f"+i,"circle",{cx:-290,cy:0,r:36,fill:"none",stroke:"#8b9a97","stroke-width":6});
+ const c=el("#f"+i,"g",{id:"ck"+i});c.innerHTML='<circle cx="-290" cy="0" r="38" fill="#34d399"/><path d="M-307 1L-295 14L-272 -14" fill="none" stroke="#06251a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>';
+ entra("#f"+i,A.cuatro-.3+i*.09,{x:900});tl.set("#on"+i,{opacity:0},0);tl.to("#on"+i,{opacity:1,duration:.15},q+.25);pop("#ck"+i,q+.25)});
+camara(2,A.cuatro-.35,1.15);
+camara(3,A.si-.2);const M=medidor("m",100,5,20);
+for(let i=0;i<4;i++){const x=504+(i-1.5)*130;const o=el("#puntos","g",{transform:`translate(${x} 1200)`});o.innerHTML=`<circle r="46" fill="#0b1211" stroke="#8b9a97" stroke-width="6"/><g id="pt${i}"><circle r="46" fill="${i<3?'#fde047':'#ff6a5e'}"/><text y="18" text-anchor="middle" font-size="52" font-weight="800" fill="#0b1211">${i+1}</text></g>`;pop("#pt"+i,A["p"+(i+1)])}
+[[1,20],[2,40],[3,60],[4,80]].forEach(([k,v])=>M.ir(v,A["v"+v]-.05,.5));M.arco("r",0,80,A.v80,.6);M.alarma(A.v80+.4);
+tl.to("#p3_verde",{opacity:.35,duration:.4},A.v40).to("#p3_verde",{opacity:.7,duration:.4},A.v60);enferma("p3",A.v80);
+camara(4,A.apfel-.25);["#34d399","#a3e635","#fde047","#fb923c","#ff6a5e"].forEach((c,i)=>{const v=[10,20,40,60,80][i],x=-248+i*124,h=v*3.7;const b=el("#barras","g",{});b.innerHTML=`<rect id="ba${i}" x="${x-42}" y="${210-h}" width="84" height="${h}" rx="12" fill="${c}"/><text x="${x}" y="${194-h}" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">${v}%</text><text x="${x}" y="258" text-anchor="middle" font-size="38" font-weight="800" fill="#cbd5d1">${i}</text>`;tl.fromTo("#ba"+i,{scaleY:0,transformOrigin:"50% 100%"},{scaleY:1,duration:.5,ease:"power3.out"},A.apfel-.1+i*.08)});
+pop("#pro",A.ayuda+.1);
+</script>

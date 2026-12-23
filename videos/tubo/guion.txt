@@ -1,0 +1,7 @@
+[curious] ¿Qué *tubo@tubo le pones / a un niño@nino de *6_años?@edad=seis_años?
+Fácil: divide la edad@divide entre *4@cuatro=cuatro... / y súmale@suma *3.5.@tres=tres_punto_cinco. / Te da@da un tubo *5.0@cinco=del_cinco con globo.@globo
+¿Sin@sin globo? Entonces súmale *4:@mas4=cuatro: / te toca un *5.5.@cinco5=cinco_punto_cinco.
+[curious] ¿Y hasta dónde@donde lo metes? / La edad entre *2,@entre2=dos, más@mas12 *12:@doce=doce: / ¡*15@quince=quince centímetros! 
+[serious] Ojo:@ojo esta fórmula es para / mayores de *2_años.@mayores=dos_años.
+[cheerfully] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+El *link@link está en mi perfil. / ¡Sígueme@sig para más!@fin

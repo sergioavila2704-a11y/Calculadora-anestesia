@@ -1,0 +1,7 @@
+[curious] *Norepinefrina@nore a *0.1.@d01=cero_punto_uno. / ¿A cuántos@cuantos mililitros por hora la pones?
+Tu paciente@pac pesa *70@k70=setenta kilos. / Multiplica@mult 0.1@x1=cero_punto_uno por 70,@x70=setenta, por 60@x60=sesenta minutos: / *420@v420=cuatrocientos_veinte microgramos por hora.
+Ahora, la bolsa.@bolsa / 4@mg4=Cuatro miligramos en 250@ml250=doscientos_cincuenta / son *16@c16=dieciséis microgramos por mililitro.
+Divide@divide 420@y420=cuatrocientos_veinte entre 16,@y16=dieciséis, / y listo: ¡*26.25@v26=veintiséis_punto_veinticinco mililitros por hora!
+[serious] Eso sí:@ojo confirma siempre / la *dilución@dil de tu hospital.
+[cheerfully] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+El *link@link está en mi perfil. / ¡Sígueme@sig para más!@fin

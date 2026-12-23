@@ -1,0 +1,46 @@
+<escena fondo="tela" de="0" a="divide-.45">
+<g transform="translate(504 640)"><g id="t1"><use href="#ett" transform="scale(1.05)"/></g></g><g transform="translate(504 760)"><g id="t2"><use href="#ett" transform="scale(.84)"/></g></g><g transform="translate(504 860)"><g id="t3"><use href="#ett" transform="scale(.64)"/></g></g>
+{{cabeza|ni|504|1000|1.3|nino}}
+{{solido|ed|504|1236|330|6 años|amarillo}}
+</escena>
+<escena fondo="oscuro" de="divide-.45" a="donde-.25">
+{{chip|q1|504|580|620|6 años ÷ 4 = 1.5}}
+{{chip|q2|504|720|360|+ 3.5}}{{chip|q3|504|720|360|+ 4|azul}}
+<g transform="translate(520 900)"><g id="tt"><g transform="translate(150 6) rotate(-14)"><g id="glo"><ellipse rx="62" ry="50" fill="#7dd3fc" opacity=".85" stroke="#2f7fbd" stroke-width="5"/><path d="M-34 -24C-18 -36 8 -38 26 -30" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/></g></g><use href="#ett" transform="scale(1.02)"/></g></g>
+{{solido|r1|504|1130|610|Tubo 5.0 con globo||60}}{{solido|r2|504|1130|610|Tubo 5.5 sin globo|azul|60}}
+</escena>
+<escena fondo="tela" de="donde-.25" a="ojo-.2">
+<g transform="translate(400 960)"><g id="pu"><use href="#pulmones" transform="scale(.86) translate(-300 -190)"/></g></g>
+{{cabeza|n2|400|600|1.05|nino}}
+<clipPath id="ct"><rect id="ctr" x="340" y="690" width="120" height="0"/></clipPath><g clip-path="url(#ct)"><rect x="384" y="690" width="32" height="280" rx="14" fill="#dff1f8" stroke="#2f7fbd" stroke-width="6"/><path d="M384 730H400M384 770H400M384 810H400M384 850H400M384 890H400" stroke="#2f6d86" stroke-width="5"/></g>
+<rect x="380" y="684" width="40" height="22" rx="8" fill="#3f8fd0" id="con"/>
+{{chip|p1|742|600|280|6 ÷ 2 = 3|amarillo|50}}{{chip|p2|742|730|280|+ 12}}
+{{tarjeta|p3|504|1090|Profundidad en la comisura|15|cm|edad ÷ 2 + 12}}
+</escena>
+<escena fondo="tela" de="ojo-.2" a="app-.25">
+{{cabeza|n3|504|780|1.8|nino}}
+{{solido|ma|504|1130|640|Mayores de 2 años|amarillo|62}}
+<text x="504" y="1250" text-anchor="middle" font-size="30" font-weight="600" fill="#fff">Apoyo educativo. No sustituye el criterio clínico.</text>
+</escena>
+<sfx>
+whoosh-short nino-.35 .22
+pop edad+.75 .25
+pop cuatro+.5 .22
+pop tres+.8 .22
+sparkle cinco+.9 .13
+click-soft sin+.3 .5
+pop mas4+.6 .22
+pop entre2+.45 .2
+sparkle quince+.9 .15
+pop mayores+.7 .25
+</sfx>
+<script>
+camara(1,0,1.2);gsap.set(["#t1","#t2","#t3"],C);tl.fromTo("#t1",{y:0},{y:0,duration:.01},0);entra("#t2",A.tubo,{x:900,r:30});entra("#t3",A.tubo+.15,{x:-900,r:-30});
+tl.to(["#t1","#t2","#t3"],{y:-100,scale:.8,duration:.5,ease:"power3.inOut"},A.nino-.5);entra("#ni",A.nino-.35,{y:1100});pop("#ed",A.edad);parpadea("ni",A.edad+.9);
+camara(2,A.divide-.45);pop("#q1",A.cuatro);pop("#q2",A.tres);entra("#tt",A.divide-.3,{x:-1000});pop("#r1",A.cinco);
+tl.fromTo("#glo",{...C,scale:0},{scale:1,duration:.5,ease:"back.out(1.6)"},A.globo);tl.to("#glo",{scale:0,duration:.3,ease:"power2.in"},A.sin+.3);
+sale("#r1",A.sin+.3);sale("#q2",A.mas4-.15);pop("#q3",A.mas4);pop("#r2",A.cinco5);
+camara(3,A.donde-.25);respira("#pu",A.donde,5,.04);pop("#p1",A.entre2-.2);pop("#p2",A.mas12);tl.to("#ctr",{attr:{height:212},duration:1.6,ease:"power2.inOut"},A.entre2);
+tl.to("#cam3",{y:-60,duration:.5,ease:"power3.inOut"},A.quince-.2);pop("#p3",A.quince,{de:.6});
+camara(4,A.ojo-.2);pop("#ma",A.mayores);parpadea("n3",A.mayores+.8);
+</script>

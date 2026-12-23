@@ -1,0 +1,36 @@
+<escena fondo="tela" de="0" a="mira-.35">
+{{tubito|tu|504|800|1.5|Ca|#c81e33|#f59e0b}}
+{{solido|v76|504|1190|460|7.6 mg/dL|amarillo}}
+<g transform="translate(770 780)"><g id="fl"><path d="M0 -110V90M-58 34L0 96L58 34" stroke="#ff6a5e" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</escena>
+<escena fondo="tela" de="mira-.35" a="corr-.3">
+{{tubito|al|330|790|1.35|Albúmina|#f2c94c|#f59e0b}}{{tubito|ca|690|790|1.35|Ca|#c81e33|#f59e0b}}
+{{solido|v25|330|1160|330|2.5 g/dL|amarillo|58}}{{solido|w76|690|1160|330|7.6|amarillo|58}}
+{{no|no1|690|800|1.05}}
+</escena>
+<escena fondo="oscuro" de="corr-.3" a="ojo-.25">
+<text x="504" y="500" text-anchor="middle" font-size="44" font-weight="700" fill="#fff">Corrección por albúmina</text>{{chip|q1|504|590|600|4 − 2.5|amarillo|62}}{{chip|q1b|504|590|600|4 − 2.5 = 1.5|amarillo|62}}{{chip|q2|504|712|600|1.5 × 0.8|azul|62}}{{chip|q2b|504|712|600|1.5 × 0.8 = 1.2|azul|62}}{{chip|q3|504|834|600|7.6 + 1.2|blanco|62}}
+{{tarjeta|res|504|1085|Calcio corregido|8.8|mg/dL|7.6 + 0.8 × (4 − 2.5)}}
+<text x="504" y="1298" text-anchor="middle" font-size="28" font-weight="600" fill="#cbd5d1">Apoyo educativo. No sustituye el criterio clínico.</text>
+</escena>
+<escena fondo="tela" de="ojo-.25" a="app-.25">
+{{tubito|io|504|790|1.5|Ca²⁺|#c81e33|#34d399}}
+{{solido|ion|504|1180|620|Mejor: calcio iónico||58}}
+</escena>
+<sfx>
+pop v76+.8 .22
+click-soft bajo+.3 .4
+whoosh-short mira-.4 .22
+pop v25+.8 .22
+impact-bass-1 engana+.4 .3
+click-soft r15+.8 .4
+click-soft r12+.7 .4
+sparkle v88+.9 .16
+pop ion+.6 .22
+</sfx>
+<script>
+camara(1,0,1.25);tl.set("#fl",{opacity:0},0);pop("#v76",A.v76);tl.fromTo("#fl",{opacity:0,y:-60},{opacity:1,y:0,duration:.3,ease:"power3.out"},A.bajo);tl.to("#fl",{y:24,duration:.3,yoyo:true,repeat:5,ease:"sine.inOut"},A.bajo+.35);
+camara(2,A.mira-.35);entra("#ca",A.mira-.3,{x:700});entra("#al",A.alb-.1,{x:-700});pop("#v25",A.v25);pop("#w76",A.baja);sello("#no1",A.engana+.1);tiembla("#ca",A.engana+.32,7,7);
+camara(3,A.corr-.3);pop("#q1",A.c4);oculta("#q1",A.r15);pop("#q1b",A.r15,{de:1.1,d:.2});pop("#q2",A.p08);oculta("#q2",A.r12);pop("#q2b",A.r12,{de:1.1,d:.2});pop("#q3",A.suma);pop("#res",A.v88,{de:.5});
+camara(4,A.ojo-.25);pop("#ion",A.ion);
+</script>

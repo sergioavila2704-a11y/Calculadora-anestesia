@@ -1,0 +1,40 @@
+<escena fondo="tela" de="0" a="mujer-.35">
+{{bolsa|bo|504|760|1.35|SANGRE|?|#d11f35}}
+<g id="gotas"><g transform="translate(504 1140)"><use href="#gota" class="go"/></g><g transform="translate(504 1140)"><use href="#gota" class="go"/></g><g transform="translate(504 1140)"><use href="#gota" class="go"/></g><g transform="translate(504 1140)"><use href="#gota" class="go"/></g></g>
+</escena>
+<escena fondo="tela" de="mujer-.35" a="hto-.3">
+{{cabeza|pa|320|680|1.25}}{{solido|k60|690|600|290|60 kg|amarillo}}
+{{chip|m65|690|760|330|× 65 mL/kg|amarillo|48}}
+{{tarjeta|vol|504|1060|Su volumen de sangre|3,900|mL|60 × 65}}
+</escena>
+<escena fondo="oscuro" de="hto-.3" a="ojo-.25">
+<g transform="translate(300 850)"><g id="col"><rect x="-86" y="-300" width="172" height="640" rx="80" fill="#000" opacity=".4" transform="translate(8 12)"/><rect x="-86" y="-320" width="172" height="650" rx="80" fill="#eef6fa" opacity=".95"/><clipPath id="hc"><rect x="-68" y="-302" width="136" height="614" rx="64"/></clipPath><g clip-path="url(#hc)"><rect x="-68" y="-302" width="136" height="614" fill="#f5dc8a"/><rect id="gr" x="-68" y="73" width="136" height="260" fill="#c81e33"/></g><path d="M-44 -230V250" stroke="#fff" stroke-width="12" opacity=".55" stroke-linecap="round"/>
+<g id="l39"><path d="M-110 73H110" stroke="#fde047" stroke-width="7"/></g><g id="l30"><path d="M-110 128H110" stroke="#ff6a5e" stroke-width="7" stroke-dasharray="16 10"/></g></g></g>
+{{chip|h39|650|620|420|Hematocrito 39|amarillo|46}}{{chip|h30|650|750|420|Mínimo 30|rojo|46}}
+{{chip|n9|650|880|420|39 − 30 = 9|blanco|52}}{{chip|d39|650|1010|420|÷ 39|blanco|52}}{{chip|x39|650|1140|420|× 3,900 mL|blanco|52}}
+{{tarjeta|res|504|860|Sangrado permisible|900|mL|3,900 × (39 − 30) ÷ 39}}
+<text x="504" y="1298" text-anchor="middle" font-size="28" font-weight="600" fill="#cbd5d1">Apoyo educativo. No sustituye el criterio clínico.</text>
+</escena>
+<escena fondo="tela" de="ojo-.25" a="app-.25">
+{{cabeza|p4|504|780|1.8}}{{solido|gui|504|1130|660|Manda el paciente|amarillo|66}}
+</escena>
+<sfx>
+whoosh-short mujer-.4 .22
+pop k60+.7 .22
+pop v3900+1.4 .2
+pop h39+.8 .2
+pop h30+.6 .2
+click-soft nueve+.4 .4
+click-soft e39+.9 .4
+click-soft multi+.6 .4
+sparkle v900+1 .16
+pop manda+.3 .22
+</sfx>
+<script>
+camara(1,0,1.25);tl.fromTo("#bo_nivel",{attr:{y:-130}},{attr:{y:70},duration:A.mujer-A.sangrar,ease:"none"},A.sangrar);
+gsap.utils.toArray(".go").forEach((g,i)=>{for(let k=0;k<2;k++){const t=A.sangrar+i*.45+k*1.8;tl.fromTo(g,{y:-20,scale:.2,opacity:1,...C},{scale:.8,y:0,duration:.25,immediateRender:k==0},t).to(g,{y:900,duration:.6,ease:"power2.in"},t+.25)}tl.set(g,{opacity:0},0)});
+camara(2,A.mujer-.35);pop("#k60",A.k60);pop("#m65",A.m65);pop("#vol",A.v3900,{de:.6});parpadea("pa",A.k60+.9);
+camara(3,A.hto-.3);pop("#h39",A.h39);tl.fromTo("#l39",{opacity:0},{opacity:1,duration:.2},A.h39);pop("#h30",A.h30);tl.fromTo("#l30",{opacity:0},{opacity:1,duration:.2},A.h30);tl.to("#gr",{attr:{y:128},duration:.7,ease:"power2.inOut"},A.h30);
+pop("#n9",A.nueve);pop("#d39",A.divide);pop("#x39",A.multi);["#col","#h39","#h30","#n9","#d39","#x39"].forEach(s=>tl.to(s,{opacity:.12,duration:.25},A.v900-.15));pop("#res",A.v900,{de:.5});
+camara(4,A.ojo-.25);pop("#gui",A.manda);parpadea("p4",A.manda+.7);
+</script>
