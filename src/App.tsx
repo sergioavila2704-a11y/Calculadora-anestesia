@@ -1,5 +1,6 @@
 // @ts-nocheck
 import React, { useState, useMemo } from "react";
+import { DrugTable, AMINAS, CONC_AL, aMl, Aviso, Formula, Caprini, anionGap, Fuentes } from "./extras";
 
 // ---------- Fórmulas y datos clínicos ----------
 
@@ -305,22 +306,22 @@ function distensibilidadEstatica(vtMl, pplat, peep) {
 // ---------- UI ----------
 
 const MODULES = [
-  { id: "peso", eyebrow: "01", label: "Peso ideal / predicho / corregido", grupo: "Paciente" },
-  { id: "ett", eyebrow: "02", label: "Tubo endotraqueal", grupo: "Vía aérea y ventilación" },
-  { id: "ventmec", eyebrow: "03", label: "Ventilación mecánica", grupo: "Vía aérea y ventilación" },
-  { id: "aminas", eyebrow: "04", label: "Conversión de aminas", grupo: "Farmacología" },
-  { id: "induccion", eyebrow: "05", label: "Inducción y sedación", grupo: "Farmacología" },
-  { id: "anestlocales", eyebrow: "06", label: "Dosis máx. anestésicos locales", grupo: "Farmacología" },
-  { id: "balance", eyebrow: "07", label: "Balance de líquidos", grupo: "Líquidos y metabolismo" },
-  { id: "gasometria", eyebrow: "08", label: "Interpretación de gasometría", grupo: "Líquidos y metabolismo" },
-  { id: "hco3", eyebrow: "09", label: "Reposición de bicarbonato (HCO3)", grupo: "Líquidos y metabolismo" },
-  { id: "calcio", eyebrow: "10", label: "Calcio corregido por albúmina", grupo: "Líquidos y metabolismo" },
-  { id: "apfel", eyebrow: "11", label: "Score de Apfel (NVPO)", grupo: "Riesgo perioperatorio" },
-  { id: "sangrado", eyebrow: "12", label: "Volumen sanguíneo y sangrado permisible", grupo: "Riesgo perioperatorio" },
-  { id: "viaaerea", eyebrow: "R1", label: "Vía aérea difícil", grupo: "Referencia" },
-  { id: "scores", eyebrow: "R2", label: "ASA y Caprini", grupo: "Referencia" },
-  { id: "referencia", eyebrow: "R3", label: "Hemodinámica", grupo: "Referencia" },
-  { id: "potasio", eyebrow: "R4", label: "Reposición de potasio (K+)", grupo: "Referencia" },
+  { id: "peso", label: "Peso ideal / predicho / corregido", grupo: "Paciente" },
+  { id: "ett", label: "Tubo endotraqueal", grupo: "Vía aérea y ventilación" },
+  { id: "ventmec", label: "Ventilación mecánica", grupo: "Vía aérea y ventilación" },
+  { id: "aminas", label: "Conversión de aminas", grupo: "Farmacología" },
+  { id: "induccion", label: "Inducción y sedación", grupo: "Farmacología" },
+  { id: "anestlocales", label: "Dosis máx. anestésicos locales", grupo: "Farmacología" },
+  { id: "balance", label: "Balance de líquidos", grupo: "Líquidos y metabolismo" },
+  { id: "gasometria", label: "Interpretación de gasometría", grupo: "Líquidos y metabolismo" },
+  { id: "hco3", label: "Reposición de bicarbonato (HCO3)", grupo: "Líquidos y metabolismo" },
+  { id: "calcio", label: "Calcio corregido por albúmina", grupo: "Líquidos y metabolismo" },
+  { id: "apfel", label: "Score de Apfel (NVPO)", grupo: "Riesgo perioperatorio" },
+  { id: "sangrado", label: "Volumen sanguíneo y sangrado permisible", grupo: "Riesgo perioperatorio" },
+  { id: "viaaerea", label: "Vía aérea difícil", grupo: "Referencia" },
+  { id: "scores", label: "ASA y Caprini", grupo: "Referencia" },
+  { id: "referencia", label: "Hemodinámica", grupo: "Referencia" },
+  { id: "potasio", label: "Reposición de potasio (K+)", grupo: "Referencia" },
 ];
 
 function StarIcon({ active, onClick }) {
@@ -350,7 +351,7 @@ function RangoAviso({ mostrar, texto = "Este valor parece fuera de rango fisiol�
 function Field({ label, children }) {
   return (
     <label className="block mb-4">
-      <span className="block text-[11px] uppercase tracking-[0.15em] text-slate-400 mb-1.5">{label}</span>
+      <span className="block text-[13px] text-slate-200 mb-1.5">{label}</span>
       {children}
     </label>
   );
@@ -358,28 +359,10 @@ function Field({ label, children }) {
 
 const inputCls = "w-full bg-slate-900/80 border border-slate-700 focus:border-emerald-400 focus:outline-none rounded-md px-3 py-2 text-slate-100 font-mono tabular-nums";
 
-function DrugTable({ title, lista, peso }) {
-  return (
-    <div className="mb-6">
-      <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-2">{title}</div>
-      <div className="space-y-2">
-        {(peso ?? lista).map((f) => (
-          <div key={f.nombre} className="flex items-center justify-between border-b border-slate-900 pb-2">
-            <span className="text-sm text-slate-300">{f.nombre}</span>
-            <span className="font-mono text-emerald-300 tabular-nums text-sm">
-              {peso ? `${f.lowVal} – ${f.highVal} ${f.unidad}` : `${f.low} – ${f.high} ${f.unidad}/kg`}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function CalcSection({ title, children, resultado, maxW = "max-w-4xl" }) {
   return (
     <section className={maxW}>
-      <h2 className="text-sm uppercase tracking-[0.15em] text-slate-400 mb-6">{title}</h2>
+      <h2 className="text-lg font-semibold text-slate-100 mb-5">{title}</h2>
       <div className="md:grid md:grid-cols-2 md:gap-10 md:items-start">
         <div>{children}</div>
         <div className="mt-6 pt-6 md:mt-0 md:pt-0 border-t md:border-t-0 md:border-l border-slate-800 md:pl-10 space-y-5">
@@ -395,7 +378,7 @@ function RefTable({ rows }) {
     <div className="space-y-6">
       {rows.map((grupo) => (
         <div key={grupo.grupo}>
-          <div className="text-[11px] uppercase tracking-[0.15em] text-cyan-500/80 mb-2">{grupo.grupo}</div>
+          <div className="text-[13px] font-semibold text-cyan-400 mb-2">{grupo.grupo}</div>
           <div className="border border-slate-800 rounded-md overflow-hidden">
             {grupo.filas.map(([nombre, valor], i) => (
               <div key={nombre} className={`flex items-center justify-between px-4 py-2.5 ${i % 2 === 0 ? "bg-slate-900/30" : ""}`}>
@@ -411,14 +394,21 @@ function RefTable({ rows }) {
 }
 
 export default function App() {
-  const [active, setActive] = useState("peso");
+  const [active, setActive] = useState("inicio");
+  const [capriniSel, setCapriniSel] = useState({});
+  const [na, setNa] = useState("");
+  const [cl, setCl] = useState("");
+  const [albGaso, setAlbGaso] = useState("");
+  const [amina, setAmina] = useState("");
 
   const [altura, setAltura] = useState("");
   const [sexo, setSexo] = useState("F");
   const [pesoReal, setPesoReal] = useState("");
-  const pesoIdeal = useMemo(() => pesoIdealBMI(parseFloat(altura), sexo), [altura, sexo]);
-  const pesoPredicho = useMemo(() => pesoPredichoDevine(parseFloat(altura), sexo), [altura, sexo]);
-  const abw = useMemo(() => pesoCorregido(pesoReal, pesoIdeal), [pesoReal, pesoIdeal]);
+  const alturaOk = fueraDeRango(altura, 100, 230) ? "" : altura;
+  const pesoOk = fueraDeRango(pesoReal, 1, 300) ? "" : pesoReal;
+  const pesoIdeal = useMemo(() => pesoIdealBMI(parseFloat(alturaOk), sexo), [alturaOk, sexo]);
+  const pesoPredicho = useMemo(() => pesoPredichoDevine(parseFloat(alturaOk), sexo), [alturaOk, sexo]);
+  const abw = useMemo(() => pesoCorregido(pesoOk, pesoIdeal), [pesoOk, pesoIdeal]);
 
   const [edad, setEdad] = useState("");
   const ett = useMemo(() => tuboETT(edad), [edad]);
@@ -429,35 +419,35 @@ export default function App() {
   const [mgBolsa, setMgBolsa] = useState("");
   const [volBolsa, setVolBolsa] = useState("");
   const resultadoAminas = useMemo(() => {
-    if (modo === "mcg2ml") return aminasMcgKgMinToMlHr(dosis, pesoReal, mgBolsa, volBolsa);
-    return aminasMlHrToMcgKgMin(mlHr, pesoReal, mgBolsa, volBolsa);
-  }, [modo, dosis, mlHr, pesoReal, mgBolsa, volBolsa]);
+    if (modo === "mcg2ml") return aminasMcgKgMinToMlHr(dosis, pesoOk, mgBolsa, volBolsa);
+    return aminasMlHrToMcgKgMin(mlHr, pesoOk, mgBolsa, volBolsa);
+  }, [modo, dosis, mlHr, pesoOk, mgBolsa, volBolsa]);
 
-  const induccion = useMemo(() => dosisPorPeso(pesoReal, INDUCCION_DRUGS), [pesoReal]);
-  const sedacion = useMemo(() => dosisPorPeso(pesoReal, SEDACION_DRUGS), [pesoReal]);
+  const induccion = useMemo(() => dosisPorPeso(pesoOk, INDUCCION_DRUGS), [pesoOk]);
+  const sedacion = useMemo(() => dosisPorPeso(pesoOk, SEDACION_DRUGS), [pesoOk]);
 
   const [conEpi, setConEpi] = useState(false);
-  const dosisAL = useMemo(() => dosisMaxAL(pesoReal, conEpi), [pesoReal, conEpi]);
+  const dosisAL = useMemo(() => dosisMaxAL(pesoOk, conEpi), [pesoOk, conEpi]);
 
   const [gasoPh, setGasoPh] = useState("");
   const [gasoPco2, setGasoPco2] = useState("");
   const [gasoHco3, setGasoHco3] = useState("");
   const [gasoPao2, setGasoPao2] = useState("");
-  const gaso = useMemo(() => interpretarGasometria(gasoPh, gasoPco2, gasoHco3, gasoPao2), [gasoPh, gasoPco2, gasoHco3, gasoPao2]);
+  const gaso = useMemo(() => (fueraDeRango(gasoPh, 6.5, 8) || fueraDeRango(gasoPco2, 5, 200) || fueraDeRango(gasoHco3, 1, 70) ? null : interpretarGasometria(gasoPh, gasoPco2, gasoHco3, gasoPao2)), [gasoPh, gasoPco2, gasoHco3, gasoPao2]);
 
   const [apfelSel, setApfelSel] = useState({});
   const apfelScore = Object.values(apfelSel).filter(Boolean).length;
 
   const [hctoReal, setHctoReal] = useState("");
   const [hctoCritico, setHctoCritico] = useState(30);
-  const vsc = useMemo(() => volumenSanguineo(pesoReal, sexo), [pesoReal, sexo]);
-  const sangradoPerm = useMemo(() => sangradoPermisible(vsc, hctoReal, hctoCritico), [vsc, hctoReal, hctoCritico]);
+  const vsc = useMemo(() => volumenSanguineo(pesoOk, sexo), [pesoOk, sexo]);
+  const sangradoPerm = useMemo(() => (fueraDeRango(hctoReal, 5, 70) ? null : sangradoPermisible(vsc, hctoReal, hctoCritico)), [vsc, hctoReal, hctoCritico]);
   const volEritReal = useMemo(() => volEritrocitario(vsc, hctoReal), [vsc, hctoReal]);
   const volEritLimite = useMemo(() => volEritrocitario(vsc, hctoCritico), [vsc, hctoCritico]);
   const volPlasma = useMemo(() => (vsc != null && volEritReal != null ? vsc - volEritReal : null), [vsc, volEritReal]);
 
   const [deficitBase, setDeficitBase] = useState("");
-  const bicarbonato = useMemo(() => bicarbonatoNecesario(pesoReal, deficitBase), [pesoReal, deficitBase]);
+  const bicarbonato = useMemo(() => bicarbonatoNecesario(pesoOk, deficitBase), [pesoOk, deficitBase]);
 
   const [caMedido, setCaMedido] = useState("");
   const [albumina, setAlbumina] = useState("");
@@ -488,12 +478,17 @@ export default function App() {
 
   const [horasAyuno, setHorasAyuno] = useState("");
   const [severidad, setSeveridad] = useState("menor");
-  const repo = useMemo(() => reposicionPerioperatoria(pesoReal, horasAyuno, severidad), [pesoReal, horasAyuno, severidad]);
+  const repo = useMemo(() => reposicionPerioperatoria(pesoOk, horasAyuno, severidad), [pesoOk, horasAyuno, severidad]);
 
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(() => {
+    try { return !window.localStorage.getItem("anestesiapp-intro-vista"); } catch (e) { return true; }
+  });
+  const cerrarIntro = () => {
+    try { window.localStorage.setItem("anestesiapp-intro-vista", "1"); } catch (e) {}
+    setShowIntro(false);
+  };
   const [showTerminos, setShowTerminos] = useState(false);
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+    const [searchQuery, setSearchQuery] = useState("");
   const [favoritos, setFavoritos] = useState([]);
   const [recientes, setRecientes] = useState([]);
 
@@ -508,6 +503,7 @@ export default function App() {
 
   React.useEffect(() => {
     setRecientes((prev) => {
+      if (active === "inicio") return prev;
       const next = [active, ...prev.filter((id) => id !== active)].slice(0, 4);
       try {
         window.localStorage.setItem("anestesiapp-recientes", JSON.stringify(next));
@@ -539,9 +535,26 @@ export default function App() {
           : []),
         ...gruposNav.map((g) => ({ nombre: g, items: MODULES.filter((m) => m.grupo === g) })),
       ];
-  const [showInstallBanner, setShowInstallBanner] = useState(false);
-  const [isIOS, setIsIOS] = useState(false);
   const currentModule = MODULES.find((m) => m.id === active);
+
+  const ag = anionGap(na, cl, gasoHco3, albGaso);
+  const amSel = AMINAS.find((a) => a.nombre === amina);
+  const dosisAmina = modo === "mcg2ml" ? parseFloat(dosis) : resultadoAminas;
+  const imc = parseFloat(pesoOk) && parseFloat(alturaOk) ? parseFloat(pesoOk) / (alturaOk / 100) ** 2 : null;
+  const pediatrico = (pesoOk !== "" && parseFloat(pesoOk) < 40) || (edad !== "" && parseFloat(edad) < 12);
+  const usaPeso = ["peso", "aminas", "induccion", "anestlocales", "balance", "sangrado", "hco3"].includes(active);
+
+  const nuevoPaciente = () => {
+    if (!window.confirm("¿Borrar todos los datos para un paciente nuevo?")) return;
+    [setAltura, setPesoReal, setEdad, setDosis, setMlHr, setMgBolsa, setVolBolsa, setGasoPh, setGasoPco2, setGasoHco3, setGasoPao2,
+      setHctoReal, setDeficitBase, setCaMedido, setAlbumina, setVtVm, setFrVm, setVtCst, setPplatCst, setPeepCst, setIvAdmin,
+      setHemoderivados, setOtrosIn, setDiuresis, setSangrado, setInsensibles, setOtrosOut, setHorasAyuno, setNa, setCl, setAlbGaso, setAmina].forEach((f) => f(""));
+    setSexo("F"); setModo("mcg2ml"); setSeveridad("menor"); setConEpi(false); setHctoCritico(30); setMlKg("6");
+    setApfelSel({}); setCapriniSel({});
+    setActive("inicio");
+    setShareToast("Datos borrados: paciente nuevo");
+    setTimeout(() => setShareToast(""), 2200);
+  };
 
   const resumenResultado = (() => {
     switch (active) {
@@ -560,13 +573,16 @@ export default function App() {
 
   const [shareToast, setShareToast] = useState("");
   const [showFeedback, setShowFeedback] = useState(false);
-  const [feedbackBannerOpen, setFeedbackBannerOpen] = useState(true);
-  const cerrarFeedbackBanner = () => setFeedbackBannerOpen(false);
   const INSTAGRAM_USER = "anestesiapp";
 
-  // Aparece cada vez que se abre la app; cerrarlo solo vale para esa visita.
-  const [novedadesOpen, setNovedadesOpen] = useState(true);
-  const cerrarNovedades = () => setNovedadesOpen(false);
+  // Aviso de novedades: se muestra una vez por versión.
+  const [novedadesOpen, setNovedadesOpen] = useState(() => {
+    try { return window.localStorage.getItem("anestesiapp-novedades") !== "v2"; } catch (e) { return true; }
+  });
+  const cerrarNovedades = () => {
+    try { window.localStorage.setItem("anestesiapp-novedades", "v2"); } catch (e) {}
+    setNovedadesOpen(false);
+  };
 
   const compartirApp = async () => {
     const shareData = {
@@ -592,12 +608,7 @@ export default function App() {
     }
   };
 
-  React.useEffect(() => {
-    const isStandalone =
-      window.matchMedia?.("(display-mode: standalone)")?.matches || window.navigator?.standalone === true;
-    if (!isStandalone) setShowInstallBanner(true);
-    setIsIOS(/iPhone|iPad|iPod/.test(window.navigator.userAgent));
-  }, []);
+  const isIOS = typeof navigator !== "undefined" && /iPhone|iPad|iPod/.test(navigator.userAgent);
 
   return (
     <div className="min-h-screen bg-[#0A0E0D] text-slate-100 flex flex-col">
@@ -609,14 +620,15 @@ export default function App() {
             <div className="text-[11px] uppercase tracking-[0.2em] text-emerald-400/80 mb-1">Bienvenido</div>
             <h2 className="text-lg font-semibold mb-4">Cómo usar esta app</h2>
             <ul className="space-y-3 text-sm text-slate-300 mb-6">
-              <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0 w-4">1.</span><span>Toca la barra de arriba (celular) o el menú lateral (compu) para elegir un módulo.</span></li>
+              <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0 w-4">1.</span><span>Elige un módulo en Inicio. Usa “Nuevo paciente” antes de cambiar de caso.</span></li>
               <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0 w-4">2.</span><span>Llena los campos — el resultado se calcula solo, sin botón de "calcular".</span></li>
               <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0 w-4">3.</span><span>La sección <span className="text-cyan-400">Referencia</span> son datos consultables, no calculadoras.</span></li>
               <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0 w-4">4.</span><span>Toca el <span className="font-mono">?</span> de arriba cuando quieras volver a ver esto.</span></li>
             </ul>
+            <div className="text-xs text-slate-300 mb-4 leading-relaxed">📲 Para instalarla: {isIOS ? "en Safari toca Compartir → “Añadir a pantalla de inicio”." : "en el menú ⋮ toca “Instalar app” o “Añadir a pantalla principal”."}</div>
             <div className="text-[11px] text-amber-500/80 mb-5 leading-relaxed">Herramienta de apoyo educativo. No sustituye el criterio clínico ni protocolos institucionales.</div>
             <button
-              onClick={() => setShowIntro(false)}
+              onClick={cerrarIntro}
               className="w-full py-2.5 rounded-md bg-emerald-400/10 border border-emerald-400/60 text-emerald-300 font-mono text-sm hover:bg-emerald-400/20"
             >
               Entendido, empezar
@@ -667,16 +679,17 @@ export default function App() {
 
       <header className="border-b border-slate-800 px-5 py-4 flex items-center justify-between">
         <div>
-          <div className="text-[11px] uppercase tracking-[0.2em] text-emerald-400/80">Panel clínico</div>
-          <div className="text-lg font-semibold tracking-tight">Calculadoras de Anestesia</div>
+          <button onClick={() => setActive("inicio")} className="text-left">
+            <div className="text-lg font-semibold tracking-tight">Anestesi<span className="text-emerald-400">App</span></div>
+          </button>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <div className="hidden sm:flex items-center gap-2 text-[11px] text-slate-500 font-mono">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> ACTIVO
           </div>
           <button
             onClick={compartirApp}
-            className="h-7 pl-2.5 pr-3 rounded-full border border-emerald-400/50 bg-emerald-400/10 text-emerald-300 flex items-center gap-1.5 text-xs font-medium hover:bg-emerald-400/20 hover:border-emerald-400"
+            className="h-8 w-8 justify-center rounded-full border border-emerald-400/50 bg-emerald-400/10 text-emerald-300 flex items-center gap-1.5 text-xs font-medium hover:bg-emerald-400/20 hover:border-emerald-400"
             aria-label="Compartir"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -686,7 +699,6 @@ export default function App() {
               <line x1="8.6" y1="10.5" x2="15.4" y2="6.5" />
               <line x1="8.6" y1="13.5" x2="15.4" y2="17.5" />
             </svg>
-            Compartir
           </button>
           <button
             onClick={() => setShowFeedback(true)}
@@ -712,100 +724,18 @@ export default function App() {
         </div>
       )}
 
-      {novedadesOpen && (
-        <div role="status" className="mx-3 mt-3 rounded-xl bg-emerald-400/15 border-2 border-emerald-400 pl-3 pr-2 py-2 flex items-start gap-2">
-          <div className="flex-1 text-xs leading-snug">
-            <div className="font-semibold text-emerald-300">🚀 Actualización: peso predicho y potasio corregidos</div>
-            <div className="text-slate-200 mt-1"><span className="font-semibold text-amber-300">Pronto:</span> concentración plasmática, dilución de anestésicos locales, bloqueo caudal y tiempos de cirugía y anestesia.</div>
-          </div>
-          <button onClick={cerrarNovedades} className="shrink-0 w-8 h-8 rounded-full bg-white text-slate-900 text-xl font-bold leading-none flex items-center justify-center" aria-label="Cerrar aviso">×</button>
+      {novedadesOpen && active === "inicio" && (
+        <div role="status" className="mx-4 mt-3 rounded-lg border border-emerald-400/50 bg-emerald-400/10 pl-3 pr-2 py-1.5 flex items-center gap-2">
+          <span className="flex-1 text-xs text-emerald-100">Nuevo: Inicio, mL por presentación, Caprini con puntos y fuentes.</span>
+          <button onClick={cerrarNovedades} className="shrink-0 w-7 h-7 rounded-full bg-white text-slate-900 text-lg font-bold leading-none" aria-label="Cerrar aviso">×</button>
         </div>
       )}
 
-      {showInstallBanner && (
-        <div className="md:hidden bg-emerald-400/10 border-b border-emerald-400/30 px-4 py-2.5 flex items-start gap-2">
-          <span className="text-emerald-300 mt-0.5">📲</span>
-          <div className="flex-1 text-xs text-emerald-100 leading-relaxed">
-            <span className="font-semibold">Instálala en tu pantalla de inicio</span> — {isIOS
-              ? <>en Safari toca compartir <span className="font-mono">⬆️</span> → "Añadir a pantalla de inicio".</>
-              : <>toca los 3 puntos (⋮) arriba → "Instalar app" o "Añadir a pantalla principal".</>}
-          </div>
-          <button onClick={() => setShowInstallBanner(false)} className="shrink-0 w-8 h-8 rounded-full bg-white text-slate-900 text-xl font-bold leading-none flex items-center justify-center" aria-label="Cerrar aviso">×</button>
-        </div>
-      )}
-
-      {feedbackBannerOpen && (
-        <div className="sm:hidden mx-3 my-2 rounded-xl bg-gradient-to-r from-fuchsia-600 via-pink-500 to-orange-400 pl-3 pr-2 py-1.5 flex items-center gap-2">
-          <button
-            onClick={() => setShowFeedback(true)}
-            className="flex-1 flex items-center gap-2 text-left"
-            aria-label="Enviar comentarios por Instagram"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white shrink-0">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-            </svg>
-            <span className="flex-1 text-xs text-white leading-snug">
-              <span className="font-bold">¿Sugerencias o errores?</span> Cuéntanos por Instagram
-            </span>
-            <span className="text-white text-xl leading-none">›</span>
-          </button>
-          <button onClick={cerrarFeedbackBanner} className="shrink-0 w-8 h-8 rounded-full bg-white text-slate-900 text-xl font-bold leading-none flex items-center justify-center" aria-label="Cerrar aviso">×</button>
-        </div>
-      )}
-
-      <div className="md:hidden border-b border-slate-800 relative z-20">
-        <button
-          onClick={() => setMobileNavOpen((o) => !o)}
-          className="w-full flex items-center justify-between px-4 py-3 bg-slate-900/40"
-        >
-          <div className="text-left">
-            <div className={`text-[10px] tracking-[0.15em] font-mono ${currentModule?.grupo === "Referencia" ? "text-cyan-500" : "text-slate-500"}`}>{currentModule?.eyebrow}</div>
-            <div className="text-sm text-emerald-300">{currentModule?.label}</div>
-          </div>
-          <span
-            className={`flex items-center justify-center w-9 h-9 rounded-full bg-emerald-400/15 border border-emerald-400/50 transition-transform duration-200 ${mobileNavOpen ? "rotate-180" : ""}`}
-            style={{ transformOrigin: "50% 50%" }}
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-300">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </span>
-        </button>
-        {mobileNavOpen && (
-          <div className="px-3 pb-3 max-h-[70vh] overflow-y-auto">
-            <div className="relative mb-3">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar módulo…"
-                className="w-full bg-slate-900/80 border border-slate-700 focus:border-emerald-400 focus:outline-none rounded-md pl-3 pr-3 py-2 text-sm text-slate-100"
-              />
-            </div>
-            {gruposVisibles.map((g) => (
-              <div key={g.nombre} className="mb-3">
-                <div className="px-1 py-1 text-[10px] uppercase tracking-[0.2em] text-slate-600">{g.nombre}</div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {g.items.map((m) => (
-                    <button
-                      key={m.id}
-                      onClick={() => { setActive(m.id); setMobileNavOpen(false); }}
-                      className={`text-left px-3 py-2.5 rounded-md border transition-colors ${
-                        active === m.id ? "bg-emerald-400/10 border-emerald-400/60" : "border-slate-800 hover:bg-slate-900/40"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-1">
-                        <div className={`text-[10px] tracking-[0.15em] font-mono ${m.grupo === "Referencia" ? "text-cyan-500" : "text-slate-500"}`}>{m.eyebrow}</div>
-                        <StarIcon active={favoritos.includes(m.id)} onClick={(e) => toggleFavorito(m.id, e)} />
-                      </div>
-                      <div className={`text-xs leading-tight ${active === m.id ? "text-emerald-300" : "text-slate-300"}`}>{m.label}</div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+      <div className="md:hidden sticky top-0 z-30 bg-[#0A0E0D] border-b border-slate-800 px-4 py-2 flex items-center justify-between gap-2">
+        {active === "inicio" ? <span className="text-sm text-slate-400">Calculadoras de anestesia</span> : (
+          <button onClick={() => setActive("inicio")} className="h-9 px-3 rounded-full border border-emerald-400/50 bg-emerald-400/10 text-sm text-emerald-300">‹ Inicio</button>
         )}
+        <button onClick={nuevoPaciente} className="h-9 px-3 rounded-full bg-emerald-400 text-slate-950 text-sm font-semibold">↺ Nuevo paciente</button>
       </div>
 
       <div className="flex flex-1 flex-col md:flex-row">
@@ -819,6 +749,8 @@ export default function App() {
               className="w-full bg-slate-900/80 border border-slate-700 focus:border-emerald-400 focus:outline-none rounded-md px-3 py-2 text-sm text-slate-100"
             />
           </div>
+          <button onClick={() => setActive("inicio")} className="w-full text-left px-4 py-2.5 text-sm text-slate-200">⌂ Inicio</button>
+          <button onClick={nuevoPaciente} className="mx-3 my-1 px-3 py-2 rounded-full bg-emerald-400 text-slate-950 text-sm font-semibold">↺ Nuevo paciente</button>
           {gruposVisibles.map((g) => (
             <div key={g.nombre} className="p-3 md:p-0 border-b border-slate-800/60 md:border-b-0 last:border-b-0">
               <div className="px-1 md:px-4 pt-1 md:pt-3 pb-2 md:pb-1 text-[10px] uppercase tracking-[0.2em] text-slate-600">{g.nombre}</div>
@@ -834,7 +766,7 @@ export default function App() {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1">
-                      <div className={`text-[10px] tracking-[0.15em] font-mono ${m.grupo === "Referencia" ? "text-cyan-500" : "text-slate-500"}`}>{m.eyebrow}</div>
+                      <span />
                       <StarIcon active={favoritos.includes(m.id)} onClick={(e) => toggleFavorito(m.id, e)} />
                     </div>
                     <div className={`text-xs md:text-sm leading-tight ${active === m.id ? "text-emerald-300" : "text-slate-300"}`}>{m.label}</div>
@@ -848,21 +780,47 @@ export default function App() {
         <main className="flex-1 p-5 pb-24 md:p-8 md:pb-8 relative overflow-hidden">
           <div className="pointer-events-none absolute left-0 right-0 h-24 opacity-[0.04] bg-gradient-to-b from-transparent via-emerald-300 to-transparent" style={{ animation: "scan 6s linear infinite" }} />
 
+          {active === "inicio" && (
+            <div className="max-w-2xl">
+              <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Buscar módulo…" aria-label="Buscar módulo" className="md:hidden w-full bg-slate-900/80 border border-slate-700 focus:border-emerald-400 focus:outline-none rounded-md px-3 py-2.5 text-base text-slate-100 mb-4" />
+              {gruposVisibles.filter((g) => g.nombre !== "Recientes").map((g) => (
+                <div key={g.nombre} className="mb-5">
+                  <div className={`text-[13px] font-semibold mb-2 ${g.nombre === "Favoritos" ? "text-amber-300" : "text-slate-300"}`}>{g.nombre === "Favoritos" ? "★ Favoritos" : g.nombre}</div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    {g.items.map((m) => (
+                      <div key={m.id} className="relative">
+                        <button onClick={() => { setActive(m.id); setSearchQuery(""); window.scrollTo(0, 0); }} className="w-full h-full min-h-[68px] text-left pl-3 pr-7 py-2.5 rounded-lg border border-slate-800 bg-slate-900/40 text-sm leading-tight text-slate-100 hover:border-emerald-400">{m.label}</button>
+                        <span className="absolute top-2 right-2"><StarIcon active={favoritos.includes(m.id)} onClick={(e) => toggleFavorito(m.id, e)} /></span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <p className="text-xs text-slate-400">Toca la ☆ para fijar tus módulos arriba.</p>
+              <button onClick={() => setShowFeedback(true)} className="mt-3 text-sm underline text-slate-300">¿Sugerencias o errores? Escríbenos</button>
+            </div>
+          )}
+
+          {usaPeso && pesoReal !== "" && fueraDeRango(pesoReal, 1, 300) && <Aviso fuerte>Peso imposible ({pesoReal} kg). No se calcula nada con ese dato.</Aviso>}
+
           {active === "peso" && (
             <CalcSection
               title="Peso ideal, predicho y corregido"
               resultado={
                 <>
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Peso ideal — talla (m)² × 21.5 (♀) o × 23 (♂)</div>
+                    <div className="text-[13px] text-slate-300 mb-1">Peso ideal</div>
+                    <Formula>talla (m)² × 21.5 (♀) o × 23 (♂)</Formula>
                     <Readout value={pesoIdeal ?? "—"} unit="kg" size="text-3xl" />
                   </div>
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Peso predicho (PBW) — (talla cm − 152.4) × 0.91 + 45.5 (♀) o + 50 (♂), usado para volumen tidal</div>
+                    <div className="text-[13px] text-slate-300 mb-1">Peso predicho (para volumen tidal)</div>
+                    <Formula>(talla cm − 152.4) × 0.91 + 45.5 (♀) o + 50 (♂), usado para volumen tidal</Formula>
                     <Readout value={pesoPredicho ?? "—"} unit="kg" size="text-3xl" />
                   </div>
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Peso corregido — peso ideal + 0.5 × (peso real − peso ideal), pacientes con obesidad</div>
+                    <div className="text-[13px] text-slate-300 mb-1">Peso corregido (obesidad)</div>
+                    <Formula>peso ideal + 0.5 × (peso real − peso ideal), pacientes con obesidad</Formula>
                     <Readout value={abw ?? "—"} unit="kg" size="text-3xl" />
                   </div>
                 </>
@@ -879,7 +837,9 @@ export default function App() {
               </Field>
               <Field label="Estatura (cm)">
                 <input className={inputCls} type="number" value={altura} onChange={(e) => setAltura(e.target.value)} placeholder="165" />
-                <RangoAviso mostrar={fueraDeRango(altura, 120, 210)} />
+                <RangoAviso mostrar={fueraDeRango(altura, 140, 210)} />
+                {altura !== "" && fueraDeRango(altura, 100, 230) && <Aviso fuerte>Talla fuera de límites (100–230 cm): no se calcula.</Aviso>}
+                {alturaOk !== "" && parseFloat(alturaOk) < 152.4 && <Aviso>El peso predicho no está validado por debajo de 152 cm.</Aviso>}
               </Field>
               <Field label="Peso real (kg) — se comparte con aminas, inducción, balance y anestésicos locales">
                 <input className={inputCls} type="number" value={pesoReal} onChange={(e) => setPesoReal(e.target.value)} placeholder="95" />
@@ -894,11 +854,11 @@ export default function App() {
               resultado={
                 <>
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Diámetro interno (mm)</div>
+                    <div className="text-[13px] text-slate-300 mb-1">Diámetro interno (mm)</div>
                     <Readout value={ett?.diametro ?? "—"} size="text-2xl" />
                   </div>
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Profundidad de inserción (cm, comisura labial)</div>
+                    <div className="text-[13px] text-slate-300 mb-1">Profundidad de inserción (cm, comisura labial)</div>
                     <Readout value={ett?.profundidad ?? "—"} unit="cm" size="text-3xl" />
                   </div>
                   {ett?.nota && <p className="text-xs text-slate-500 pt-2">{ett.nota}</p>}
@@ -917,6 +877,26 @@ export default function App() {
               title="Conversión de aminas"
               resultado={<Readout value={resultadoAminas ?? "—"} unit={modo === "mcg2ml" ? "ml/hr" : "mcg/kg/min"} />}
             >
+              <Field label="Fármaco (opcional)">
+                <select className={inputCls} value={amina} onChange={(e) => { setAmina(e.target.value); setMgBolsa(""); setVolBolsa(""); }}>
+                  <option value="">Otro / manual</option>
+                  {AMINAS.map((a) => <option key={a.nombre} value={a.nombre}>{a.nombre}</option>)}
+                </select>
+              </Field>
+              {amSel && <p className="text-xs text-cyan-300 -mt-2 mb-4">Dosis habitual: {amSel.min} – {amSel.max} mcg/kg/min</p>}
+              {amSel?.dil.length > 0 && (
+                <div className="mb-4">
+                  <div className="text-xs text-slate-400 mb-1.5">Diluciones comunes (confirma la de tu hospital)</div>
+                  <div className="flex gap-2">
+                    {amSel.dil.map(([mg, v]) => (
+                      <button key={mg} onClick={() => { setMgBolsa(String(mg)); setVolBolsa(String(v)); }} className={`px-3 py-2 rounded-md border text-xs font-mono ${mgBolsa === String(mg) && volBolsa === String(v) ? "border-emerald-400 text-emerald-300 bg-emerald-400/10" : "border-slate-700 text-slate-300"}`}>{mg} mg / {v} mL</button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {amSel && dosisAmina > 0 && (dosisAmina > amSel.max || dosisAmina < amSel.min) && (
+                <Aviso fuerte={dosisAmina > amSel.max}>{dosisAmina > amSel.max ? "Arriba" : "Abajo"} del rango habitual de {amSel.nombre} ({amSel.min} – {amSel.max} mcg/kg/min). Verifica.</Aviso>
+              )}
               <div className="flex gap-2 mb-5">
                 <button onClick={() => setModo("mcg2ml")} className={`flex-1 py-2 rounded-md border text-xs font-mono ${modo === "mcg2ml" ? "border-emerald-400 text-emerald-300 bg-emerald-400/10" : "border-slate-700 text-slate-400"}`}>mcg/kg/min → ml/hr</button>
                 <button onClick={() => setModo("ml2mcg")} className={`flex-1 py-2 rounded-md border text-xs font-mono ${modo === "ml2mcg" ? "border-emerald-400 text-emerald-300 bg-emerald-400/10" : "border-slate-700 text-slate-400"}`}>ml/hr → mcg/kg/min</button>
@@ -940,6 +920,8 @@ export default function App() {
               maxW="max-w-3xl"
               resultado={
                 <>
+                  {pediatrico && <Aviso fuerte>Paciente pediátrico: estos rangos son de adulto. No los uses sin verificar dosis pediátricas.</Aviso>}
+                  {imc >= 30 && <Aviso>IMC {Math.round(imc)}: se calcula con peso real. En obesidad varios fármacos se dosifican por peso ideal o magro.</Aviso>}
                   <DrugTable title="Inducción" lista={INDUCCION_DRUGS} peso={induccion} />
                   <DrugTable title="Sedación / mantenimiento" lista={SEDACION_DRUGS} peso={sedacion} />
                 </>
@@ -951,11 +933,11 @@ export default function App() {
 
           {active === "ventmec" && (
             <section className="max-w-4xl">
-              <h2 className="text-sm uppercase tracking-[0.15em] text-slate-400 mb-6">Ventilación mecánica</h2>
+              <h2 className="text-lg font-semibold text-slate-100 mb-5">Ventilación mecánica</h2>
 
               <div className="md:grid md:grid-cols-2 md:gap-6">
                 <div className="mb-6 md:mb-0 p-4 rounded-md border border-slate-800 bg-slate-900/30">
-                  <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-3">Volumen tidal protector</div>
+                  <div className="text-[13px] text-slate-300 mb-3">Volumen tidal protector</div>
                   <div className="grid grid-cols-2 gap-3 mb-2">
                     <Field label="Peso predicho (kg) — del módulo Peso">
                       <div className={`${inputCls} flex items-center`}>{pesoPredicho ?? <span className="text-slate-600">completa el módulo Peso</span>}</div>
@@ -970,7 +952,7 @@ export default function App() {
                 </div>
 
                 <div className="mb-6 md:mb-0 p-4 rounded-md border border-slate-800 bg-slate-900/30">
-                  <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-3">Volumen minuto</div>
+                  <div className="text-[13px] text-slate-300 mb-3">Volumen minuto</div>
                   <div className="grid grid-cols-2 gap-3 mb-2">
                     <Field label="Volumen tidal (ml)"><input className={inputCls} type="number" value={vtVm} onChange={(e) => setVtVm(e.target.value)} placeholder="420" /></Field>
                     <Field label="Frecuencia (rpm)"><input className={inputCls} type="number" value={frVm} onChange={(e) => setFrVm(e.target.value)} placeholder="14" /></Field>
@@ -979,7 +961,7 @@ export default function App() {
                 </div>
 
                 <div className="mb-6 md:mb-0 p-4 rounded-md border border-slate-800 bg-slate-900/30 md:col-span-2">
-                  <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-3">Distensibilidad estática</div>
+                  <div className="text-[13px] text-slate-300 mb-3">Distensibilidad estática</div>
                   <div className="grid grid-cols-3 gap-3 mb-2 max-w-md">
                     <Field label="Vt (ml)"><input className={inputCls} type="number" value={vtCst} onChange={(e) => setVtCst(e.target.value)} placeholder="420" /></Field>
                     <Field label="Pplat (cmH2O)"><input className={inputCls} type="number" value={pplatCst} onChange={(e) => setPplatCst(e.target.value)} placeholder="22" /></Field>
@@ -997,11 +979,11 @@ export default function App() {
 
           {active === "balance" && (
             <section className="max-w-5xl">
-              <h2 className="text-sm uppercase tracking-[0.15em] text-slate-400 mb-6">Balance de líquidos</h2>
+              <h2 className="text-lg font-semibold text-slate-100 mb-5">Balance de líquidos</h2>
 
               <div className="md:grid md:grid-cols-2 md:gap-6 md:items-start">
                 <div className="mb-6 md:mb-0 p-4 rounded-md border border-slate-800 bg-slate-900/30">
-                  <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-3">Ingresos y egresos</div>
+                  <div className="text-[13px] text-slate-300 mb-3">Ingresos y egresos</div>
                   <div className="grid grid-cols-2 gap-3 mb-1">
                     <Field label="Líquidos IV (ml)"><input className={inputCls} type="number" value={ivAdmin} onChange={(e) => setIvAdmin(e.target.value)} placeholder="1500" /></Field>
                     <Field label="Hemoderivados (ml)"><input className={inputCls} type="number" value={hemoderivados} onChange={(e) => setHemoderivados(e.target.value)} placeholder="0" /></Field>
@@ -1017,18 +999,18 @@ export default function App() {
                   </div>
                   <div className="mt-4 pt-4 border-t border-slate-800 grid grid-cols-2 gap-4">
                     <div>
-                      <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Ingresos / Egresos</div>
+                      <div className="text-[13px] text-slate-300 mb-1">Ingresos / Egresos</div>
                       <div className="font-mono text-sm text-slate-300">{io.ingresos} ml / {io.egresos} ml</div>
                     </div>
                     <div>
-                      <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Balance neto</div>
+                      <div className="text-[13px] text-slate-300 mb-1">Balance neto</div>
                       <Readout value={io.balance} unit="ml" size="text-2xl" />
                     </div>
                   </div>
                 </div>
 
                 <div className="p-4 rounded-md border border-slate-800 bg-slate-900/30">
-                  <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-3">Reposición perioperatoria (déficit + mantenimiento + tercer espacio)</div>
+                  <div className="text-[13px] text-slate-300 mb-3">Reposición perioperatoria (déficit + mantenimiento + tercer espacio)</div>
                   <div className="grid grid-cols-2 gap-3 mb-2">
                     <Field label="Peso (kg) — compartido con el módulo Peso"><input className={inputCls} type="number" value={pesoReal} onChange={(e) => setPesoReal(e.target.value)} placeholder="70" /></Field>
                     <Field label="Horas de ayuno"><input className={inputCls} type="number" value={horasAyuno} onChange={(e) => setHorasAyuno(e.target.value)} placeholder="8" /></Field>
@@ -1055,15 +1037,15 @@ export default function App() {
                     </div>
                     <div className="pt-3 border-t border-slate-900 grid grid-cols-3 gap-2 text-center">
                       <div>
-                        <div className="text-[10px] uppercase tracking-[0.1em] text-slate-500">Hora 1</div>
+                        <div className="text-xs text-slate-300">Hora 1</div>
                         <div className="font-mono text-emerald-300">{repo?.hora1 ?? "—"}</div>
                       </div>
                       <div>
-                        <div className="text-[10px] uppercase tracking-[0.1em] text-slate-500">Hora 2</div>
+                        <div className="text-xs text-slate-300">Hora 2</div>
                         <div className="font-mono text-emerald-300">{repo?.hora2 ?? "—"}</div>
                       </div>
                       <div>
-                        <div className="text-[10px] uppercase tracking-[0.1em] text-slate-500">Hora 3</div>
+                        <div className="text-xs text-slate-300">Hora 3</div>
                         <div className="font-mono text-emerald-300">{repo?.hora3 ?? "—"}</div>
                       </div>
                     </div>
@@ -1081,11 +1063,19 @@ export default function App() {
               resultado={
                 <div className="space-y-3">
                   {(dosisAL ?? AL_MAX.map((f) => ({ nombre: f.nombre, mg: conEpi ? f.conEpi : f.sinEpi, tope: conEpi ? f.maxAbsConEpi : f.maxAbsSinEpi }))).map((f) => (
-                    <div key={f.nombre} className="flex items-center justify-between border-b border-slate-900 pb-2">
-                      <span className="text-sm text-slate-300">{f.nombre}</span>
-                      <span className="font-mono text-emerald-300 tabular-nums text-sm">{dosisAL ? `${f.mg} mg` : `${f.mg} mg/kg`} <span className="text-slate-600">· tope {f.tope} mg</span></span>
+                    <div key={f.nombre} className="border-b border-slate-800/70 pb-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-slate-200">{f.nombre}</span>
+                        <span className="font-mono text-emerald-300 tabular-nums text-sm">{dosisAL ? `${f.mg} mg` : `${f.mg} mg/kg`} <span className="text-slate-400">· tope {f.tope} mg</span></span>
+                      </div>
+                      {dosisAL && CONC_AL[f.nombre].map(([n, c]) => (
+                        <div key={n} className="flex justify-between text-sm mt-1"><span className="text-slate-400">al {n}</span><span className="font-mono text-cyan-300">máx. {aMl(f.mg, c)} mL</span></div>
+                      ))}
+                      {dosisAL && f.mg >= f.tope && <div className="text-xs text-amber-300 mt-1">Se aplicó el tope absoluto.</div>}
                     </div>
                   ))}
+                  {dosisAL && <Aviso>Cada máximo es de un solo fármaco. Si combinas anestésicos locales, la toxicidad se suma.</Aviso>}
+                  {pediatrico && <Aviso fuerte>Paciente pediátrico: confirma las dosis máximas pediátricas.</Aviso>}
                 </div>
               }
             >
@@ -1103,22 +1093,30 @@ export default function App() {
               resultado={
                 <>
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Estado ácido-base</div>
+                    <div className="text-[13px] text-slate-300 mb-1">Estado ácido-base</div>
                     <Readout value={gaso?.estado ?? "—"} size="text-2xl" />
                   </div>
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Trastorno primario</div>
+                    <div className="text-[13px] text-slate-300 mb-1">Trastorno primario</div>
                     <div className="font-mono text-emerald-300 text-lg">{gaso?.primario ?? "—"}</div>
                   </div>
                   {gaso?.compensacion && (
                     <div>
-                      <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Compensación</div>
+                      <div className="text-[13px] text-slate-300 mb-1">Compensación</div>
                       <div className="text-sm text-slate-300 leading-relaxed">{gaso.compensacion}</div>
+                    </div>
+                  )}
+                  {ag && (
+                    <div>
+                      <div className="text-[13px] text-slate-300 mb-1">Brecha aniónica</div>
+                      <div className="font-mono text-emerald-300 text-lg">{ag.ag}{ag.corregido != null && ` · corregida ${ag.corregido}`}</div>
+                      <div className="text-sm text-slate-300">{ag.usado > 13 ? "Elevada (>13)" : "No elevada (≤13)"}</div>
+                      {ag.delta != null && <div className="text-sm text-slate-300 mt-1">ΔBA/ΔHCO3 = {ag.delta}: {ag.delta < 0.8 || ag.delta > 1.2 ? "considerar trastorno mixto" : "compatible con trastorno simple"}</div>}
                     </div>
                   )}
                   {gaso?.oxigenacion && (
                     <div>
-                      <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Oxigenación</div>
+                      <div className="text-[13px] text-slate-300 mb-1">Oxigenación</div>
                       <div className="font-mono text-cyan-300 text-sm">{gaso.oxigenacion}</div>
                     </div>
                   )}
@@ -1131,6 +1129,13 @@ export default function App() {
                 <Field label="HCO3 (mEq/L)"><input className={inputCls} type="number" value={gasoHco3} onChange={(e) => setGasoHco3(e.target.value)} placeholder="15" /></Field>
               </div>
               <Field label="PaO2 (mmHg) — opcional"><input className={inputCls} type="number" value={gasoPao2} onChange={(e) => setGasoPao2(e.target.value)} placeholder="90" /></Field>
+              {(fueraDeRango(gasoPh, 6.5, 8) || fueraDeRango(gasoPco2, 5, 200) || fueraDeRango(gasoHco3, 1, 70)) && <Aviso fuerte>Revisa pH, PaCO2 o HCO3: hay un valor imposible.</Aviso>}
+              <div className="text-[13px] text-slate-300 mb-2">Brecha aniónica (opcional, usa el HCO3 de arriba)</div>
+              <div className="grid grid-cols-3 gap-3">
+                <Field label="Na"><input className={inputCls} type="number" value={na} onChange={(e) => setNa(e.target.value)} placeholder="140" /></Field>
+                <Field label="Cl"><input className={inputCls} type="number" value={cl} onChange={(e) => setCl(e.target.value)} placeholder="104" /></Field>
+                <Field label="Albúmina"><input className={inputCls} type="number" value={albGaso} onChange={(e) => setAlbGaso(e.target.value)} placeholder="4" /></Field>
+              </div>
             </CalcSection>
           )}
 
@@ -1139,9 +1144,21 @@ export default function App() {
               title="Score de Apfel — riesgo de NVPO"
               resultado={
                 <div>
-                  <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Factores presentes: {apfelScore} de 4</div>
+                  {pediatrico && <Aviso fuerte>Apfel y estas dosis son de adultos; en niños se usan otras escalas (POVOC, VPOP).</Aviso>}
+                  <div className="text-[13px] text-slate-300 mb-1">Factores presentes: {apfelScore} de 4</div>
                   <Readout value={APFEL_RIESGO[apfelScore]} size="text-4xl" />
-                  <div className="text-xs text-slate-500 mt-1">Riesgo estimado de náusea/vómito postoperatorio</div>
+                  <div className="text-xs text-slate-400 mt-1">Riesgo estimado de náusea/vómito postoperatorio</div>
+                  <div className="mt-4 rounded-md border border-slate-700 p-3 text-sm text-slate-200">
+                    <b className="text-emerald-300">Profilaxis (adultos): </b>
+                    {apfelScore <= 2 ? "2 intervenciones más reducción de riesgo." : "3 a 4 antieméticos y maximizar la reducción de riesgo."}
+                    <ul className="mt-2 space-y-1 text-slate-300 text-xs list-disc list-inside">
+                      <li>Dexametasona 4–8 mg IV en la inducción</li>
+                      <li>Ondansetrón 4 mg IV al final de la cirugía</li>
+                      <li>Droperidol 0.625 mg IV al final (advertencia FDA por QT)</li>
+                      <li>Reducir riesgo: TIVA con propofol, ahorro de opioides, anestesia regional, hidratación, sugammadex</li>
+                      <li>Rescate: usar una clase distinta a la de la profilaxis</li>
+                    </ul>
+                  </div>
                 </div>
               }
             >
@@ -1162,25 +1179,27 @@ export default function App() {
               resultado={
                 <>
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Volumen sanguíneo circulante — peso × 65 (♀) o × 70 (♂)</div>
+                    <div className="text-[13px] text-slate-300 mb-1">Volumen sanguíneo circulante</div>
+                    <Formula>peso × 65 (♀) o × 70 (♂)</Formula>
                     <Readout value={vsc ?? "—"} unit="mL" size="text-3xl" />
                   </div>
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Sangrado permisible — VSC × (Hcto real − Hcto crítico) / Hcto real</div>
+                    <div className="text-[13px] text-slate-300 mb-1">Sangrado permisible</div>
+                    <Formula>VSC × (Hcto real − Hcto crítico) / Hcto real</Formula>
                     <Readout value={sangradoPerm ?? "—"} unit="mL" size="text-3xl" />
                   </div>
                   <div className="grid grid-cols-2 gap-4 pt-2">
                     <div>
-                      <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Vol. eritrocitario real</div>
+                      <div className="text-[13px] text-slate-300 mb-1">Vol. eritrocitario real</div>
                       <div className="font-mono text-emerald-300 text-lg">{volEritReal ?? "—"} mL</div>
                     </div>
                     <div>
-                      <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Vol. eritrocitario límite</div>
+                      <div className="text-[13px] text-slate-300 mb-1">Vol. eritrocitario límite</div>
                       <div className="font-mono text-emerald-300 text-lg">{volEritLimite ?? "—"} mL</div>
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Volumen de plasma total</div>
+                    <div className="text-[13px] text-slate-300 mb-1">Volumen de plasma total</div>
                     <div className="font-mono text-emerald-300 text-lg">{volPlasma ?? "—"} mL</div>
                   </div>
                 </>
@@ -1225,20 +1244,21 @@ export default function App() {
               resultado={
                 <>
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">HCO3 necesario — 0.2 × peso × déficit de base</div>
+                    <div className="text-[13px] text-slate-300 mb-1">HCO3 necesario</div>
+                    <Formula>0.2 × peso × déficit de base</Formula>
                     <Readout value={bicarbonato?.total ?? "—"} unit="mEq total" size="text-3xl" />
                   </div>
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Dosis inicial recomendada (50%, reevaluar con gasometría después)</div>
+                    <div className="text-[13px] text-slate-300 mb-1">Dosis inicial recomendada (50%, reevaluar con gasometría después)</div>
                     <Readout value={bicarbonato?.inicial ?? "—"} unit="mEq" size="text-3xl" />
                   </div>
                   <div className="grid grid-cols-2 gap-4 pt-2">
                     <div>
-                      <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Ampolletas 10 mL (8.9 mEq c/u)</div>
+                      <div className="text-[13px] text-slate-300 mb-1">Ampolletas 10 mL (8.9 mEq c/u)</div>
                       <div className="font-mono text-emerald-300 text-lg">{bicarbonato?.ampolletas ?? "—"}</div>
                     </div>
                     <div>
-                      <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Frascos ámpula 50 mL (44.5 mEq c/u)</div>
+                      <div className="text-[13px] text-slate-300 mb-1">Frascos ámpula 50 mL (44.5 mEq c/u)</div>
                       <div className="font-mono text-emerald-300 text-lg">{bicarbonato?.frascos ?? "—"}</div>
                     </div>
                   </div>
@@ -1261,7 +1281,7 @@ export default function App() {
               resultado={
                 <>
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Calcio corregido (normal 8.5 – 10.5 mg/dL)</div>
+                    <div className="text-[13px] text-slate-300 mb-1">Calcio corregido (normal 8.5 – 10.5 mg/dL)</div>
                     <Readout value={caCorregido ?? "—"} unit="mg/dL" size="text-3xl" />
                   </div>
                   <div className="text-[11px] text-amber-500/80 pt-2 leading-relaxed">
@@ -1283,8 +1303,8 @@ export default function App() {
 
           {active === "viaaerea" && (
             <section className="max-w-lg">
-              <h2 className="text-sm uppercase tracking-[0.15em] text-cyan-400 mb-6">Predictores de vía aérea difícil</h2>
-              <div className="text-[11px] uppercase tracking-[0.15em] text-cyan-500/80 mb-2">Escala de Mallampati</div>
+              <h2 className="text-lg font-semibold text-cyan-300 mb-5">Predictores de vía aérea difícil</h2>
+              <div className="text-[13px] font-semibold text-cyan-400 mb-2">Escala de Mallampati</div>
               <div className="border border-slate-800 rounded-md overflow-hidden mb-6">
                 {MALLAMPATI.map((m, i) => (
                   <div key={m.clase} className={`flex gap-4 px-4 py-2.5 ${i % 2 === 0 ? "bg-slate-900/30" : ""}`}>
@@ -1293,7 +1313,7 @@ export default function App() {
                   </div>
                 ))}
               </div>
-              <div className="text-[11px] uppercase tracking-[0.15em] text-cyan-500/80 mb-2">Otros predictores</div>
+              <div className="text-[13px] font-semibold text-cyan-400 mb-2">Otros predictores</div>
               <div className="border border-slate-800 rounded-md overflow-hidden">
                 {[
                   ["Distancia tiromentoniana", "< 6 cm sugiere vía aérea difícil"],
@@ -1312,8 +1332,8 @@ export default function App() {
 
           {active === "scores" && (
             <section className="max-w-lg">
-              <h2 className="text-sm uppercase tracking-[0.15em] text-cyan-400 mb-6">Clasificación ASA y riesgo tromboembólico (Caprini)</h2>
-              <div className="text-[11px] uppercase tracking-[0.15em] text-cyan-500/80 mb-2">ASA — Estado físico</div>
+              <h2 className="text-lg font-semibold text-cyan-300 mb-5">Clasificación ASA y riesgo tromboembólico (Caprini)</h2>
+              <div className="text-[13px] font-semibold text-cyan-400 mb-2">ASA — Estado físico</div>
               <div className="border border-slate-800 rounded-md overflow-hidden mb-6">
                 {ASA_CLASES.map((a, i) => (
                   <div key={a.clase} className={`flex gap-4 px-4 py-2.5 ${i % 2 === 0 ? "bg-slate-900/30" : ""}`}>
@@ -1322,23 +1342,13 @@ export default function App() {
                   </div>
                 ))}
               </div>
-              <div className="text-[11px] uppercase tracking-[0.15em] text-cyan-500/80 mb-2">Caprini — riesgo de TVP</div>
-              <div className="border border-slate-800 rounded-md p-4 text-sm text-slate-300 leading-relaxed">
-                Escala de puntos ponderados que suma factores como edad, tipo de cirugía, movilidad, antecedentes de TVP/TEP, trombofilias y comorbilidades. Estratificación aproximada por puntaje total:
-                <div className="mt-3 space-y-1 font-mono text-xs text-emerald-300">
-                  <div>0 pts → riesgo muy bajo</div>
-                  <div>1–2 pts → riesgo bajo</div>
-                  <div>3–4 pts → riesgo moderado</div>
-                  <div>≥5 pts → riesgo alto</div>
-                </div>
-                <div className="mt-3 text-xs text-amber-500/80">Dado el número de ítems ponderados, usar la escala completa validada para el puntaje definitivo de un paciente real.</div>
-              </div>
+              <Caprini sel={capriniSel} setSel={setCapriniSel} />
             </section>
           )}
 
           {active === "referencia" && (
             <section className="max-w-2xl">
-              <h2 className="text-sm uppercase tracking-[0.15em] text-cyan-400 mb-2">Datos de referencia — Hemodinámica</h2>
+              <h2 className="text-lg font-semibold text-cyan-300 mb-2">Datos de referencia — Hemodinámica</h2>
               <p className="text-xs text-slate-500 mb-6">Valores normales de referencia en el adulto. Interpretar en contexto clínico.</p>
               <RefTable rows={REF_ROWS} />
             </section>
@@ -1346,16 +1356,32 @@ export default function App() {
 
           {active === "potasio" && (
             <section className="max-w-2xl">
-              <h2 className="text-sm uppercase tracking-[0.15em] text-cyan-400 mb-2">Reposición de potasio (K+) — guía de consulta</h2>
+              <h2 className="text-lg font-semibold text-cyan-300 mb-2">Reposición de potasio (K+) — guía de consulta</h2>
               <p className="text-xs text-slate-500 mb-6">
                 No hay una calculadora de dosis aquí a propósito: la fórmula clásica de déficit de K+ es notablemente inexacta
                 (un mismo valor de K+ sérico puede corresponder a déficits corporales reales muy distintos), y el cloruro de
                 potasio IV es un medicamento de alto riesgo. La práctica clínica real se guía por velocidad de infusión según
                 severidad, no por un número calculado a partir de una fórmula.
               </p>
-              <RefTable rows={K_REF} />
+              <div className="space-y-5">
+                {K_REF.map((g) => (
+                  <div key={g.grupo}>
+                    <div className="text-[13px] font-semibold text-cyan-400 mb-2">{g.grupo}</div>
+                    <div className="space-y-2">
+                      {g.filas.map(([n, v]) => (
+                        <div key={n} className="rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-3">
+                          <div className="text-xs text-slate-400 mb-1">{n}</div>
+                          <div className="text-[15px] leading-snug text-slate-100">{v}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </section>
           )}
+
+          <Fuentes id={active} />
 
           <div className="mt-10 pt-4 border-t border-slate-900 text-[11px] text-amber-500/80 leading-relaxed max-w-md">
             Herramienta de apoyo educativo. No sustituye el criterio clínico ni protocolos institucionales. Verificar siempre antes de aplicar en un paciente.

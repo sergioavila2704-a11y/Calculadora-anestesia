@@ -58,3 +58,16 @@ Hecho por Claude (IA) buscando en el texto de los PDF. Las páginas son **págin
 | Tercer espacio 2/4/6 | DIFIERE | B p630; S p194 | B describe 4-6, 6-8, 8-12 como práctica previa; S desaconseja reponerlo de forma arbitraria |
 
 Sin ubicar en los libros: topes absolutos de anestésicos locales, bicarbonato 0.2, valores hemodinámicos, aminas, ASA, Caprini.
+
+
+## Actualización 23-dic-2026
+
+| Dato nuevo | Fuente |
+|---|---|
+| Profilaxis y dosis de NVPO | Gan TJ y cols., Fifth Consensus Guidelines, Anesth Analg 2026;143(3):497-513 |
+| Dosis habituales de aminas | Keech, Secretos 6a ed, tabla 19.1 (PDF p. 402) |
+| Brecha aniónica, corrección por albúmina y delta-delta | Barash 8a ed, PDF p. 619 |
+| Presentaciones en mL | Cuadro Básico IMSS, grupo 2 Anestesia (consultado en línea) |
+| Ítems de Caprini 2005 | Formulario de la American Society of Plastic Surgeons |
+
+Sin fuente formal: diluciones de aminas sugeridas, cortes de riesgo de Caprini y límites de datos imposibles.
