@@ -589,10 +589,10 @@ export default function App() {
 
   // Aviso de novedades: se muestra una vez por versión.
   const [novedadesOpen, setNovedadesOpen] = useState(() => {
-    try { return window.localStorage.getItem("anestesiapp-novedades") !== "v2"; } catch (e) { return true; }
+    try { return window.localStorage.getItem("anestesiapp-novedades") !== "v3"; } catch (e) { return true; }
   });
   const cerrarNovedades = () => {
-    try { window.localStorage.setItem("anestesiapp-novedades", "v2"); } catch (e) {}
+    try { window.localStorage.setItem("anestesiapp-novedades", "v3"); } catch (e) {}
     setNovedadesOpen(false);
   };
 
@@ -731,15 +731,31 @@ export default function App() {
       </header>
 
       {shareToast && (
-        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-emerald-400/15 border border-emerald-400/50 text-emerald-300 text-xs px-4 py-2 rounded-full">
+        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 whitespace-nowrap bg-slate-950 border border-emerald-400/50 text-emerald-300 text-xs px-4 py-2 rounded-full">
           {shareToast}
         </div>
       )}
 
       {novedadesOpen && active === "inicio" && (
-        <div role="status" className="mx-4 mt-3 rounded-lg border border-emerald-400/50 bg-emerald-400/10 pl-3 pr-2 py-1.5 flex items-center gap-2">
-          <span className="flex-1 text-xs text-emerald-100">Nuevo: Inicio, mL por presentación, Caprini con puntos y fuentes.</span>
-          <button onClick={cerrarNovedades} className="shrink-0 w-7 h-7 rounded-full bg-white text-slate-900 text-lg font-bold leading-none" aria-label="Cerrar aviso">×</button>
+        <div role="status" className="mx-4 mt-3 rounded-xl border border-emerald-400/60 bg-emerald-400/10 p-3 max-w-2xl">
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <span className="text-sm font-semibold text-emerald-300">🚀 Gran actualización</span>
+            <button onClick={cerrarNovedades} className="shrink-0 w-8 h-8 rounded-full bg-white text-slate-900 text-xl font-bold leading-none" aria-label="Cerrar aviso">×</button>
+          </div>
+          <ul className="space-y-1 text-xs text-slate-100 leading-snug list-disc pl-4">
+            <li>Nueva pantalla de Inicio, más legible</li>
+            <li>Botón <b>Nuevo paciente</b></li>
+            <li>Dosis en mL según la presentación</li>
+            <li>Aminas con dosis habituales y diluciones</li>
+            <li>Alertas de datos fuera de rango y pediátricos</li>
+            <li>Gasometría con brecha aniónica y delta-delta</li>
+            <li>Caprini con puntaje y profilaxis de NVPO</li>
+            <li>Fuentes en cada módulo</li>
+            <li>Peso predicho y potasio corregidos</li>
+            <li>Funciona sin internet</li>
+          </ul>
+          <div className="mt-2 text-xs text-slate-200"><span className="font-semibold text-amber-300">Pronto:</span> módulo de crisis, anticoagulantes y neuroeje, pediatría y más.</div>
+          <button onClick={cerrarNovedades} className="mt-3 w-full py-2 rounded-md bg-emerald-400 text-slate-950 text-sm font-semibold">Entendido</button>
         </div>
       )}
 
