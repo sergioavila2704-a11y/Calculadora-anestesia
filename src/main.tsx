@@ -10,3 +10,10 @@ createRoot(document.getElementById('root')!).render(
     <Analytics />
   </StrictMode>,
 )
+
+// Modo sin internet (solo en la versión publicada).
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {})
+  })
+}
