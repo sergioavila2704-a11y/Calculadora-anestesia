@@ -39,3 +39,9 @@ Ojo con la letra: los números deben leerse sin duda (se descartaron Orbitron y 
 `<quiz en="etiqueta" antes="1" p="línea 1|línea 2" o="A|B|C"></quiz>` abre una pausa de 3.9 s en la voz,
 antes de la palabra con esa etiqueta (`antes` retrocede palabras), con opciones y cuenta regresiva. No gasta voz. Puede haber varios.
 Variar cuál letra es la correcta.
+
+## Grabaciones de pantalla
+
+`<extra>...</extra>` en `escena.html` mete HTML directo (por ejemplo una grabación); `[[etiqueta+.2]]` se cambia por segundos.
+Ejemplo: `iphone/` (instalar en iPhone). `iphone/pantalla.py grabacion.mp4` ajusta la grabación a la voz y tapa contactos, perfiles y otras apps.
+La grabación original no se guarda en el repositorio porque muestra datos de otras personas.

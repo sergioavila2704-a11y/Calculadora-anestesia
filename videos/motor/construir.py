@@ -98,12 +98,15 @@ fin, aud = {}, ""
 for i, l in enumerate(sorted((x.split() for x in fx.strip().splitlines() if x.strip()), key=lambda l: seg(l[1]))):
     s = max(0, seg(l[1])); d = min({"pop":.7,"whoosh-short":.56,"impact-bass-1":1.6,"moneda":.6,"salto":.25,"poder":.8,"golpe8":.4,"plumon":.6,"neon":.5,"tic":.16,"ding":.7,"click-soft":.35,"sparkle":1.7}[l[0]], FIN - s); p = next(p for p in range(11, 30) if fin.get(p, 0) <= s); fin[p] = s + d
     aud += f'<audio id="sfx{i}" src="assets/sfx/{l[0]}.mp3" data-start="{s}" data-duration="{round(d,3)}" data-volume="{l[2]}" data-track-index="{p}"></audio>\n'
+# <extra>: html directo (p. ej. una grabacion de pantalla). Los .mp4 de la carpeta del video se copian a assets
+m = re.search(r"<extra>(.*?)</extra>", EH, re.S); EXTRA = re.sub(r"\[\[(.+?)\]\]", lambda m: str(seg(m[1])), m[1]) if m else ""
 SOB = f'<div class="clip sobre" id="sobre" data-start="0" data-duration="{FIN}" data-track-index="6" style="position:absolute;inset:0;z-index:15"><svg viewBox="0 0 1080 1920" style="position:absolute;top:36px;width:1080px;height:1920px;overflow:visible" data-layout-ignore></svg></div>'
 h = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>AnestesiApp - {V}</title><script src="assets/gsap.min.js"></script>{(M/"base.css.html").read_text()}{"<style>"+(M/"estilos"/(E+".css")).read_text()+"</style>" if E else ""}</head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{FIN}" data-width="1080" data-height="1920" data-fps="30">
 <svg width="0" height="0" style="position:absolute" data-layout-ignore>{(M/"defs.svg").read_text()}</svg>
 {f'<div class="clip" id="fondoE" data-start="0" data-duration="{FIN}" data-track-index="0" style="position:absolute;inset:0"><svg id="fsvg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0"></svg></div>' if E else ""}
 {cuerpo}
+{EXTRA}
 {cierre}
 {SOB if E=="pizarra" else ""}
 {QH}
@@ -120,7 +123,8 @@ const QZ={json.dumps([dict(t=q["ini"],p=q["p"].split("|"),o=q["o"].split("|")) f
 {"cierreE();" if E else "cierre();"}
 tl.set({{}},{{}},A.FIN);window.__timelines=window.__timelines||{{}};window.__timelines["main"]=tl;
 </script></body></html>'''
-O.mkdir(parents=True, exist_ok=True); shutil.copytree(M / "assets", O / "assets", dirs_exist_ok=True); 
+O.mkdir(parents=True, exist_ok=True); shutil.copytree(M / "assets", O / "assets", dirs_exist_ok=True)
+for v in D.glob("*.mp4"): shutil.copy(v, O / "assets" / v.name)
 if QZ:
     b = [0] + cor + [None]; n = len(b) - 1
     fc = ";".join(f"[0:a]atrim={b[k]}" + (f":{b[k+1]}" if b[k+1] else "") + f",asetpts=N/SR/TB,afade=t=in:d=0.01" + (f",apad=pad_dur={PAUSA}" if k < n - 1 else "") + f"[s{k}]" for k in range(n)) + ";" + "".join(f"[s{k}]" for k in range(n)) + f"concat=n={n}:v=0:a=1"

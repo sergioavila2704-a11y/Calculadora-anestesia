@@ -1,0 +1,8 @@
+[curious] ¿Quieres AnestesiApp=Anestesi_App / en tu *iPhone?@iph Es gratis y funciona sin internet.
+*Uno:@uno toca@toca1 el *link@lk de mi perfil.
+*Dos:@dos arriba, toca los tres puntos,@puntos / y abre en *navegador_externo.@ext
+*Tres:@tres en Safari, toca las rayitas@ray / junto a la dirección, / y *Compartir.@comp
+*Cuatro:@cuatro ver más,@mas / y *agregar_a_Inicio.@ini
+*Cinco:@cinco toca *Agregar.@agr / ¡Listo!@listo Ya es una app@una en tu pantalla.
+¿En qué paso te atoraste?@ator Comenta.@com
+AnestesiApp:@app=Anestesi_App: *16@n16=dieciséis herramientas gratis. / *Link@link en mi perfil. / ¡Sígueme@sig para más!@fin
