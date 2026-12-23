@@ -27,3 +27,15 @@ Cada carpeta es un video. Todos comparten el mismo motor (`motor/`): subtítulos
 5. Dentro de esa carpeta, con el CLI de HyperFrames: `check --json` y `render -o video.mp4`.
 
 Antes de publicar: comprobar cada número contra la app y escuchar el video completo.
+
+## Estilos
+
+En `escena.html`, la primera línea elige el estilo: `<estilo>pizarra</estilo>` (o `comic`, `neon`, `pixel`). Sin esa línea sale el estilo original.
+Cada estilo vive en `motor/estilos/` con su letra, fondo, dibujos y cierre.
+Ojo con la letra: los números deben leerse sin duda (se descartaron Orbitron y Pixelify Sans porque confundían 7/1 y 2/8).
+
+## Quiz
+
+`<quiz en="etiqueta" antes="1" p="línea 1|línea 2" o="A|B|C"></quiz>` abre una pausa de 3.9 s en la voz,
+antes de la palabra con esa etiqueta (`antes` retrocede palabras), con opciones y cuenta regresiva. No gasta voz. Puede haber varios.
+Variar cuál letra es la correcta.

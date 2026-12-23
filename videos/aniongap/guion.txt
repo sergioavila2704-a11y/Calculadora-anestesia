@@ -1,0 +1,6 @@
+[curious] ¿El *anion_gap@ag=anion_gap te sale@sale normal... o te engaña?@eng
+Haz la cuenta: / sodio *140,@na=ciento_cuarenta, menos cloro *104,@cl=ciento_cuatro, / menos bicarbonato *14.@bic=catorce.
+Te da *22.@v22=veintidós. / Pero falta@falta ver la *albúmina.@alb
+Está en *2.@v2=dos. / Por cada gramo@gramo que falta, suma@suma dos. / ¡El real es *26!@v26=veintiséis!
+[happy] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+*Link@link en mi perfil. / ¡Sígueme@sig para más!@fin

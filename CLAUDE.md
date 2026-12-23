@@ -11,6 +11,9 @@ App de calculadoras de anestesia (React + Vite). Instagram: @anestesiapp.
 - **Voz: ElevenLabs, Liam (`TX3LPaxmHKxFdv7VOQHJ`), modelo `eleven_v3`**. Alternativa aprobada:
   Will (`bIHbv24MWmeRgasZH58o`). Los ajustes están en `videos/motor/voz.py`.
 - Narración conversacional: empieza con una pregunta, frases cortas, un caso concreto con números y una advertencia.
+- Estilos que le gustan: pizarra, cómic, neón y pixel art (además del original). Variar temas y estilos.
+- **Interactuar con la audiencia**: quizzes que hagan pensar (pregunta, opciones A/B/C, cuenta regresiva, "Comenta tu respuesta")
+  y un gancho para descargar la app al final.
 - No usar voces gratuitas locales (Kokoro, Piper, Supertonic): las rechazó por sonar mal.
 - Para la voz, "AnestesiApp" se escribe "Anestesi App" y los números van en letras.
 - Verificar cada dato clínico contra la app antes de publicar y conservar el aviso

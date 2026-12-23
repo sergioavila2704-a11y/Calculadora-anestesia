@@ -1,0 +1,10 @@
+[excited] ¡Reto_de_guardia!@reto=¡Reto_de_guardia! / ¿Cuántas@cuantas sacas?
+Uno:@u1 solo@solo ves paladar_blando@pal y base de la úvula.@uvu / ¿Qué *Mallampati@mal es?
+¡Clase@r1 *tres!@c3
+Dos:@u2 enfermedad@enf leve, sin limitación.@lim / ¿Qué *ASA?@asa=asa
+¡ASA@r2=Asa *dos!@a2
+Tres:@u3 el volumen_tidal,@vt / ¿con kilos@kil o con estatura?@est
+¡*Estatura!@r3
+¿Cuántas@fin3 sacaste? *Comenta.@com
+[happy] Practica@app con AnestesiApp:@appn=Anestesi_App: / *16@n16=dieciséis herramientas gratis.
+*Link@link en mi perfil. / ¡Sígueme@sig para más!@fin

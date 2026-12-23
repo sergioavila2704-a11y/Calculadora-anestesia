@@ -1,0 +1,6 @@
+@font-face{font-family:"E";src:url("assets/fonts/neon.woff2") format("woff2")}
+:root{--opg:.85}
+#fondoE{background:#070414}.esc:after{display:none}.esc>svg{font-family:"E"}
+.lin{font-family:"E";font-size:58px;line-height:74px;letter-spacing:0}
+.w{padding:0 8px}.w b,.w i{font-weight:800;color:#fff;text-shadow:0 0 8px #ff3df2,0 0 26px #ff3df2,0 0 50px #b400ff}.w i{color:#bfb3e6;text-shadow:none}
+.w u{border:4px solid #19f0ff;border-radius:14px;background:rgba(25,240,255,.14);box-shadow:0 0 22px #19f0ff,inset 0 0 14px #19f0ff}.w u:before,.w u:after{display:none}

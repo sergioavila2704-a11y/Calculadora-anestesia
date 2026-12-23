@@ -1,0 +1,7 @@
+[mysterious] El caso@caso del *peso_falso.@falso
+Un hombre de *110@k110=ciento_diez kilos. / El ventilador espera@espera un número.
+¿Usas@usas su peso real? / ¡Ocho@ocho por kilo serían *880!@v880=ochocientos_ochenta!
+La pista@pista es su *estatura:@est / mide *175@v175=ciento_setenta_y_cinco centímetros. / Su peso predicho@pred es *71@v71=setenta_y_uno kilos.
+A seis@seis mililitros por kilo... / ¡*423!@v423=Cuatrocientos_veintitrés! Caso cerrado.@cerrado
+[happy] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+*Link@link en mi perfil. / ¡Sígueme@sig para más!@fin

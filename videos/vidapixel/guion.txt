@@ -1,0 +1,7 @@
+[excited] Tu paciente tiene una *barra_de_vida:@barra su sangre.@sangre
+Pesa *80@k80=ochenta kilos. / A setenta@m70 por kilo, son *5600@v5600=cinco_mil_seiscientos mililitros.
+Su hematocrito@hto es *42@h42=cuarenta_y_dos / y no quieres bajar de *30.@h30=treinta.
+¿Cuánto@cuanto puede perder? / Doce@doce puntos, entre cuarenta y dos,@divide por su sangre:@por / ¡*1600@v1600=mil_seiscientos mililitros!
+Pero no es un juego:@juego / manda@manda el *paciente,@pac no el número.
+[happy] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+*Link@link en mi perfil. / ¡Sígueme@sig para más!@fin

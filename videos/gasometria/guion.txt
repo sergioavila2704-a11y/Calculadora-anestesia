@@ -1,0 +1,8 @@
+[curious] ¿Te asusta leer una *gasometría?@gaso / Son *tres@tp pasos.
+Uno:@pa1 mira el *pH.@ph=pe_hache. / *7.25@v725=Siete_punto_veinticinco es *acidemia.@acid
+Dos:@pa2 busca al *culpable.@culp / El bicarbonato@bic está en *14:@v14=catorce: / es *metabólica.@met
+Tres:@pa3 ¿el pulmón@pulm compensa? / *14@m14=Catorce por uno@por punto cinco, / más *8:@m8=ocho: esperas *29.@v29=veintinueve.
+Y su PCO₂@pco=pe_ce_o_dos es *28.@v28=veintiocho. / ¡Sí@si compensa!
+Ahora@ojo busca la *causa.@causa
+[happy] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+*Link@link en mi perfil. / ¡Sígueme@sig para más!@fin

@@ -1,0 +1,7 @@
+[curious] ¿Qué tan *rígido@rig está ese pulmón?@pulm / Tu ventilador ya lo sabe.@sabe
+Haz una pausa@pausa y mira la presión *meseta:@mes *25.@v25=veinticinco. / Réstale el *PEEP,@peep=pip, que es *5:@v5=cinco: / quedan *20.@v20=veinte.
+Ahora divide@divide el volumen, *450,@v450=cuatrocientos_cincuenta, entre *20.@y20=veinte.
+¡*22.5!@v225=Veintidós_punto_cinco! / Esa es la *distensibilidad@dist estática.
+Más que un número,@nomires / sigue la *tendencia.@tend
+[happy] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+*Link@link en mi perfil. / ¡Sígueme@sig para más!@fin

@@ -1,0 +1,30 @@
+<estilo>pizarra</estilo>
+<quiz en="regla" antes="2" p="Niño de 25 kg|¿Cuántos mL/h?" o="65 mL/h|85 mL/h|100 mL/h"></quiz>
+<escena de="0" a="regla-.5"></escena>
+<escena de="regla-.5" a="ojo-.2"></escena>
+<escena de="ojo-.2" a="app-.2"></escena>
+<escena de="app-.2" a="FIN"></escena>
+<sfx>
+plumon 0.1 .3
+plumon k25+.4 .25
+plumon regla+.6 .3
+plumon v40+.5 .25
+plumon v20+.5 .25
+plumon v5+.4 .25
+sparkle v65+1.2 .14
+plumon ojo+.2 .25
+plumon perd+.2 .25
+</sfx>
+<script>
+let p="#camE1";
+raya(p,caja(610,500,200,250),.05,.4,{f:"#1f62d6",fo:.22});raya(p,"M710 752V800M710 800C700 960 640 1010 560 1040",.5,.3,{c:K4});letra(p,710,650,"mL/h",.85,.2,{fs:70});
+cara(p,370,900,1.7,A.hora,1.2);letra(p,410,1230,"25 kg",A.k25,.4,{fs:130,c:K2});letra(p,840,960,"?",A.k25+.5,.2,{fs:220,c:K2,an:110});
+p="#camE2";desliza(2,A.regla-.5);
+letra(p,504,560,"4 - 2 - 1",A.regla,.7,{fs:140,c:K2});
+const fila=(y,a,b,c,t1,t2,t3,co)=>{raya(p,caja(140,y-80,230,110),t1,.35,{c:co,f:co,fo:.2});letra(p,255,y,a,t1+.35,.25,{fs:80,c:co});letra(p,480,y,b,t2,.25,{fs:92});letra(p,730,y,c,t3,.3,{fs:104,c:co})};
+fila(700,"10 kg","× 4","= 40",A.d10,A.a4,A.v40,K4);fila(840,"10 kg","× 2","= 20",A.e10,A.a2,A.v20,K3);fila(980,"5 kg","× 1","= 5",A.c5,A.a1,A.v5,K1);
+raya(p,linea(600,1020,860,1016),A.suma,.25);letra(p,560,1180,"65 mL/h",A.v65-.1,.6,{fs:150,c:K2});raya(p,circ(560,1136,290,96),A.v65+.8,.45,{c:K2,w:12});aviso(p);
+p="#camE3";desliza(3,A.ojo-.2);
+raya(p,"M504 520L250 940H758Z",A.ojo-.05,.4,{c:K2,w:16,f:"#ffe45c",fo:.7});letra(p,504,880,"!",A.ojo+.4,.15,{fs:300,c:K2,an:90});
+letra(p,504,1060,"Solo mantenimiento",A.mant-.1,.6,{fs:100});letra(p,504,1190,"+ pérdidas aparte",A.perd-.1,.6,{fs:100,c:K4});
+</script>

@@ -1,0 +1,28 @@
+<estilo>pixel</estilo>
+<quiz en="v80" antes="0" p="4 de 4 factores|¿Qué riesgo?" o="50%|65%|80%"></quiz>
+<escena de="0" a="cuatro-.7"></escena>
+<escena de="cuatro-.7" a="p1-.2"></escena>
+<escena de="p1-.2" a="arma-.3"></escena>
+<escena de="arma-.3" a="app-.2"></escena>
+<escena de="app-.2" a="FIN"></escena>
+<sfx>
+poder 0.05 .13
+salto mision .13
+golpe8 q1+.3 .16
+golpe8 q2+.3 .16
+golpe8 q3+.6 .16
+golpe8 q4+.5 .16
+golpe8 v80+.6 .24
+moneda arma+.4 .13
+poder prof+.9 .13
+</sfx>
+<script>
+let p="#camE1";const n=pon(p,504,570,pt(0,0,"NIVEL 1",96,"#ffd93b"));parpa(n,.1,8);const a=pon(p,504,900,spr(PAC,24));brinca(a,0,A.cuatro-.8);salta(cartel(p,504,1220,720,120,"QUE NO VOMITE",'#fff',46),A.mision+.6);
+p="#camE2";nivel(2,A.cuatro-.7);[["rR","MUJER",300,620,A.q1-.2],["oR","NO FUMA",710,620,A.q2],["pP","NÁUSEA ANTES",300,990,A.q3],["bB","OPIOIDES",710,990,A.q4]].forEach(([c,s,x,y,t],i)=>{const b=pon(p,x,y,spr(BICHO(c[0],c[1]),17));tl.set(b,{opacity:0},0).set(b,{opacity:1},t-.15).fromTo(b,{y:-200},{y:0,duration:.3,ease:"steps(5)"},t-.15);const k=cartel(p,x,y+190,380,84,s,"#fff",s.length>10?27:34);tl.fromTo(k,{opacity:0},{opacity:1,duration:.01},t+.15);const g=pon(p,x,y,"");brinca(b,t+.4,A.p1-.3,14,.4)});
+p="#camE3";nivel(3,A.p1-.2);const B=barra(p,504,540,740,"#43d17a");B(0,0,.01);const q=pon(p,504,720,`<text id="pc" text-anchor="middle" font-size="150" fill="#fff" stroke="#1b1530" stroke-width="30" paint-order="stroke">0%</text>`);
+const e1=pon(p,504,1010,spr(PAC,21)),e2=pon(p,504,1010,spr(PACV,21));tl.set(e2,{opacity:0},0).set(e2,{opacity:1},A.v60).set(e1,{opacity:0},A.v60);brinca(e1,A.p1,A.v60,10,.6);tiembla(e2,A.v80,21,8);
+[["rR",190,870,A.p1],["oR",818,870,A.p2],["pP",190,1100,A.p3],["bB",818,1100,A.p4]].forEach(([c,x,y,t])=>{const b=pon(p,x,y,spr(BICHO(c[0],c[1]),11));tl.fromTo(b,{x:x<504?-400:400},{x:0,duration:.3,ease:"steps(5)"},t);brinca(b,t+.35,A.arma-.4,12,.4)});
+[[20,"#43d17a"],[40,"#ffd93b"],[60,"#ff9d2e"],[80,"#ff4d5e"]].forEach(([v,c])=>{const t=A["v"+v];B(v/100,t,.3,c);tl.call(()=>{},[],t);const o={x:v-20};tl.to(o,{x:v,duration:.3,ease:"steps(5)",onUpdate:()=>{$("#pc").textContent=Math.round(o.x)+"%"}},t);tl.set("#pc",{attr:{fill:c}},t)});avisoP(p);
+p="#camE4";nivel(4,A.arma-.3);const co=pon(p,504,1090,spr(COFRE,26));tiembla(co,A.arma,9,6);const j=pon(p,504,790,spr(JERP,28));tl.fromTo(j,{y:300,opacity:0},{y:0,opacity:1,duration:.35,ease:"steps(6)"},A.prof-.1);brinca(j,A.prof+.4,A.app-.3,18,.5);
+let ra="";for(let i=0;i<8;i++)ra+=`<rect x="-14" y="-330" width="28" height="70" fill="#ffd93b" stroke="#1b1530" stroke-width="8" transform="rotate(${i*45})"/>`;const rs=pon(p,504,790,ra);tl.fromTo(rs,{opacity:0},{opacity:1,duration:.01},A.prof+.3);for(let i=0;i<9;i++)tl.set(rs,{rotation:i%2?22:0,svgOrigin:"0 0"},A.prof+.3+i*.2);salta(cartel(p,504,1240,680,110,"PROFILAXIS","#ffd93b",56),A.prof+.2);
+</script>

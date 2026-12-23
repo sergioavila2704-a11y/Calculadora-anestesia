@@ -1,0 +1,5 @@
+@font-face{font-family:"E";src:url("assets/fonts/pizarra.woff2") format("woff2")}
+#fondoE{background:#f6f7f3}.esc:after{display:none}.esc>svg{font-family:"E"}
+.lin{font-family:"E";font-size:74px;line-height:82px;letter-spacing:0}
+.w b{color:#16233f;font-weight:400;-webkit-text-stroke:2px #16233f}.w i{color:#16233f;font-weight:400}.w b,.w i{text-shadow:none}
+.w u{border:0;background:#ffe45c;border-radius:14px 22px 10px 26px;transform-origin:0 50%;top:10px;bottom:6px}.w u:before,.w u:after{display:none}

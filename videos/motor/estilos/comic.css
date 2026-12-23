@@ -1,0 +1,6 @@
+@font-face{font-family:"E";src:url("assets/fonts/comic.woff2") format("woff2")}
+:root{--opg:.9}
+#fondoE{background:#ffd21f}.esc:after{display:none}.esc>svg{font-family:"E"}
+.lin{font-family:"E";font-size:74px;line-height:84px;letter-spacing:1.5px}
+.w b,.w i{font-weight:400;color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill;text-shadow:4px 6px 0 #111}.w i{color:#e9e9e9}
+.w u{border:6px solid #111;background:#e5262b;transform:rotate(-2deg);left:-10px;right:-10px;top:0;bottom:0}.w u:before,.w u:after{display:none}

@@ -1,0 +1,5 @@
+[dramatic] En este quirófano se esconde@esconde un *villano:@vil / la *bupivacaína.@bupi
+Tu paciente pesa *80@k80=ochenta kilos. / A *2.5@d25=dos_punto_cinco miligramos por kilo... / ¡salen *200!@v200=doscientos!
+[shouting] ¡Alto_ahí!@alto=¡Alto_ahí! / Sin epinefrina, el tope@tope es *175@v175=ciento_setenta_y_cinco miligramos.
+[happy] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+*Link@link en mi perfil. / ¡Sígueme@sig para más!@fin

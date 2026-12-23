@@ -1,0 +1,27 @@
+<estilo>pixel</estilo>
+<quiz en="t55" antes="0" p="Niño de 8 años|¿Qué tubo?" o="4.5|5.0|5.5"></quiz>
+<escena de="0" a="n1-.3"></escena>
+<escena de="n1-.3" a="n2-.3"></escena>
+<escena de="n2-.3" a="n3-.3"></escena>
+<escena de="n3-.3" a="truco-.2"></escena>
+<escena de="truco-.2" a="app-.2"></escena>
+<escena de="app-.2" a="FIN"></escena>
+<sfx>
+poder 0.05 .13
+salto tres+.6 .12
+moneda t45+.6 .15
+moneda t5+.4 .15
+moneda t55+.6 .15
+salto truco .13
+moneda mas+.3 .13
+</sfx>
+<script>
+const TUB=`<path d="M-230 40H-170V-20H-230ZM-250 28V-8" fill="#3a8bff" stroke="#1b1530" stroke-width="12"/><path d="M-170 0H10V-16H60V-32H110V-48H160V-64H220V-24H176V-8H126V8H76V24H26V40H-170Z" fill="#e8f7ff" stroke="#1b1530" stroke-width="12"/><path d="M-120 0V24M-80 0V24M-40 0V24" stroke="#1b1530" stroke-width="8"/><path d="M86 -76H150V-52H166V-8H150V16H110V32H70V8H54V-36H70V-60H86Z" fill="#8fe3ff" fill-opacity=".85" stroke="#1b1530" stroke-width="10"/>`;
+let p="#camE1";pon(p,504,540,pt(0,0,"ELIGE TU TUBO",54,"#ffd93b"));["4.5","5.0","5.5"].forEach((s,i)=>{const y=690+i*170;pon(p,504,y,marco(720,150));pon(p,400,y,TUB,.85);pon(p,750,y,TX(0,22,s,50,"#fff"))});
+const f=pon(p,504,690,`<rect x="-372" y="-87" width="744" height="174" fill="none" stroke="#ff4d5e" stroke-width="18"/>`);[0,170,340,170,0,340,170].forEach((y,i)=>tl.set(f,{y},.3+i*.38));salta(cartel(p,504,1220,740,110,"EDAD ÷ 4 + 3.5","#ffd93b",44,"#6a34b8"),A.cuatro);
+const N=(n,i,t,e,v,ed,tu,ec,c,k,fin)=>{const p="#camE"+n;nivel(n,t-.3);pon(p,504,520,pt(0,0,"NIVEL "+i,60,"#ffd93b"));const h=pon(p,290,870+(3-i)*22,spr(NINO(c),k));brinca(h,t,fin-.4,12,.5);salta(cartel(p,290,1160,340,100,ed+" AÑOS","#fff",38),e);
+ salta(cartel(p,690,690,370,110,ec,"#8fe3ff",40),e+.5);const g=pon(p,690,900,marco(380,210,"#6a34b8")+`<g transform="scale(.75)">${TUB}</g>`);tl.fromTo(g,{opacity:0},{opacity:1,duration:.01},v-.15);const r=pon(p,690,1130,pt(0,0,tu,110,"#43d17a"));salta(r,v);
+ for(let q=0;q<4;q++){const m=pon(p,560+q*90,1000,spr(MONEDA,8));tl.fromTo(m,{opacity:0,y:0},{opacity:1,y:-300-40*(q%2),duration:.35,ease:"steps(6)"},v+.1+q*.06).to(m,{opacity:0,y:-200,duration:.25,ease:"steps(4)"},v+.5+q*.06)}avisoP(p)};
+N(2,1,A.n1,A.e4,A.t45,4,"4.5","4÷4+3.5","r",19,A.n2);N(3,2,A.n2,A.e6,A.t5,6,"5.0","6÷4+3.5","y",22,A.n3);N(4,3,A.n3,A.e8,A.t55,8,"5.5","8÷4+3.5","g",25,A.truco);
+p="#camE5";nivel(5,A.truco-.2);pon(p,504,540,pt(0,0,"INVENTARIO",66,"#ffd93b"));[["−0.5",A.menos,"#ff9d2e"],["TU TUBO",A.truco+.2,"#43d17a"],["+0.5",A.mas,"#3a8bff"]].forEach(([s,t,c],i)=>{const y=700+i*190;pon(p,504,y,marco(740,165));const g=pon(p,360,y,TUB,.8+i*.1),x=pon(p,710,y,TX(0,18,s,i==1?32:44,c));salta(g,t);salta(x,t)});avisoP(p);
+</script>

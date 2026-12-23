@@ -1,0 +1,7 @@
+[excited] Inducción para *70@k70=setenta kilos, en treinta segundos.@seg
+*Fentanilo:@fen de uno a tres microgramos por kilo. / De *70@f1=setenta a *210@f2=doscientos_diez microgramos.
+*Propofol:@pro de uno y medio a dos y medio. / De *105@p1=ciento_cinco a *175@p2=ciento_setenta_y_cinco miligramos.
+*Rocuronio:@roc de cero seis a uno punto dos. / De *42@r1=cuarenta_y_dos a *84@r2=ochenta_y_cuatro miligramos.
+Ojo:@ojo si está *inestable,@ines / baja@baja la dosis.
+[happy] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+*Link@link en mi perfil. / ¡Sígueme@sig para más!@fin

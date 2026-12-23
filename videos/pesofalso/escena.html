@@ -1,0 +1,33 @@
+<estilo>comic</estilo>
+<quiz en="pista" antes="1" p="110 kg y 175 cm|¿Qué peso usas?" o="110 kg|90 kg|71 kg"></quiz>
+<escena de="0" a="k110-.5"></escena>
+<escena de="k110-.5" a="usas-.2"></escena>
+<escena de="usas-.2" a="pista-.2"></escena>
+<escena de="pista-.2" a="seis-.3"></escena>
+<escena de="seis-.3" a="app-.2"></escena>
+<escena de="app-.2" a="FIN"></escena>
+<sfx>
+impact-bass-1 falso+.7 .3
+pop k110+1 .25
+pop espera+.4 .2
+impact-bass-1 v880+.8 .38
+whoosh-short pista-.2 .25
+pop v175+1.6 .2
+sparkle v71+.9 .13
+impact-bass-1 cerrado-.45 .38
+</sfx>
+<script>
+let p="#camE1",[m,q]=vineta(p,504,850,790,800,"#20264d","#2f3870");camara("E1",0,1.3,.6);pon(q,-60,40,detective,1.45);const lu=pon(q,230,130,lupa,1.2);tl.fromTo(lu,{x:300,y:200},{x:0,y:0,duration:.6,ease:"power3.out"},.2);
+const r=rotulo(p,504,1200,760,"EL CASO DEL PESO FALSO",AM,84);cae(r,A.falso);
+p="#camE2";pagina(2,A.k110-.5);let [m1,q1]=vineta(p,504,690,790,460,"#7fd0ff","#a5e0ff"),[m2,q2]=vineta(p,504,1110,790,340,"#ff9d1c","#ffb950");
+pon(q1,-140,0,pacC("feliz",1.25),1);const k=rotulo(p,710,640,270,"110 kg",RO,96,"#fff");cae(k,A.k110);entra(m2,A.espera-.5,{y:900});
+pon(q2,0,0,`<rect x="-250" y="-120" width="500" height="250" rx="20" fill="#dfe5e9" ${ST}/><rect x="-220" y="-92" width="300" height="190" fill="#0d2b22" ${ST}/><path d="M-210 60C-180 60 -180 -50 -140 -50S-110 60 -80 60S-60 -50 -20 -50S10 60 40 60H70" fill="none" stroke="#39ff6a" stroke-width="9"/><circle cx="160" cy="-40" r="40" fill="${RO}" ${ST}/><circle cx="160" cy="70" r="26" fill="${VE}" ${ST}/>`);const g=globo(p,750,1030,190,170,"¿?",-90,110,110);cae(g,A.espera+.2);
+p="#camE3";pagina(3,A.usas-.2);let [m3,q3]=vineta(p,504,850,790,800,"#ffd21f","#ffe16a");const pu=pon(q3,0,-20,pulC,1.05);tl.to(pu,{...C,scale:1.55,duration:1.6,ease:"power1.in"},A.ocho-.4);tiembla(pu,A.v880-.4,17,8);
+const f=rotulo(p,504,540,560,"110 kg × 8 mL",'#fff',84);cae(f,A.ocho);const b=pum(p,504,1110,380,170,RO,"¡880 mL!",150);cae(b,A.v880);
+p="#camE4";pagina(4,A.pista-.2);let [m4,q4]=vineta(p,340,840,440,780,"#20264d","#2f3870",-1),[m5,q5]=vineta(p,730,840,300,780,"#57cc7a","#7fdc9a",1);pon(q4,-10,60,detective,1.0);
+let rr="";for(let i=0;i<13;i++)rr+=`<path d="M-60 ${-330+i*55}H${i%2?-20:10}" ${ST} stroke-width="7"/>`;pon(q5,0,0,`<rect x="-62" y="-350" width="124" height="700" fill="${AM}" ${ST}/>`+rr);const l2=pon(q5,20,-60,lupa,.9);tl.fromTo(l2,{y:330},{y:-120,duration:1.6,ease:"power2.inOut"},A.est-.3);
+const cm=rotulo(p,700,600,330,"175 cm","#fff",92);cae(cm,A.v175);const pr=pum(p,504,1150,390,150,VE,"PREDICHO: 71 kg",96,{n:16,r:-3});cae(pr,A.v71);
+p="#camE5";pagina(5,A.seis-.3);let [m6,q6]=vineta(p,504,850,790,800,"#1f8fe0","#4fb0f2");const pv=pon(q6,0,60,pulC,1.15);respira(pv,A.seis,4,.06,1.2);
+const f2=rotulo(p,504,540,560,"71 kg × 6 mL","#fff",84);cae(f2,A.seis);const ok=pum(p,504,900,320,140,VE,"423 mL",140,{r:3});cae(ok,A.v423);
+const se=pon(p,504,1150,`<rect x="-340" y="-74" width="680" height="148" fill="#fff" fill-opacity=".92" stroke="${RO}" stroke-width="14"/>`+TX(0,40,"CASO CERRADO",112,RO,'letter-spacing="4"'),1,-7);cae(se,A.cerrado-.55);avisoC(p);
+</script>

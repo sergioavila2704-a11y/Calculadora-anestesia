@@ -1,0 +1,27 @@
+<estilo>neon</estilo>
+<quiz en="c16" antes="3" p="20 mL/h · 16 mcg/mL|80 kg · ¿Qué dosis?" o="0.03|0.067|0.2"></quiz>
+<escena de="0" a="c16-.9"></escena>
+<escena de="c16-.9" a="divide-.2"></escena>
+<escena de="divide-.2" a="rev-.5"></escena>
+<escena de="rev-.5" a="app-.2"></escena>
+<escena de="app-.2" a="FIN"></escena>
+<sfx>
+neon 0.05 .22
+neon dosis+.3 .25
+neon c16+.9 .2
+neon v320+1.1 .22
+neon k80+.7 .18
+impact-bass-1 v067+1.6 .3
+neon etiq+.5 .22
+</sfx>
+<script>
+let p="#camE1";const b=pon(p,504,800,bombaN("20.0"));late(b,.4,A.c16-1,1.025,.9);
+const n=pon(p,504,540,nt(0,0,"NOREPINEFRINA",70,RS));prende(n,A.nore);const q=pon(p,504,1160,nt(0,0,"¿ mcg/kg/min ?",74,AA));prende(q,A.dosis);
+curva(p,"M130 1230H330L370 1160L420 1290L460 1230H880",VD,A.v20+.6,1.2,6);
+p="#camE2";sube(2,A.c16-.9);const bo=pon(p,300,860,bolsaN("NOREPI","16"),1.0);tiembla(bo,A.c16,5,4);const c=pon(p,300,1210,nt(0,0,"mcg / mL",48,AA));prende(c,A.c16);
+const e1=cajaN(p,690,660,340,"20 mL/h",CI,52),e2=cajaN(p,690,820,340,"× 16",AA,62),e3=cajaN(p,690,1030,370,"320",VD,96);prende(e1,A.y20);prende(e2,A.y16);prende(e3,A.v320);prende(pon(p,690,1190,nt(0,0,"mcg / h",50,VD)),A.v320+.2);
+p="#camE3";sube(3,A.divide-.2);const f1=cajaN(p,504,560,520,"320 mcg/h",VD,62),f2=cajaN(p,330,720,320,"÷ 80 kg",CI,52),f3=cajaN(p,680,720,340,"÷ 60 min",CI,52);prende(f1,A.divide);prende(f2,A.k80);prende(f3,A.m60);
+const r=pon(p,504,1020,nt(0,0,"0.067",220,RS)),r2=pon(p,504,1140,nt(0,0,"mcg / kg / min",66,CI));prende(r,A.v067);prende(r2,A.ug);late(r,A.ug,A.rev-.6,1.04,.8);avisoN(p);
+p="#camE4";sube(4,A.rev-.5);pon(p,504,820,bolsaN("NOREPI","¿ ?"),1.25);const la=pon(p,504,870,`<rect x="-250" y="-34" width="500" height="68" fill="${RJ}" opacity=".18"/>`+ne("M-260 0H260",RJ,8));tl.fromTo(la,{y:-300},{y:250,duration:1.1,ease:"sine.inOut"},A.rev).to(la,{y:-300,duration:1.1,ease:"sine.inOut"},A.rev+1.1).to(la,{y:0,duration:.6},A.rev+2.2);
+const o=pon(p,504,1235,nt(0,0,"OTRA DILUCIÓN = OTRA DOSIS",42,AA));prende(o,A.otra-1);
+</script>

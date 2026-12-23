@@ -1,0 +1,20 @@
+<estilo>pizarra</estilo>
+<quiz en="hora" antes="1" p="60 kg · 8 h de ayuno|¿Qué déficit?" o="800 mL|1000 mL|1200 mL"></quiz>
+<escena de="0" a="k60-.6"></escena>
+<escena de="k60-.6" a="la-.3"></escena>
+<escena de="la-.3" a="app-.2"></escena>
+<escena de="app-.2" a="FIN"></escena>
+<sfx>
+plumon 0.05 .3
+plumon contra .25
+plumon k60+.6 .3
+plumon v100+.4 .3
+sparkle v800+1.4 .14
+plumon hace .3
+</sfx>
+<script>
+let p="#camE1";cara(p,290,850,1.3,0,.7);letra(p,290,1130,"TÚ",.1,.25,{fs:130,c:K4});letra(p,504,890,"VS",.7,.25,{fs:130,c:K2});raya(p,caja(640,650,210,380),A.contra-.1,.35,{f:"#0f8a4f",fo:.25,c:K3});letra(p,745,870,"APP",A.contra+.25,.2,{fs:100,c:K3});
+p="#camE2";desliza(2,A.k60-.6);letra(p,504,580,"60 kg",A.k60-.1,.4,{fs:130,c:K4});letra(p,504,710,"8 h de ayuno",A.h8,.6,{fs:110});raya(p,linea(200,760,800,756),A.form,.3,{c:K2});letra(p,504,870,"¿déficit?",A.cuanto,.4,{fs:100,c:K2});
+letra(p,504,980,"100 mL/h × 8 h",A.v100,.8,{fs:104});letra(p,504,1150,"= 800 mL",A.v800,.6,{fs:160,c:K3});raya(p,circ(504,1100,300,100),A.v800+.65,.45,{c:K3,w:12});letra(p,504,1240,"fórmula clásica 4-2-1",A.v800+1.15,.4,{fs:56,c:"#52606b"});aviso(p);
+p="#camE3";desliza(3,A.la-.3);raya(p,caja(330,540,350,560),A.la-.1,.4,{f:"#0f8a4f",fo:.18,c:K3,w:12});letra(p,504,760,"800",A.hace,.25,{fs:170,c:K3});letra(p,504,860,"mL",A.hace+.25,.1,{fs:90,c:K3});raya(p,palomita(500,970,1.6),A.hace+.4,.25,{c:K3,w:18});letra(p,504,1230,"¿Le ganaste?",A.gana-.2,.5,{fs:130,c:K2});
+</script>

@@ -23,11 +23,12 @@ function medidor(id,max,paso,num,alPintar){
   arco:(c,a,b,t,d=.6)=>{const s=`#${id}_a${c}`;$(s).setAttribute("d",arco(a,b,296));gsap.set(s,{strokeDasharray:"100 200"});tl.set(s,{strokeDashoffset:100},0).set(s,{opacity:1},t).to(s,{strokeDashoffset:0,duration:d,ease:"power2.inOut"},t+.01)},
   alarma:t=>{tl.to(`#${id}_hv`,{opacity:0,duration:.25},t).to(`#${id}_hr`,{opacity:1,duration:.3},t).to(`#${id}_lec`,{fill:"#ff6a5e",duration:.2},t);tiembla("#"+id,t+.1,17)},
   bien:t=>{tl.to(`#${id}_hr`,{opacity:0,duration:.25},t).to(`#${id}_hv`,{opacity:.9,duration:.3},t).to(`#${id}_lec`,{fill:"#34d399",duration:.2},t)}}}
+const OPG=+(getComputedStyle(document.documentElement).getPropertyValue("--opg")||.62);
 // subtitulos: palabra activa en negrita, las ya dichas en gris
 for(const [id,t,n,k] of PAL){
  if(t>0)tl.fromTo(`#${id} b`,{opacity:0,filter:"blur(9px)"},{opacity:1,filter:"blur(0px)",duration:.13,ease:"power2.out"},t-.03);
  if(k)tl.fromTo(`#${id} u`,{opacity:0,scale:1.25},{opacity:1,scale:1,duration:.2,ease:"power3.out"},t+.05);
- else if(n)tl.to(`#${id} b`,{opacity:0,duration:.1},n-.03).to(`#${id} i`,{opacity:.62,duration:.1},n-.03)}
+ else if(n)tl.to(`#${id} b`,{opacity:0,duration:.1},n-.03).to(`#${id} i`,{opacity:OPG,duration:.1},n-.03)}
 function cierre(){
  const a=A.app-.25,n=A.n16;gsap.set("#cam4",{svgOrigin:"504 800"});
  tl.fromTo("#cam4",{scale:1.7},{scale:1,duration:1,ease:"power3.out"},a);

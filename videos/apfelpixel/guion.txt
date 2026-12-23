@@ -1,0 +1,6 @@
+[excited] ¡Nivel_uno!@nivel=¡Nivel_uno! / Tu misión:@mision que tu paciente no *vomite.@vomite
+Aparecen cuatro@cuatro enemigos. / Ser *mujer.@q1 No *fumar.@q2 / Mareos o vómitos@q3 antes. Y los *opioides.@q4
+Con uno,@p1 *20%@v20=veinte_por_ciento de riesgo. / Dos,@p2 *40.@v40=cuarenta. Tres,@p3 *60.@v60=sesenta. / ¿Los cuatro?@p4 ¡*80!@v80=Ochenta!
+¿Tu arma@arma secreta? / *Profilaxis@prof antes de que despierte.@desp
+[happy] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+*Link@link en mi perfil. / ¡Sígueme@sig para más!@fin

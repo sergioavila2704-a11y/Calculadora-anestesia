@@ -1,0 +1,7 @@
+[excited] ¡Elige@elige el *tubo@tubo correcto! / Divide la edad entre cuatro@cuatro y suma *3.5.@tres=tres_y_medio.
+Nivel uno:@n1 *4@e4=cuatro años. / ¡Tubo *4.5!@t45=cuatro_y_medio! 
+Nivel dos:@n2 *6@e6=seis años. / ¡Tubo *5!@t5=cinco!
+Nivel tres:@n3 *8@e8=ocho años. / ¡*5.5!@t55=Cinco_y_medio!
+Truco@truco final: ten a la mano / medio@medio número *más@mas y medio *menos.@menos
+[happy] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+*Link@link en mi perfil. / ¡Sígueme@sig para más!@fin

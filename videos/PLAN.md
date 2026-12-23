@@ -1,4 +1,9 @@
-# Plan: 12 videos en 4 estilos nuevos
+# 14 videos-quiz en 4 estilos
+
+Todos hechos. Carpetas: `gasometria aniongap mantenimiento retoayuno` (pizarra), `villano magnesio pesofalso retoguardia` (cómic),
+`bombaneon distensibilidad induccion` (neón), `apfelpixel tubopixel vidapixel` (pixel art).
+Cada uno tiene pausa con pregunta A/B/C, cuenta 3-2-1, "Comenta tu respuesta" y cierre "¿Acertaste? Pruébala gratis".
+Retos con guion pensado como quiz: `retoguardia` (Mallampati III, ASA II, estatura) y `retoayuno` (60 kg, 8 h: 100 x 8 = 800 mL).
 
 Números calculados con las fórmulas de la app. Voz Liam. Unos 30 s cada uno.
 

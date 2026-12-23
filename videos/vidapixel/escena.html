@@ -1,0 +1,27 @@
+<estilo>pixel</estilo>
+<quiz en="doce" antes="0" p="Hto 42 a mín 30|¿Cuánto pierde?" o="1600 mL|2000 mL|2400 mL"></quiz>
+<escena de="0" a="k80-.4"></escena>
+<escena de="k80-.4" a="hto-.4"></escena>
+<escena de="hto-.4" a="cuanto-.2"></escena>
+<escena de="cuanto-.2" a="juego-.9"></escena>
+<escena de="juego-.9" a="app-.2"></escena>
+<escena de="app-.2" a="FIN"></escena>
+<sfx>
+poder 0.05 .13
+salto k80 .12
+moneda v5600+1.9 .14
+golpe8 h30+.5 .18
+salto doce .11
+golpe8 v1600+1.6 .22
+moneda pac+.5 .13
+</sfx>
+<script>
+let p="#camE1";const B=barra(p,560,540,600,"#ff4d5e");pon(p,205,540,spr(COR,13));const a=pon(p,504,900,spr(PAC,26));brinca(a,0,A.k80-.5);B(.25,.2,.01);[.45,.65,.85,1].forEach((v,i)=>B(v,A.barra-.6+i*.35,.15));salta(cartel(p,504,1230,560,110,"SANGRE = VIDA","#ff9ecb",36),A.sangre);
+p="#camE2";nivel(2,A.k80-.4);const h=pon(p,290,760,spr(PAC,20));brinca(h,A.k80,A.hto-.5);salta(cartel(p,690,640,360,110,"80 kg","#ffd93b",50),A.k80);salta(cartel(p,690,790,360,110,"× 70 mL","#8fe3ff",40),A.m70);const v=pon(p,504,1090,pt(0,0,"5600",150,"#ff4d5e")),v2=pon(p,504,1180,pt(0,0,"mL DE SANGRE",38,"#fff"));salta(v,A.v5600);salta(v2,A.v5600+.6);avisoP(p);
+p="#camE3";nivel(3,A.hto-.4);pon(p,504,540,pt(0,0,"HEMATOCRITO",58,"#ffd93b"));pon(p,320,890,marco(200,600,"#f5dc8a")+`<rect id="gl" x="-82" y="282" width="164" height="0" fill="#c81e33"/><rect x="-66" y="-270" width="20" height="530" fill="#fff" opacity=".5"/>`);
+tl.to("#gl",{attr:{y:282-564*.42,height:564*.42},duration:.5,ease:"steps(8)"},A.h42-.1);const l=pon(p,320,890+282-564*.30,`<path d="M-140 0H140" stroke="#1b1530" stroke-width="22"/><path d="M-140 0H140" stroke="#ffd93b" stroke-width="10"/>`);salta(l,A.h30);
+salta(cartel(p,690,760,330,130,"42","#ff9ecb",74),A.h42);salta(cartel(p,690,1000,330,130,"MÍN 30","#ffd93b",42,"#b3203a"),A.h30);avisoP(p);
+p="#camE4";nivel(4,A.cuanto-.2);const B2=barra(p,560,540,600,"#ff4d5e");pon(p,205,540,spr(COR,13));salta(cartel(p,504,690,700,110,"42 − 30 = 12","#fff",46),A.doce);salta(cartel(p,504,820,700,110,"12 ÷ 42","#fff",46),A.doce+.9);salta(cartel(p,504,950,700,110,"× 5600 mL","#fff",46),A.por);
+const r=pon(p,504,1160,pt(0,0,"1600 mL",92,"#43d17a"));salta(r,A.v1600);B2(1-12/42,A.v1600+.3,.6,"#ff9d2e");avisoP(p);
+p="#camE5";nivel(5,A.juego-.9);const g=pon(p,504,570,pt(0,0,"NO ES UN JUEGO",50,"#ff4d5e"));parpa(g,A.juego,6);pon(p,504,900,spr(PAC,25));salta(cartel(p,504,1230,720,110,"MANDA EL PACIENTE","#ffd93b",36),A.manda);
+</script>

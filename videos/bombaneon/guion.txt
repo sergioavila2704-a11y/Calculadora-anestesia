@@ -1,0 +1,7 @@
+[curious] *Norepinefrina@nore a *20@v20=veinte mililitros por hora. / ¿Qué dosis@dosis es?
+La bolsa tiene *16@c16=dieciséis microgramos por mililitro. / *20@y20=Veinte por *16:@y16=dieciséis: *320@v320=trescientos_veinte por hora.
+Divide entre@divide su peso, *80,@k80=ochenta, / y entre *60@m60=sesenta minutos.
+¡*0.067@v067=Cero_punto_cero_sesenta_y_siete! / Microgramos@ug por kilo por minuto.
+Pero revisa@rev la *etiqueta:@etiq / otra dilución, otra dosis.@otra
+[happy] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+*Link@link en mi perfil. / ¡Sígueme@sig para más!@fin

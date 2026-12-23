@@ -1,0 +1,32 @@
+<estilo>pizarra</estilo>
+<quiz en="bic" antes="1" p="pH 7.25 · HCO₃ 14|¿Qué tiene?" o="Acidosis respiratoria|Acidosis metabólica|Alcalosis metabólica"></quiz>
+<escena de="0" a="pa1-.2"></escena>
+<escena de="pa1-.2" a="ojo-.2"></escena>
+<escena de="ojo-.2" a="app-.2"></escena>
+<escena de="app-.2" a="FIN"></escena>
+<sfx>
+plumon 0.1 .3
+plumon gaso .3
+plumon tp .25
+plumon v725+.7 .3
+plumon acid .25
+plumon v14+.7 .3
+plumon met .25
+plumon m14+.4 .3
+plumon v28+.5 .3
+sparkle si+.3 .14
+plumon ojo .3
+</sfx>
+<script>
+let p="#camE1";
+tubo(p,330,860,1.35,.05);letra(p,650,700,"pH",A.gaso-.2,.3,{fs:110,c:K4});letra(p,650,850,"PCO₂",A.gaso+.2,.3,{fs:110,c:K1});letra(p,650,1000,"HCO₃",A.gaso+.6,.3,{fs:110,c:K3});
+raya(p,circ(650,820,190,290),A.tp-.1,.5,{c:K2,w:10});
+p="#camE2";desliza(2,A.pa1-.2);
+const paso=(n,y,t,s)=>{raya(p,circ(170,y,46),t,.3,{c:K2});letra(p,170,y+24,n,t+.3,.15,{fs:76,c:K2,an:50})};
+paso("1",560,A.pa1);letra(p,350,588,"pH",A.ph,.25,{fs:90});letra(p,540,588,"7.25",A.v725,.45,{fs:100,c:K1});raya(p,flecha(680,520,680,600,26),A.v725+.6,.25,{c:K2});letra(p,504,682,"acidemia",A.acid,.4,{fs:78,c:K2});
+paso("2",790,A.pa2);letra(p,370,818,"HCO₃",A.bic,.4,{fs:90});letra(p,580,818,"14",A.v14,.3,{fs:100});raya(p,flecha(690,750,690,830,26),A.v14+.4,.25,{c:K2});letra(p,504,912,"metabólica",A.met,.4,{fs:78,c:K2});
+paso("3",1020,A.pa3);letra(p,300,1046,"1.5 × 14",A.m14,.5,{fs:80,a:"start",c:K4});letra(p,590,1046,"+ 8",A.m8,.25,{fs:80,a:"start",c:K4});letra(p,705,1046,"= 29",A.v29,.35,{fs:84,a:"start",c:K4});
+letra(p,430,1180,"PCO₂  28",A.pco,.6,{fs:92});raya(p,palomita(690,1160,1.3),A.si,.35,{c:K3,w:16});raya(p,circ(460,1152,300,72),A.si+.4,.45,{c:K3,w:8});aviso(p);
+p="#camE3";desliza(3,A.ojo-.2);
+raya(p,circ(470,760,190),A.ojo,.4,{w:14,f:"#cfe6ff",fo:.6});raya(p,linea(610,900,770,1080),A.ojo+.4,.2,{w:30});letra(p,470,800,"¿Causa?",A.causa,.35,{fs:110,c:K2});
+</script>

@@ -1,0 +1,8 @@
+[curious] ¿Cuánto líquido por hora@hora necesita un *niño@nino de *25@k25=veinticinco kilos?
+Usa la regla *4-2-1.@regla=cuatro,_dos,_uno.
+Los primeros diez@d10 kilos, a cuatro:@a4 *40.@v40=cuarenta. / Los siguientes diez,@e10 a dos:@a2 *20.@v20=veinte.
+Y los cinco@c5 que sobran,@sobran a uno:@a1 *5.@v5=cinco.
+¡Suma@suma todo! / *65@v65=Sesenta_y_cinco mililitros por hora.
+Ojo:@ojo es solo el *mantenimiento.@mant / Las pérdidas@perd van aparte.
+[happy] AnestesiApp@app=Anestesi_App lo calcula por ti, / y trae *16@n16=dieciséis herramientas gratis.
+*Link@link en mi perfil. / ¡Sígueme@sig para más!@fin

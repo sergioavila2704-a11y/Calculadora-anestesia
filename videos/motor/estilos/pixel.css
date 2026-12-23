@@ -1,0 +1,7 @@
+@font-face{font-family:"E";src:url("assets/fonts/pixel.woff2") format("woff2")}
+@font-face{font-family:"ES";src:url("assets/fonts/pixelsub.woff2") format("woff2")}
+:root{--opg:.9}
+#fondoE{background:#5cc8f5}.esc:after{display:none}.esc>svg{font-family:"E";shape-rendering:crispEdges}
+.lin{font-family:"ES";font-size:88px;line-height:80px;font-variant-ligatures:none;letter-spacing:0}
+.w b,.w i{font-weight:400;color:#fff;-webkit-text-stroke:12px #1b1530;paint-order:stroke fill;text-shadow:0 7px 0 #1b1530}.w i{color:#d9e4f2}
+.w u{border:7px solid #1b1530;background:#ff4d5e;left:-9px;right:-9px;top:2px;bottom:-2px}.w u:before,.w u:after{display:none}

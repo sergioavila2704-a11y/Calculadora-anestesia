@@ -1,12 +1,25 @@
 #!/usr/bin/env python3
 """Arma un video: python3 motor/construir.py tubo  ->  _salida/tubo/index.html
 Lee <video>/guion.txt, palabras.json, voz.mp3 y escena.html (dibujos y animacion)."""
-import json, math, pathlib, re, shutil, sys
+import array, json, math, pathlib, re, shutil, subprocess, sys
 M = pathlib.Path(__file__).parent; R = M.parent
 sys.path.insert(0, str(M)); from guion import leer
 V = sys.argv[1]; D = R / V; O = R / "_salida" / V
 F, P = leer(D / "guion.txt"), json.load(open(D / "palabras.json"))
-T, FIN = P["t"], round(P["fin"] + 1.7, 1)
+# --- quiz: abre una pausa en la voz para que la gente piense ---
+# <quiz en="etiqueta" antes="palabras antes" p="linea 1|linea 2" o="A|B|C"></quiz>
+EH = (D / "escena.html").read_text(); PAL = [w for f in F for b in f["bloques"] for w in b]; T = P["t"]; ET = {w["et"]: i for i, w in enumerate(PAL) if w["et"]}
+QZ, PAUSA = [dict(re.findall(r'(\w+)="([^"]*)"', q)) for q in re.findall(r"<quiz (.*?)></quiz>", EH)], 3.9
+if QZ:
+    pcm = array.array("h", subprocess.run(["ffmpeg","-v","error","-i",str(D/"voz.mp3"),"-f","s16le","-ac","1","-ar","8000","-"], stdout=subprocess.PIPE, check=True).stdout)
+    for q in QZ:                                      # corta en el punto mas callado antes de la palabra
+        i = ET[q["en"]] - int(q.get("antes", 0)); t = T[i]
+        c = [(sum(map(abs, pcm[int((u-.03)*8000):int((u+.03)*8000)])), u) for u in [t - .36 + k * .02 for k in range(19)]]
+        m = min(c)[0]; z = [u for e, u in c if e <= m * 1.6 + 200]; q["i"], q["t"] = i, round(z[len(z)//2], 3)
+    QZ.sort(key=lambda q: q["t"]); cor = [q["t"] for q in QZ]
+    T = [round(t + PAUSA * sum(i >= q["i"] for q in QZ), 3) for i, t in enumerate(T)]
+    for k, q in enumerate(QZ): q["ini"] = round(q["t"] + k * PAUSA, 3)
+FIN = round(P["fin"] + PAUSA * len(QZ) + 1.7, 1)
 A, cap, js, B, n = {"FIN": FIN}, [], [], [], 0
 for f in F:
     for b in f["bloques"]:
@@ -61,9 +74,10 @@ def no(id, x, y, k=1): return g(id, x, y, '<use href="#no"/>', k)
 MAC = {f.__name__: f for f in (chip, solido, tarjeta, cabeza, frasco, tubito, bolsa, bomba, medidor, no, jeringa)}
 def macros(s): return re.sub(r"\{\{(\w+)\|(.+?)\}\}", lambda m: MAC[m[1]](*[a.strip() for a in m[2].split("|")]), s)
 esc = (D / "escena.html").read_text(); num = [0]
+m = re.search(r"<estilo>(\w+)</estilo>", esc); E = m[1] if m else None
 def escena(m):
     a = dict(re.findall(r'(\w+)="([^"]*)"', m[1])); num[0] += 1; s, e = seg(a["de"]), seg(a["a"]); i = num[0]
-    return f'<div class="clip esc" id="e{i}" data-start="{s}" data-duration="{round(e-s,3)}" data-track-index="1"><img class="fondo" src="assets/fondo-{a["fondo"]}.jpg" alt=""><svg viewBox="0 0 1080 1920"><g id="cam{i}">{m[2]}</g></svg></div>'
+    return f'<div class="clip esc" id="e{i}" data-start="{s}" data-duration="{round(e-s,3)}" data-track-index="1">{'' if E else f'<img class="fondo" src="assets/fondo-{a["fondo"]}.jpg" alt="">'}<svg viewBox="0 0 1080 1920"><g id="cam{i if not E else 'E'+str(i)}">{m[2]}</g></svg></div>'
 sc = re.search(r"<script>(.*?)</script>", esc, re.S)[1]; fx = re.search(r"<sfx>(.*?)</sfx>", esc, re.S)[1]
 cuerpo = macros("\n".join(escena(m) for m in re.finditer(r"<escena (.*?)>(.*?)</escena>", esc, re.S)))
 MOD = [("kg","#34d399"),("ETT","#60a5fa"),("Vt","#22d3ee"),("NE","#f87171"),("mg/kg","#fbbf24"),("AL","#a78bfa"),("I / O","#60a5fa"),("pH","#f472b6"),("HCO₃","#34d399"),("Ca²⁺","#fbbf24"),("Apfel","#fb923c"),("Hto","#f87171"),("VAD","#22d3ee"),("ASA","#a78bfa"),("PAM","#f472b6"),("K⁺","#34d399")]
@@ -73,25 +87,43 @@ for i, (s, c) in enumerate(MOD):
     tap += f'<g transform="translate({504+326*math.cos(a):.1f} {806+326*math.sin(a):.1f})"><g class="tapa"><g class="gira"><circle r="58" cy="7" fill="#000" opacity=".35"/><circle r="56" fill="url(#metal)"/><circle r="45" fill="#0b1211"/><circle r="45" fill="{c}" opacity=".24"/><circle r="41" fill="none" stroke="{c}" stroke-width="3"/><text data-layout-allow-overlap data-layout-ignore y="{fs*.35:.0f}" text-anchor="middle" font-size="{fs}" font-weight="800" fill="#fff">{s}</text></g></g></g>'
 ini = seg("app-.25")
 cierre = f'<div class="clip esc" id="cierre" data-start="{ini}" data-duration="{round(FIN-ini,3)}" data-track-index="1"><img class="fondo" src="assets/fondo-tela.jpg" alt=""><svg viewBox="0 0 1080 1920">' + (M/"cierre.svg").read_text().replace("<!--TAPAS-->", tap) + "</svg></div>"
-fx += "\nwhoosh-short app-.3 .25\nsparkle n16+.2 .14\npop link-.05 .3\npop sig-.05 .25\nclick-soft fin+.1 .8"
+FX2 = dict(pizarra="plumon app-.2 .3\nplumon link-.05 .3", comic="impact-bass-1 app-.2 .3", neon="neon app-.2 .3", pixel="poder app-.2 .16\nmoneda n16+.2 .14\nmoneda sig+.4 .12")
+if E:
+    X = M / "estilos"; cierre = ""; ini = FIN
+    fx += "\n" + FX2[E] + "\nclick-soft fin+.1 .8"
+else: fx += "\nwhoosh-short app-.3 .25\nsparkle n16+.2 .14\npop link-.05 .3\npop sig-.05 .25\nclick-soft fin+.1 .8"
+for q in QZ: fx += "".join(f"\ntic {q['ini'] + .75 + k} .3" for k in range(3)) + f"\npop {q['ini'] + .02} .25\nding {q['ini'] + PAUSA - .15} .16"
+QH = "".join(f'<div class="clip qz" id="qz{k}" data-start="{q["ini"]}" data-duration="{PAUSA}" data-track-index="7" style="position:absolute;inset:0;z-index:25"><svg viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px;font-family:E"><g id="qg{k}"></g></svg></div>' for k, q in enumerate(QZ))
 fin, aud = {}, ""
 for i, l in enumerate(sorted((x.split() for x in fx.strip().splitlines() if x.strip()), key=lambda l: seg(l[1]))):
-    s = max(0, seg(l[1])); d = min({"pop":.7,"whoosh-short":.56,"impact-bass-1":1.6,"click-soft":.35,"sparkle":1.7}[l[0]], FIN - s); p = next(p for p in range(11, 30) if fin.get(p, 0) <= s); fin[p] = s + d
+    s = max(0, seg(l[1])); d = min({"pop":.7,"whoosh-short":.56,"impact-bass-1":1.6,"moneda":.6,"salto":.25,"poder":.8,"golpe8":.4,"plumon":.6,"neon":.5,"tic":.16,"ding":.7,"click-soft":.35,"sparkle":1.7}[l[0]], FIN - s); p = next(p for p in range(11, 30) if fin.get(p, 0) <= s); fin[p] = s + d
     aud += f'<audio id="sfx{i}" src="assets/sfx/{l[0]}.mp3" data-start="{s}" data-duration="{round(d,3)}" data-volume="{l[2]}" data-track-index="{p}"></audio>\n'
-h = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>AnestesiApp - {V}</title><script src="assets/gsap.min.js"></script>{(M/"base.css.html").read_text()}</head><body>
+SOB = f'<div class="clip sobre" id="sobre" data-start="0" data-duration="{FIN}" data-track-index="6" style="position:absolute;inset:0;z-index:15"><svg viewBox="0 0 1080 1920" style="position:absolute;top:36px;width:1080px;height:1920px;overflow:visible" data-layout-ignore></svg></div>'
+h = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>AnestesiApp - {V}</title><script src="assets/gsap.min.js"></script>{(M/"base.css.html").read_text()}{"<style>"+(M/"estilos"/(E+".css")).read_text()+"</style>" if E else ""}</head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{FIN}" data-width="1080" data-height="1920" data-fps="30">
 <svg width="0" height="0" style="position:absolute" data-layout-ignore>{(M/"defs.svg").read_text()}</svg>
+{f'<div class="clip" id="fondoE" data-start="0" data-duration="{FIN}" data-track-index="0" style="position:absolute;inset:0"><svg id="fsvg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0"></svg></div>' if E else ""}
 {cuerpo}
 {cierre}
+{SOB if E=="pizarra" else ""}
+{QH}
 {chr(10).join(cap)}
 <audio id="voz" src="assets/voz.mp3" data-start="0" data-duration="{FIN}" data-volume="1" data-track-index="10"></audio>
 {aud}</div>
 <script>
 const A={json.dumps(A)},PAL={json.dumps(js)};
 {(M/"motor.js").read_text()}
+{(M/"estilos/comun.js").read_text()+(M/"estilos"/(E+".js")).read_text() if E else ""}
+const QZ={json.dumps([dict(t=q["ini"],p=q["p"].split("|"),o=q["o"].split("|")) for q in QZ])},PAUSA={PAUSA};
+{"QZ.forEach(quizE);" if E else ""}
 {sc}
-cierre();
+{"cierreE();" if E else "cierre();"}
 tl.set({{}},{{}},A.FIN);window.__timelines=window.__timelines||{{}};window.__timelines["main"]=tl;
 </script></body></html>'''
-O.mkdir(parents=True, exist_ok=True); shutil.copytree(M / "assets", O / "assets", dirs_exist_ok=True); shutil.copy(D / "voz.mp3", O / "assets/voz.mp3")
+O.mkdir(parents=True, exist_ok=True); shutil.copytree(M / "assets", O / "assets", dirs_exist_ok=True); 
+if QZ:
+    b = [0] + cor + [None]; n = len(b) - 1
+    fc = ";".join(f"[0:a]atrim={b[k]}" + (f":{b[k+1]}" if b[k+1] else "") + f",asetpts=N/SR/TB,afade=t=in:d=0.01" + (f",apad=pad_dur={PAUSA}" if k < n - 1 else "") + f"[s{k}]" for k in range(n)) + ";" + "".join(f"[s{k}]" for k in range(n)) + f"concat=n={n}:v=0:a=1"
+    subprocess.run(["ffmpeg","-v","error","-y","-i",str(D/"voz.mp3"),"-filter_complex",fc,"-b:a","192k",str(O/"assets/voz.mp3")], check=True)
+else: shutil.copy(D / "voz.mp3", O / "assets/voz.mp3")
 (O / "index.html").write_text(h); print(V, FIN, "s", {k: v for k, v in A.items()} if "-v" in sys.argv else "")

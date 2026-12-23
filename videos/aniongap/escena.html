@@ -1,0 +1,33 @@
+<estilo>pizarra</estilo>
+<quiz en="v2" antes="2" p="AG 22 y albúmina 2|¿AG corregido?" o="18|22|26"></quiz>
+<escena de="0" a="na-.6"></escena>
+<escena de="na-.6" a="falta-.2"></escena>
+<escena de="falta-.2" a="app-.2"></escena>
+<escena de="app-.2" a="FIN"></escena>
+<sfx>
+plumon 0.1 .3
+plumon eng .3
+plumon na .25
+plumon cl .3
+plumon bic .3
+plumon v22+.6 .25
+plumon alb .3
+plumon v2+.6 .25
+plumon v26+.8 .3
+sparkle v26+1 .13
+</sfx>
+<script>
+let p="#camE1";
+cara(p,504,800,1.7,0.05,1.5);letra(p,504,1190,"AG = ¿normal?",A.sale,.7,{fs:110,c:K3});raya(p,circ(504,1160,340,90),A.eng,.5,{c:K2,w:11});letra(p,840,640,"?",A.eng+.5,.2,{fs:220,c:K2,an:120});
+p="#camE2";desliza(2,A.na-.6);
+raya(p,linea(150,1190,860,1190),A.na-.5,.3);
+raya(p,caja(230,540,200,646),A.na-.2,.5,{f:"#1f62d6",fo:.28});letra(p,330,830,"Na⁺",A.na+.35,.25,{fs:80,c:K4});letra(p,330,930,"140",A.na+.65,.3,{fs:100,c:K4});
+raya(p,caja(560,706,200,480),A.cl,.5,{f:"#0f8a4f",fo:.28});letra(p,660,930,"Cl⁻",A.cl+.5,.2,{fs:80,c:K3});letra(p,660,1030,"104",A.cl+.75,.3,{fs:100,c:K3});
+raya(p,caja(560,642,200,62),A.bic,.35,{f:"#16233f",fo:.2});letra(p,660,692,"HCO₃ 14",A.bic+.35,.4,{fs:54,an:190});
+raya(p,caja(560,542,200,98),A.v22-.2,.35,{c:K2,f:"#d9262e",fo:.4});letra(p,660,622,"22",A.v22+.15,.25,{fs:92,c:K2});raya(p,flecha(890,500,780,570),A.v22+.45,.2,{c:K2});letra(p,850,480,"gap",A.v22+.65,.2,{fs:70,c:K2});
+aviso(p);
+p="#camE3";desliza(3,A.falta-.2);
+letra(p,504,560,"Albúmina",A.alb,.5,{fs:110,c:K1});raya(p,linea(300,590,710,586),A.alb+.5,.2,{c:K2});
+letra(p,504,710,"normal 4  →  tiene 2",A.v2,.7,{fs:84,c:K4});letra(p,504,830,"le faltan 2 g",A.gramo,.5,{fs:84});letra(p,504,940,"2 × 2 = + 4",A.suma,.6,{fs:96,c:K2});
+letra(p,504,1130,"22 + 4 = 26",A.v26-.3,.7,{fs:140,c:K3});raya(p,circ(504,1090,340,100),A.v26+.5,.45,{c:K3,w:12});aviso(p);
+</script>
