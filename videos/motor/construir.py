@@ -15,7 +15,7 @@ if QZ:
     for q in QZ:                                      # corta en el punto mas callado antes de la palabra
         i = ET[q["en"]] - int(q.get("antes", 0)); t = T[i]
         c = [(sum(map(abs, pcm[int((u-.03)*8000):int((u+.03)*8000)])), u) for u in [t - .36 + k * .02 for k in range(19)]]
-        m = min(c)[0]; z = [u for e, u in c if e <= m * 1.6 + 200]; q["i"], q["t"] = i, round(z[len(z)//2], 3)
+        m = min(c)[0]; z = [u for e, u in c if e <= m * 1.6 + 200]; q["i"], q["t"] = i, float(q.get("corte", round(z[len(z)//2], 3)))   # corte="12.7" lo fija a mano
     QZ.sort(key=lambda q: q["t"]); cor = [q["t"] for q in QZ]
     T = [round(t + PAUSA * sum(i >= q["i"] for q in QZ), 3) for i, t in enumerate(T)]
     for k, q in enumerate(QZ): q["ini"] = round(q["t"] + k * PAUSA, 3)
