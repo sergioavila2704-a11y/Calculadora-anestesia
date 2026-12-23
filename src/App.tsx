@@ -12,8 +12,8 @@ function pesoIdealBMI(alturaCm, sexo) {
 
 function pesoPredichoDevine(alturaCm, sexo) {
   if (!alturaCm || alturaCm <= 0) return null;
-  const base = sexo === "M" ? 50 : 45;
-  const peso = (alturaCm - 152.4) * 0.9 + base;
+  const base = sexo === "M" ? 50 : 45.5;
+  const peso = (alturaCm - 152.4) * 0.91 + base;
   return Math.round(peso * 10) / 10;
 }
 
@@ -213,7 +213,7 @@ const K_REF = [
     ["Cirugía urgente/emergente con K+ bajo", "Reposición IV según severidad, no esperar corrección completa"],
   ]},
   { grupo: "Velocidad de infusión IV (según severidad)", filas: [
-    ["Estándar, vía periférica", "10 – 20 mEq/hora"],
+    ["Estándar, vía periférica", "Hasta 10 mEq/hora con K+ > 2.5 (máx. 200 mEq en 24 h)"],
     ["Extrema (K+ < 1.5 mEq/L), con monitoreo cardiaco continuo / línea central", "Hasta 40 mEq/hora (límite FDA en urgencia con cambios en ECG)"],
     ["Máximo absoluto en cualquier escenario", "40 mEq/hora"],
   ]},
@@ -880,7 +880,7 @@ export default function App() {
                     <Readout value={pesoIdeal ?? "—"} unit="kg" size="text-3xl" />
                   </div>
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Peso predicho (PBW) — (talla cm − 152.4) × 0.9 + 45 (♀) o + 50 (♂), usado para volumen tidal</div>
+                    <div className="text-[11px] uppercase tracking-[0.15em] text-slate-500 mb-1">Peso predicho (PBW) — (talla cm − 152.4) × 0.91 + 45.5 (♀) o + 50 (♂), usado para volumen tidal</div>
                     <Readout value={pesoPredicho ?? "—"} unit="kg" size="text-3xl" />
                   </div>
                   <div>
