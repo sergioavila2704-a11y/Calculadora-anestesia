@@ -9,7 +9,7 @@ Estados: COINCIDE / DIFIERE / SIN CONFIRMAR / PENDIENTE
 |---|---|---|---|
 | Peso predicho (45.5 mujer, 50 hombre, 0.91 kg/cm) | COINCIDE (corregido) | https://cdc.gov/dengue/training/cme/ccm/page57681.html | Antes 45 y 0.9, como en la guía de valoración |
 | Peso ideal 21.5 / 23 y peso corregido 0.5 | COINCIDE (secundaria) | Márquez Cabrera A. Guía de valoración preanestésica (@anestesio.marquez), p. 8 | |
-| Potasio periférico 10 mEq/h (K > 2.5), 200 mEq/24 h | COINCIDE (corregido) | https://pfizermedicalinformation.com/potassium-chloride/dosage-admin | Renglón extremo (K < 1.5, 40 mEq/h): revisar, la etiqueta habla de K < 2.0 con cambios ECG o parálisis |
+| Potasio periférico (ver cotejo con libros) | VER ABAJO | https://pfizermedicalinformation.com/potassium-chloride/dosage-admin | Renglón extremo (K < 1.5, 40 mEq/h): revisar, la etiqueta habla de K < 2.0 con cambios ECG o parálisis |
 | Lidocaína y bupivacaína, máximos | COINCIDE | https://www.ncbi.nlm.nih.gov/books/NBK574554/table/article-135278.table0/ | |
 | Ropivacaína 3 mg/kg, tope 200 | COINCIDE (fuente secundaria) | https://calculatorlib.com/local-anesthetic-max-dose-calculator | |
 | Ropivacaína con epinefrina, tope 250 | SIN CONFIRMAR | - | Las fuentes dan 200, 225 o 250 |
@@ -53,7 +53,7 @@ Hecho por Claude (IA) buscando en el texto de los PDF. Las páginas son **págin
 | Vecuronio 0.08-0.1; mantenimiento 0.01-0.015 | DIFIERE | S p356 | S: 0.1-0.2 y 0.02-0.05 |
 | Lidocaína/bupivacaína con epinefrina 7 y 3; ropivacaína 3 | COINCIDE | S p1315 | Sin topes absolutos |
 | Ropivacaína sin epinefrina 3 mg/kg | DIFIERE | P p2 | P: 2.5 (con epinefrina 2-3) |
-| Potasio periférico | FUENTES DISCREPAN | B p693 | B: casi siempre 10-20 mEq/h. Etiqueta: 10 con K > 2.5 |
+| Potasio periférico: 10 habitual, hasta 20 con ECG | COINCIDE con B | B p693 | La etiqueta de Pfizer limita a 10 con K > 2.5 |
 | Potasio urgente hasta 40 mEq/h | COINCIDE | B p693 | |
 | Tercer espacio 2/4/6 | DIFIERE | B p630; S p194 | B describe 4-6, 6-8, 8-12 como práctica previa; S desaconseja reponerlo de forma arbitraria |
 

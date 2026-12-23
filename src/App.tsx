@@ -213,7 +213,7 @@ const K_REF = [
     ["Cirugía urgente/emergente con K+ bajo", "Reposición IV según severidad, no esperar corrección completa"],
   ]},
   { grupo: "Velocidad de infusión IV (según severidad)", filas: [
-    ["Estándar, vía periférica", "Hasta 10 mEq/hora con K+ > 2.5 (máx. 200 mEq en 24 h)"],
+    ["Estándar, vía periférica", "10 mEq/hora habitual; hasta 20 mEq/hora con monitorización ECG"],
     ["Extrema (K+ < 1.5 mEq/L), con monitoreo cardiaco continuo / línea central", "Hasta 40 mEq/hora (límite FDA en urgencia con cambios en ECG)"],
     ["Máximo absoluto en cualquier escenario", "40 mEq/hora"],
   ]},
@@ -1090,6 +1090,7 @@ export default function App() {
                       </div>
                     </div>
                     <div className="text-[10px] text-slate-600 text-center">ml a infundir por hora (regla 50% / 25% / 25% del déficit)</div>
+                    <div className="text-[10px] text-amber-400/80 text-center">Cálculo clásico del tercer espacio: hoy se prefiere una estrategia restrictiva o guiada por objetivos.</div>
                   </div>
                 </div>
               </div>
