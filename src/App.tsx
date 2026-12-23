@@ -560,24 +560,13 @@ export default function App() {
 
   const [shareToast, setShareToast] = useState("");
   const [showFeedback, setShowFeedback] = useState(false);
-  const [feedbackBannerOpen, setFeedbackBannerOpen] = useState(() => {
-    try { return localStorage.getItem("feedback_banner_dismissed") !== "1"; } catch (e) { return true; }
-  });
-  const cerrarFeedbackBanner = () => {
-    setFeedbackBannerOpen(false);
-    try { localStorage.setItem("feedback_banner_dismissed", "1"); } catch (e) { /* sin storage */ }
-  };
+  const [feedbackBannerOpen, setFeedbackBannerOpen] = useState(true);
+  const cerrarFeedbackBanner = () => setFeedbackBannerOpen(false);
   const INSTAGRAM_USER = "anestesiapp";
 
-  // Cambia la clave cuando haya una actualización nueva para que el aviso reaparezca.
-  const CLAVE_NOVEDADES = "novedades_2026_12_23_dismissed";
-  const [novedadesOpen, setNovedadesOpen] = useState(() => {
-    try { return localStorage.getItem(CLAVE_NOVEDADES) !== "1"; } catch (e) { return true; }
-  });
-  const cerrarNovedades = () => {
-    setNovedadesOpen(false);
-    try { localStorage.setItem(CLAVE_NOVEDADES, "1"); } catch (e) { /* sin storage */ }
-  };
+  // Aparece cada vez que se abre la app; cerrarlo solo vale para esa visita.
+  const [novedadesOpen, setNovedadesOpen] = useState(true);
+  const cerrarNovedades = () => setNovedadesOpen(false);
 
   const compartirApp = async () => {
     const shareData = {
@@ -724,20 +713,12 @@ export default function App() {
       )}
 
       {novedadesOpen && (
-        <div role="status" className="m-3 rounded-xl bg-emerald-400/15 border-2 border-emerald-400 px-4 py-3 flex items-start gap-3">
-          <span className="text-xl leading-none">🚀</span>
-          <div className="flex-1 leading-relaxed">
-            <div className="text-sm font-semibold text-emerald-300">Actualización: peso predicho y potasio corregidos</div>
-            <div className="text-xs text-slate-200 mt-1">Ahora también hay términos de uso, y la app funciona sin internet.</div>
-            <div className="text-xs font-semibold text-amber-300 mt-2">Próximamente, nuevos módulos:</div>
-            <ul className="text-xs text-slate-200 list-disc pl-4">
-              <li>Concentración plasmática</li>
-              <li>Dilución de anestésicos locales</li>
-              <li>Bloqueo caudal con cálculo de dosis</li>
-              <li>Tiempos de cirugía y anestesia</li>
-            </ul>
+        <div role="status" className="mx-3 mt-3 rounded-xl bg-emerald-400/15 border-2 border-emerald-400 pl-3 pr-2 py-2 flex items-start gap-2">
+          <div className="flex-1 text-xs leading-snug">
+            <div className="font-semibold text-emerald-300">🚀 Actualización: peso predicho y potasio corregidos</div>
+            <div className="text-slate-200 mt-1"><span className="font-semibold text-amber-300">Pronto:</span> concentración plasmática, dilución de anestésicos locales, bloqueo caudal y tiempos de cirugía y anestesia.</div>
           </div>
-          <button onClick={cerrarNovedades} className="text-emerald-300 text-2xl leading-none px-1" aria-label="Cerrar aviso">×</button>
+          <button onClick={cerrarNovedades} className="shrink-0 w-8 h-8 rounded-full bg-white text-slate-900 text-xl font-bold leading-none flex items-center justify-center" aria-label="Cerrar aviso">×</button>
         </div>
       )}
 
@@ -749,12 +730,12 @@ export default function App() {
               ? <>en Safari toca compartir <span className="font-mono">⬆️</span> → "Añadir a pantalla de inicio".</>
               : <>toca los 3 puntos (⋮) arriba → "Instalar app" o "Añadir a pantalla principal".</>}
           </div>
-          <button onClick={() => setShowInstallBanner(false)} className="text-emerald-300/70 text-lg leading-none px-1" aria-label="Cerrar aviso">×</button>
+          <button onClick={() => setShowInstallBanner(false)} className="shrink-0 w-8 h-8 rounded-full bg-white text-slate-900 text-xl font-bold leading-none flex items-center justify-center" aria-label="Cerrar aviso">×</button>
         </div>
       )}
 
       {feedbackBannerOpen && (
-        <div className="sm:hidden m-3 rounded-xl bg-gradient-to-r from-fuchsia-600 via-pink-500 to-orange-400 px-4 py-3 flex items-center gap-2">
+        <div className="sm:hidden mx-3 my-2 rounded-xl bg-gradient-to-r from-fuchsia-600 via-pink-500 to-orange-400 pl-3 pr-2 py-1.5 flex items-center gap-2">
           <button
             onClick={() => setShowFeedback(true)}
             className="flex-1 flex items-center gap-2 text-left"
@@ -763,12 +744,12 @@ export default function App() {
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white shrink-0">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>
-            <span className="flex-1 text-sm text-white leading-snug">
+            <span className="flex-1 text-xs text-white leading-snug">
               <span className="font-bold">¿Sugerencias o errores?</span> Cuéntanos por Instagram
             </span>
             <span className="text-white text-xl leading-none">›</span>
           </button>
-          <button onClick={cerrarFeedbackBanner} className="text-white/80 text-lg leading-none px-1" aria-label="Cerrar aviso">×</button>
+          <button onClick={cerrarFeedbackBanner} className="shrink-0 w-8 h-8 rounded-full bg-white text-slate-900 text-xl font-bold leading-none flex items-center justify-center" aria-label="Cerrar aviso">×</button>
         </div>
       )}
 
