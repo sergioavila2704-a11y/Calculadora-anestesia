@@ -491,6 +491,7 @@ export default function App() {
   const repo = useMemo(() => reposicionPerioperatoria(pesoReal, horasAyuno, severidad), [pesoReal, horasAyuno, severidad]);
 
   const [showIntro, setShowIntro] = useState(true);
+  const [showTerminos, setShowTerminos] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [favoritos, setFavoritos] = useState([]);
@@ -1379,9 +1380,33 @@ export default function App() {
 
           <div className="mt-10 pt-4 border-t border-slate-900 text-[11px] text-amber-500/80 leading-relaxed max-w-md">
             Herramienta de apoyo educativo. No sustituye el criterio clínico ni protocolos institucionales. Verificar siempre antes de aplicar en un paciente.
+            <button onClick={() => setShowTerminos(true)} className="block mt-2 underline text-slate-400 hover:text-emerald-300">
+              Términos de uso y privacidad
+            </button>
           </div>
         </main>
       </div>
+
+      {showTerminos && (
+        <div role="dialog" aria-modal="true" aria-label="Términos de uso y privacidad" className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+          <div className="bg-[#0A0E0D] border border-slate-800 rounded-lg p-5 max-w-md w-full max-h-[85vh] overflow-y-auto">
+            <h2 className="text-base font-semibold text-slate-100">Términos de uso y privacidad</h2>
+              <h3 className="mt-4 text-xs font-semibold text-emerald-300">Uso previsto</h3>
+              <p className="mt-1 text-xs text-slate-300 leading-relaxed">Apoyo educativo y de consulta para profesionales y estudiantes de la salud. No está dirigida a pacientes.</p>
+              <h3 className="mt-4 text-xs font-semibold text-emerald-300">Tu responsabilidad</h3>
+              <p className="mt-1 text-xs text-slate-300 leading-relaxed">Los resultados pueden contener errores o no aplicar a un caso concreto. Verifica cada dato con fuentes vigentes y con los protocolos de tu institución. Las decisiones clínicas son de quien atiende al paciente.</p>
+              <h3 className="mt-4 text-xs font-semibold text-emerald-300">Sin garantías</h3>
+              <p className="mt-1 text-xs text-slate-300 leading-relaxed">La app se ofrece tal como está y puede cambiar o dejar de estar disponible.</p>
+              <h3 className="mt-4 text-xs font-semibold text-emerald-300">Privacidad</h3>
+              <p className="mt-1 text-xs text-slate-300 leading-relaxed">No captures datos que identifiquen a pacientes. Los valores que escribes se calculan en tu dispositivo. Tus favoritos y recientes se guardan en tu navegador. Usamos Vercel Analytics para medir visitas.</p>
+              <h3 className="mt-4 text-xs font-semibold text-emerald-300">Contacto</h3>
+              <p className="mt-1 text-xs text-slate-300 leading-relaxed">Errores o dudas: Instagram @anestesiapp.</p>
+              <button onClick={() => setShowTerminos(false)} className="mt-5 w-full py-2.5 rounded-md border border-emerald-400/50 text-emerald-300 text-sm">
+              Cerrar
+            </button>
+          </div>
+        </div>
+      )}
 
       {resumenResultado && (
         <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0A0E0D]/95 backdrop-blur border-t border-emerald-400/40 px-4 py-3 flex items-center justify-between shadow-[0_-4px_20px_rgba(0,0,0,0.4)]">
