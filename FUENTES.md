@@ -26,3 +26,35 @@ Estados: COINCIDE / DIFIERE / SIN CONFIRMAR / PENDIENTE
 | Calcio corregido 0.8 | COINCIDE | https://www.merckmanuals.com/iframe/manual/medical-calculators/calciumalbumin.htm | Validez limitada; preferir calcio iónico |
 | Apfel | COINCIDE | https://pmc.ncbi.nlm.nih.gov/articles/PMC7429924/table/T3 | |
 | Hemodinámica, ventilación, vía aérea, ASA, Caprini, aminas | PENDIENTE | - | |
+
+
+## Cotejo con libros (22-dic-2026)
+
+Hecho por Claude (IA) buscando en el texto de los PDF. Las páginas son **páginas del PDF**, no las impresas. No es validación clínica.
+
+- B = Barash, Anestesia Clínica, 8a ed.
+- S = Keech y Laterza, Anestesia. Secretos, 6a ed.
+- P = Pocket Anesthesia Reference Card, v0.9
+
+| Dato | Estado | Fuente y página | Nota |
+|---|---|---|---|
+| Peso predicho 45.5/50, 0.91 | COINCIDE | B p2041 | |
+| Apfel | COINCIDE | B p972 | |
+| Tubo pediátrico (edad/4 + 3.5 o 4) | COINCIDE | B p1984 | Fórmula con globo para >2 años; en <2 años es edad/4 + 3 |
+| Winter | COINCIDE | B p2242 | |
+| Calcio corregido 0.8 | COINCIDE | S p215 | |
+| VPP 13% | COINCIDE | B p1665 | 9-13% es zona dudosa |
+| Volemia adulto 70 | COINCIDE | B p1998 | |
+| Holliday-Segar y sangrado permisible | COINCIDE | P p1; B p1998 | B p760 usa hematocrito promedio |
+| Etomidato 0.2-0.3, succinilcolina 1-1.5 | COINCIDE | B p1847 | |
+| Ketamina 1-2 y sedación 0.2-0.5 | COINCIDE | S p330 | |
+| Midazolam 0.1-0.3 y sedación 0.02-0.05 | COINCIDE (dentro del rango) | S p330 | B p848: inducción 0.1-0.2 |
+| Rocuronio 0.6-1.2 y mantenimiento 0.1-0.2 | COINCIDE | S p356 | |
+| Vecuronio 0.08-0.1; mantenimiento 0.01-0.015 | DIFIERE | S p356 | S: 0.1-0.2 y 0.02-0.05 |
+| Lidocaína/bupivacaína con epinefrina 7 y 3; ropivacaína 3 | COINCIDE | S p1315 | Sin topes absolutos |
+| Ropivacaína sin epinefrina 3 mg/kg | DIFIERE | P p2 | P: 2.5 (con epinefrina 2-3) |
+| Potasio periférico | FUENTES DISCREPAN | B p693 | B: casi siempre 10-20 mEq/h. Etiqueta: 10 con K > 2.5 |
+| Potasio urgente hasta 40 mEq/h | COINCIDE | B p693 | |
+| Tercer espacio 2/4/6 | DIFIERE | B p630; S p194 | B describe 4-6, 6-8, 8-12 como práctica previa; S desaconseja reponerlo de forma arbitraria |
+
+Sin ubicar en los libros: topes absolutos de anestésicos locales, bicarbonato 0.2, valores hemodinámicos, aminas, ASA, Caprini.
