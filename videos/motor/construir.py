@@ -28,10 +28,11 @@ for f in F:
             if w["et"]: A[w["et"]] = T[n]
             x.append((w, T[n])); n += 1
         B.append(x)
+A.update(P.get("et", {}))                            # tiempos sin voz puestos a mano en palabras.json; "capfin" quita el ultimo subtitulo
 def seg(e):                                           # "edad+.2" -> segundos
     m = re.match(r"^([a-zA-Z]\w*)?\s*([+-]?[\d.]+)?$", e.strip()); return round((A[m[1]] if m[1] else 0) + float(m[2] or 0), 3)
 for i, b in enumerate(B):
-    s = 0 if i == 0 else round(b[0][1] - .04, 3); e = round(B[i+1][0][1] - .04, 3) if i + 1 < len(B) else FIN; h = []
+    s = 0 if i == 0 else round(b[0][1] - .04, 3); e = round(B[i+1][0][1] - .04, 3) if i + 1 < len(B) else P.get("capfin", FIN); h = []
     for j, (w, t) in enumerate(b):
         id = f"c{i}w{j}"
         h.append(f'<span class="w" id="{id}"><b>{w["ver"]}</b><i data-layout-ignore>{w["ver"]}</i>' + ("<u></u>" if w["k"] else "") + "</span>")
