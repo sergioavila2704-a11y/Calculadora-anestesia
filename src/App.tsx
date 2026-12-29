@@ -754,7 +754,7 @@ export default function App() {
             <li>Peso predicho y potasio corregidos</li>
             <li>Funciona sin internet</li>
           </ul>
-          <div className="mt-2 text-xs text-slate-200"><span className="font-semibold text-amber-300">Pronto:</span> módulo de crisis, anticoagulantes y neuroeje, pediatría y más.</div>
+          <div className="mt-2 text-xs text-slate-200"><span className="font-semibold text-amber-300">Pronto:</span> dilución de anestésicos locales, bloqueo caudal, concentración plasmática y más.</div>
           <button onClick={cerrarNovedades} className="mt-3 w-full py-2 rounded-md bg-emerald-400 text-slate-950 text-sm font-semibold">Entendido</button>
         </div>
       )}
