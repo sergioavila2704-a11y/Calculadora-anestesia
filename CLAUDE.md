@@ -15,6 +15,7 @@ App de calculadoras de anestesia (React + Vite). Instagram: @anestesiapp.
 - **Interactuar con la audiencia**: quizzes que hagan pensar (pregunta, opciones A/B/C, cuenta regresiva, "Comenta tu respuesta")
   y un gancho para descargar la app al final.
 - No usar voces gratuitas locales (Kokoro, Piper, Supertonic): las rechazó por sonar mal.
+- Lema: "De un residente para todos" (no "para residentes").
 - Para la voz, "AnestesiApp" se escribe "Anestesi App" y los números van en letras.
 - Verificar cada dato clínico contra la app antes de publicar y conservar el aviso
   "Apoyo educativo. No sustituye el criterio clínico."
