@@ -199,12 +199,31 @@ const MALLAMPATI = [
 ];
 
 const ASA_CLASES = [
-  { clase: "I", desc: "Paciente sano." },
-  { clase: "II", desc: "Enfermedad sistémica leve, sin limitación funcional." },
-  { clase: "III", desc: "Enfermedad sistémica grave, con limitación funcional." },
-  { clase: "IV", desc: "Enfermedad sistémica grave con amenaza constante a la vida." },
-  { clase: "V", desc: "Paciente moribundo, no se espera sobreviva sin la cirugía." },
-  { clase: "VI", desc: "Muerte cerebral, donador de órganos." },
+  { clase: "I", desc: "Paciente sano.", ej: {
+    adulto: "Sano, no fumador, consumo nulo o mínimo de alcohol.",
+    pediatrico: "Sano (sin enfermedad aguda ni crónica), percentil de IMC normal para la edad.",
+  } },
+  { clase: "II", desc: "Enfermedad sistémica leve, sin limitación funcional.", ej: {
+    adulto: "Solo enfermedades leves, sin limitación funcional sustancial: fumador actual, bebedor social, embarazo, obesidad (30 < IMC < 40), DM/HTA bien controladas, enfermedad pulmonar leve.",
+    pediatrico: "Cardiopatía congénita asintomática, arritmias bien controladas, asma sin exacerbación, epilepsia bien controlada, diabetes mellitus no insulinodependiente, percentil de IMC anormal para la edad, SAHOS leve/moderado, estado oncológico en remisión, autismo con limitaciones leves.",
+    obstetrico: "Embarazo normal*, HTA gestacional bien controlada, preeclampsia controlada sin datos de severidad, DM gestacional controlada con dieta.",
+  } },
+  { clase: "III", desc: "Enfermedad sistémica grave, con limitación funcional.", ej: {
+    adulto: "Limitación funcional sustancial; una o más enfermedades de moderadas a graves: DM o HTA mal controladas, EPOC, obesidad mórbida (IMC ≥ 40), hepatitis activa, dependencia o abuso de alcohol, marcapasos implantado, reducción moderada de la fracción de expulsión, ERC terminal en diálisis programada regular, antecedente (> 3 meses) de IAM, EVC, AIT o EAC/stents.",
+    pediatrico: "Cardiopatía congénita estable no corregida, asma con exacerbación, epilepsia mal controlada, diabetes mellitus insulinodependiente, obesidad mórbida, desnutrición, SAHOS grave, estado oncológico, insuficiencia renal, distrofia muscular, fibrosis quística, antecedente de trasplante de órgano, malformación cerebral o medular, hidrocefalia sintomática, prematuro con edad posconcepcional < 60 semanas, autismo con limitaciones graves, enfermedad metabólica, vía aérea difícil, nutrición parenteral prolongada; recién nacido de término < 6 semanas.",
+    obstetrico: "Preeclampsia con datos de severidad, DM gestacional con complicaciones o altos requerimientos de insulina, enfermedad trombofílica que requiere anticoagulación.",
+  } },
+  { clase: "IV", desc: "Enfermedad sistémica grave con amenaza constante a la vida.", ej: {
+    adulto: "IAM, EVC, AIT o EAC/stents recientes (< 3 meses), isquemia cardiaca activa o disfunción valvular grave, reducción grave de la fracción de expulsión, choque, sepsis, CID, SDRA o ERC terminal sin diálisis programada regular.",
+    pediatrico: "Cardiopatía congénita sintomática, insuficiencia cardiaca congestiva, secuelas activas de prematurez, encefalopatía hipóxico-isquémica aguda, choque, sepsis, CID, desfibrilador automático implantable, dependencia de ventilador, endocrinopatía, trauma grave, dificultad respiratoria grave, estado oncológico avanzado.",
+    obstetrico: "Preeclampsia con datos de severidad complicada con HELLP u otro evento adverso, miocardiopatía periparto con FE < 40 %, cardiopatía descompensada o no corregida, adquirida o congénita.",
+  } },
+  { clase: "V", desc: "Paciente moribundo, no se espera sobreviva sin la cirugía.", ej: {
+    adulto: "Aneurisma abdominal/torácico roto, trauma masivo, hemorragia intracraneal con efecto de masa, isquemia intestinal con patología cardiaca significativa o disfunción multiorgánica.",
+    pediatrico: "Trauma masivo, hemorragia intracraneal con efecto de masa, paciente en ECMO, insuficiencia o paro respiratorio, hipertensión maligna, insuficiencia cardiaca congestiva descompensada, encefalopatía hepática, isquemia intestinal o disfunción multiorgánica.",
+    obstetrico: "Rotura uterina.",
+  } },
+  { clase: "VI", desc: "Muerte cerebral, donador de órganos.", ej: {} },
 ];
 
 const K_REF = [
@@ -400,6 +419,7 @@ export default function App() {
   const [cl, setCl] = useState("");
   const [albGaso, setAlbGaso] = useState("");
   const [amina, setAmina] = useState("");
+  const [asaAbierta, setAsaAbierta] = useState(null);
 
   const [altura, setAltura] = useState("");
   const [sexo, setSexo] = useState("F");
@@ -1369,12 +1389,42 @@ export default function App() {
               <h2 className="text-lg font-semibold text-cyan-300 mb-5">Clasificación ASA y riesgo tromboembólico (Caprini)</h2>
               <div className="text-[13px] font-semibold text-cyan-400 mb-2">ASA — Estado físico</div>
               <div className="border border-slate-800 rounded-md overflow-hidden mb-6">
-                {ASA_CLASES.map((a, i) => (
-                  <div key={a.clase} className={`flex gap-4 px-4 py-2.5 ${i % 2 === 0 ? "bg-slate-900/30" : ""}`}>
-                    <span className="font-mono text-emerald-300 w-10">{a.clase}</span>
-                    <span className="text-sm text-slate-300">{a.desc}</span>
-                  </div>
-                ))}
+                {ASA_CLASES.map((a, i) => {
+                  const abierta = asaAbierta === a.clase;
+                  const tiene = Object.keys(a.ej).length > 0;
+                  const grupos = [["Adulto", a.ej.adulto], ["Pediátrico", a.ej.pediatrico], ["Obstétrico", a.ej.obstetrico]].filter(([, t]) => t);
+                  return (
+                    <div key={a.clase} className={i % 2 === 0 ? "bg-slate-900/30" : ""}>
+                      <button
+                        type="button"
+                        disabled={!tiene}
+                        onClick={() => setAsaAbierta(abierta ? null : a.clase)}
+                        aria-expanded={abierta}
+                        className={`w-full flex items-start gap-4 px-4 py-2.5 text-left ${tiene ? "cursor-pointer hover:bg-slate-800/40" : "cursor-default"}`}
+                      >
+                        <span className="font-mono text-emerald-300 w-10 underline decoration-dotted underline-offset-4">{a.clase}</span>
+                        <span className="text-sm text-slate-300 flex-1">{a.desc}</span>
+                        {tiene && <span className="text-emerald-300/70 text-xs mt-1">{abierta ? "▲" : "▼"}</span>}
+                      </button>
+                      {abierta && (
+                        <div className="px-4 pb-3 pl-[4.5rem] space-y-2">
+                          {grupos.map(([titulo, texto]) => (
+                            <div key={titulo}>
+                              <div className="text-[10px] uppercase tracking-[0.15em] text-cyan-500/80">{titulo}</div>
+                              <div className="text-xs text-slate-300 leading-relaxed">{texto}</div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="text-[11px] text-slate-500 leading-relaxed mb-6 -mt-4 space-y-1">
+                <div>Toca un número para ver ejemplos aprobados por la ASA.</div>
+                <div>La «E» (p. ej. ASA III-E) indica cirugía de urgencia: cuando el retraso en el tratamiento aumenta significativamente la amenaza para la vida o un órgano.</div>
+                <div>* El embarazo no es una enfermedad, pero la fisiología de la parturienta está muy alterada; por eso un embarazo no complicado se clasifica ASA II.</div>
+                <div>Fuente: ASA Physical Status Classification System (última modificación: 13 dic 2020). La clasificación final la asigna el anestesiólogo el día de la anestesia.</div>
               </div>
               <Caprini sel={capriniSel} setSel={setCapriniSel} />
             </section>
