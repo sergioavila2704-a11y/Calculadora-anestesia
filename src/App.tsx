@@ -336,10 +336,10 @@ const MODULES = [
   { id: "calcio", eyebrow: "10", label: "Calcio corregido por albúmina", grupo: "Líquidos y metabolismo" },
   { id: "apfel", eyebrow: "11", label: "Score de Apfel (NVPO)", grupo: "Riesgo perioperatorio" },
   { id: "sangrado", eyebrow: "12", label: "Volumen sanguíneo y sangrado permisible", grupo: "Riesgo perioperatorio" },
-  { id: "viaaerea", eyebrow: "R1", label: "Vía aérea difícil", grupo: "Referencia" },
-  { id: "scores", eyebrow: "R2", label: "ASA y Caprini", grupo: "Referencia" },
-  { id: "referencia", eyebrow: "R3", label: "Hemodinámica", grupo: "Referencia" },
-  { id: "potasio", eyebrow: "R4", label: "Reposición de potasio (K+)", grupo: "Referencia" },
+  { id: "viaaerea", eyebrow: "", label: "Vía aérea difícil", grupo: "Referencia" },
+  { id: "scores", eyebrow: "", label: "ASA y Caprini", grupo: "Referencia" },
+  { id: "referencia", eyebrow: "", label: "Hemodinámica", grupo: "Referencia" },
+  { id: "potasio", eyebrow: "", label: "Reposición de potasio (K+)", grupo: "Referencia" },
 ];
 
 function StarIcon({ active, onClick }) {
@@ -772,7 +772,7 @@ export default function App() {
           className="w-full flex items-center justify-between px-4 py-3 bg-slate-900/40"
         >
           <div className="text-left">
-            <div className={`text-[10px] tracking-[0.15em] font-mono ${currentModule?.grupo === "Referencia" ? "text-cyan-500" : "text-slate-500"}`}>{currentModule?.eyebrow}</div>
+            {currentModule?.eyebrow && <div className={`text-[10px] tracking-[0.15em] font-mono ${currentModule?.grupo === "Referencia" ? "text-cyan-500" : "text-slate-500"}`}>{currentModule?.eyebrow}</div>}
             <div className="text-sm text-emerald-300">{currentModule?.label}</div>
           </div>
           <span
@@ -808,7 +808,7 @@ export default function App() {
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1">
-                        <div className={`text-[10px] tracking-[0.15em] font-mono ${m.grupo === "Referencia" ? "text-cyan-500" : "text-slate-500"}`}>{m.eyebrow}</div>
+                        {m.eyebrow && <div className={`text-[10px] tracking-[0.15em] font-mono ${m.grupo === "Referencia" ? "text-cyan-500" : "text-slate-500"}`}>{m.eyebrow}</div>}
                         <StarIcon active={favoritos.includes(m.id)} onClick={(e) => toggleFavorito(m.id, e)} />
                       </div>
                       <div className={`text-xs leading-tight ${active === m.id ? "text-emerald-300" : "text-slate-300"}`}>{m.label}</div>
@@ -847,7 +847,7 @@ export default function App() {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1">
-                      <div className={`text-[10px] tracking-[0.15em] font-mono ${m.grupo === "Referencia" ? "text-cyan-500" : "text-slate-500"}`}>{m.eyebrow}</div>
+                      {m.eyebrow && <div className={`text-[10px] tracking-[0.15em] font-mono ${m.grupo === "Referencia" ? "text-cyan-500" : "text-slate-500"}`}>{m.eyebrow}</div>}
                       <StarIcon active={favoritos.includes(m.id)} onClick={(e) => toggleFavorito(m.id, e)} />
                     </div>
                     <div className={`text-xs md:text-sm leading-tight ${active === m.id ? "text-emerald-300" : "text-slate-300"}`}>{m.label}</div>
